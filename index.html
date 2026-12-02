@@ -119,8 +119,12 @@
     @keyframes wrongShake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 45% { transform: translateX(6px); } 70% { transform: translateX(-3px); } 85% { transform: translateX(3px); } }
     @keyframes cardFlipIn { 0% { opacity: 0.45; transform: perspective(900px) rotateX(14deg) scale(0.97); } 60% { opacity: 1; transform: perspective(900px) rotateX(-2deg) scale(1.01); } 100% { opacity: 1; transform: perspective(900px) rotateX(0deg) scale(1); } }
     @keyframes emblemFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-2px); } }
-    @keyframes modalPopIn { from { opacity: 0; transform: translateY(14px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
-    @keyframes slideUp { from { opacity: 0; transform: translateY(12px) scale(0.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes modalPopIn { from { opacity: 0; transform: translateY(18px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(14px) scale(0.988); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .view-section.active, .sb-chapter-card, .flashcard-face, .mcq-option, .btn, .chip-btn, .quick-tile, .modal-box {
+      will-change: transform, opacity;
+      transition-timing-function: var(--ease-spring);
+    }
 
     .topbar {
       display: flex; justify-content: space-between; align-items: center;
@@ -464,6 +468,34 @@
       .tab-btn .icon { font-size: 22px; }
       .center-emblem-badge { width: 48px; height: 48px; font-size: 22px; }
     }
+    @keyframes goldShimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .aura-pill {
+      background: linear-gradient(120deg, rgba(245,158,11,0.28), rgba(251,191,36,0.14), rgba(56,189,248,0.22));
+      background-size: 200% 200%;
+      animation: goldShimmer 5s ease infinite;
+    }
+    .card {
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+    .rank-bar-card {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.88), rgba(30, 27, 75, 0.72));
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      border-radius: 18px;
+      padding: 13px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow), 0 0 22px rgba(245, 158, 11, 0.12);
+    }
+    body.light .rank-bar-card {
+      background: linear-gradient(135deg, rgba(255, 251, 235, 0.95), rgba(238, 242, 255, 0.95));
+    }
+    .ambience-row {
+      display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-top: 10px;
+      padding-top: 10px; border-top: 1px dashed var(--border);
+    }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
     }
@@ -565,7 +597,7 @@
       </div>
     </div>
     <div class="top-actions">
-      <span class="aura-pill">👑 999+ PRO</span>
+      <span class="aura-pill">💎 PRO • 100% FREE</span>
       <button class="icon-circle-btn" onclick="openDailyVocabModal('daily')" title="Daily Flashcards &amp; 99 NDA Rules">🃏</button>
       <button class="icon-circle-btn" onclick="openMistakeModal()" title="Due Revisions &amp; Pending Tasks">
         🔔<span class="notif-badge" id="topNotifBadge">0</span>
@@ -656,12 +688,24 @@
       </div>
 
       <div class="metrics-strip">
-        <div class="metric-cell"><div class="metric-icon">🎯</div><div class="metric-val" id="dashFocusPct">94%</div><div class="metric-lbl">Study Focus</div></div>
+        <div class="metric-cell"><div class="metric-icon">🎯</div><div class="metric-val" id="dashFocusPct">Ready</div><div class="metric-lbl">Study Focus</div></div>
         <div class="metric-cell"><div class="metric-icon">🔥</div><div class="metric-val" id="dashStreakDays">1 Day</div><div class="metric-lbl">Study Streak</div></div>
         <div class="metric-cell"><div class="metric-icon">🏆</div><div class="metric-val" id="dashQuizScore">0 XP</div><div class="metric-lbl">Total Points</div></div>
         <div class="metric-cell"><div class="metric-icon">🕒</div><div class="metric-val" id="dashMins">0 min</div><div class="metric-lbl">Study Mins</div></div>
       </div>
       <span id="dashTasks" style="display:none;">0</span>
+
+      <!-- Officer Rank Progression Card -->
+      <div class="rank-bar-card">
+        <div class="row" style="justify-content:space-between; margin-bottom:6px;">
+          <span style="font-size:13.5px; font-weight:800; color:#fbbf24;" id="officerRankBadge">🎖️ Rank: Cadet Recruit</span>
+          <span style="font-size:12px; color:var(--muted); font-weight:700;" id="officerNextRankText">Next: NDA Aspirant (100 XP)</span>
+        </div>
+        <div class="prog-track" style="height:8px; margin-bottom:6px;">
+          <div class="prog-fill-gold" id="officerRankProgFill" style="width:0%;"></div>
+        </div>
+        <div style="font-size:11.5px; color:var(--muted);" id="subjectMasteryMini">📐 Maths 0% • ⚡ Physics 0% • 🧪 Chem 0% • 📚 Eng 0%</div>
+      </div>
       <span id="dashDone" style="display:none;">0</span>
 
       <div class="dash-split-grid">
@@ -684,7 +728,7 @@
               <span class="ring-sub">Overall Progress</span>
             </div>
           </div>
-          <div style="font-size:11.5px; color:var(--muted); margin-top:4px;" id="overallProgressDetail">0 / 94 Chapters Completed</div>
+          <div style="font-size:11.5px; color:var(--muted); margin-top:4px;" id="overallProgressDetail">0 / 104 Chapters Completed</div>
         </div>
 
         <div class="mission-card">
@@ -733,6 +777,13 @@
           <button class="btn btn-green" style="flex:1;" onclick="startPomo()">▶ Start</button>
           <button class="btn btn-outline" style="flex:1;" onclick="pausePomo()">⏸ Pause</button>
           <button class="btn btn-danger" style="flex:1;" onclick="resetPomo()">🔄 Reset</button>
+        </div>
+        <div class="ambience-row">
+          <span style="font-size:12px; color:var(--muted); font-weight:700; align-self:center;">🎧 Focus Sound:</span>
+          <button class="chip-btn active-chip" id="ambBtn_off" onclick="setFocusAmbience('off')">🔇 Off</button>
+          <button class="chip-btn" id="ambBtn_rain" onclick="setFocusAmbience('rain')">🌧️ Rain</button>
+          <button class="chip-btn" id="ambBtn_brown" onclick="setFocusAmbience('brown')">📻 Deep Brown</button>
+          <button class="chip-btn" id="ambBtn_ocean" onclick="setFocusAmbience('ocean')">🌊 Ocean</button>
         </div>
       </div>
 
@@ -794,11 +845,11 @@
     <section id="tab-smartbook" class="view-section">
       <div id="sbListView" class="card">
         <div class="card-title">
-          <span>📖 Complete NDA Smart Book (94 Detailed Chapters)</span>
+          <span>📖 Complete NDA Smart Book (104 Detailed Chapters)</span>
           <div class="row" style="gap:6px;">
             <button class="chip-btn active-chip" onclick="openFormulaVaultModal()">⚡ Formula Vault</button>
             <button class="chip-btn" onclick="openDailyVocabModal('rules')">📜 99 Eng Rules</button>
-            <span class="badge badge-inf" id="sbProgressBadge">Read: 0 / 94</span>
+            <span class="badge badge-inf" id="sbProgressBadge">Read: 0 / 104</span>
           </div>
         </div>
         <p style="font-size: 12.5px; color: var(--muted); margin-bottom: 12px;">
@@ -806,7 +857,7 @@
         </p>
 
         <div class="sb-subject-boxes" id="sbSubjectBoxes">
-          <button class="sb-sub-box active-box" onclick="selectSmartBookBox('all', 'all', this)">📚 All Chapters (94)</button>
+          <button class="sb-sub-box active-box" onclick="selectSmartBookBox('all', 'all', this)">📚 All Chapters (104)</button>
           <button class="sb-sub-box" onclick="selectSmartBookBox('all', 'Maths', this)">📐 Maths (27)</button>
           <button class="sb-sub-box" onclick="selectSmartBookBox('all', 'Physics', this)">⚡ Physics (28)</button>
           <button class="sb-sub-box" onclick="selectSmartBookBox('all', 'Chemistry', this)">🧪 Chemistry (19)</button>
@@ -814,7 +865,7 @@
           <button class="sb-sub-box" onclick="selectSmartBookBox('all', 'Polity', this)">🏛️ Polity (4)</button>
           <button class="sb-sub-box" onclick="selectSmartBookBox('all', 'History', this)">📜 History (4)</button>
           <button class="sb-sub-box" onclick="selectSmartBookBox('all', 'Geography', this)">🌍 Geography (4)</button>
-          <button class="sb-sub-box" onclick="selectSmartBookBox('all', 'English', this)">📚 English (2)</button>
+          <button class="sb-sub-box" onclick="selectSmartBookBox('all', 'English', this)">📚 English (12)</button>
         </div>
 
         <div class="row" style="margin-bottom: 10px;">
@@ -844,6 +895,7 @@
         </div>
 
         <input type="text" id="sbSearchInput" class="input-box" placeholder="🔍 Chapter naam, formula ya topic search karein (e.g., Polity, Integration, Cell, Rivers, Grammar)..." oninput="renderSmartBookList()">
+        <div id="sbMatchCount" style="font-size:12px; color:var(--muted); margin-bottom:6px; font-weight:600;"></div>
         <div id="sbChapterGrid" class="sb-grid"></div>
       </div>
 
@@ -987,7 +1039,10 @@
 
         <!-- Mode 3: 99 Bilingual NDA English Grammar Rules -->
         <div id="dvPanelRules" style="display:none;">
-          <input type="text" id="dvRulesSearch" class="input-box" placeholder="🔍 Search any of the 99 NDA English rules (e.g., Neither, No sooner, Senior)..." oninput="renderNda29Rules()">
+          <div class="row" style="margin-bottom:8px;">
+            <input type="text" id="dvRulesSearch" class="input-box" style="flex:1; min-width:180px; margin-bottom:0;" placeholder="🔍 Search any of the 99 NDA English rules (English or हिंदी)..." oninput="renderNda29Rules()">
+            <button class="chip-btn active-chip" id="dvRulesHindiBtn" onclick="toggleRulesHindi()">🌐 Hindi: ON</button>
+          </div>
           <div id="dvRulesList" style="max-height:520px; overflow-y:auto; padding-right:4px;"></div>
         </div>
 
@@ -1002,7 +1057,7 @@
               <option value="Polity">🏛️ Polity (4 Ch × 50)</option>
               <option value="History">📜 History (4 Ch × 50)</option>
               <option value="Geography">🌍 Geography (4 Ch × 50)</option>
-              <option value="English">📚 English (2 Ch × 50)</option>
+              <option value="English">📚 English (12 Ch × 50)</option>
             </select>
             <select id="fcChapterFilter" class="input-box" style="flex:1.4; min-width:190px; margin-bottom:0;" onchange="buildFlashcardDeck()"></select>
           </div>
@@ -1011,7 +1066,10 @@
             <button class="chip-btn" onclick="shuffleFlashcards()">🔀 Shuffle 50</button>
           </div>
           <div id="fcCardFace" class="flashcard-face" onclick="flipFlashcard()" style="min-height:210px;">
-            <span id="fcChapterBadge" class="badge badge-purple" style="margin-bottom:10px;">Subject • Chapter</span>
+            <div class="row" style="justify-content:center; gap:8px; margin-bottom:10px;">
+              <span id="fcChapterBadge" class="badge badge-purple">Subject • Chapter</span>
+              <button class="chip-btn" onclick="event.stopPropagation(); speakConceptCard()">🔊 Speak</button>
+            </div>
             <div id="fcMainText" style="font-size:16px; font-weight:700; line-height:1.6;">Tap to reveal Hindi concept</div>
             <div id="fcHintText" style="font-size:12px; color:var(--muted); margin-top:10px;">👆 Tap card to read Hindi Explanation</div>
           </div>
@@ -1187,7 +1245,7 @@
           <div style="background: rgba(2,6,23,0.35); padding: 18px; border-radius: 14px; border: 1px solid var(--border); text-align: center;">
             <div style="font-size: 11px; color: var(--primary); font-weight: 700; text-transform: uppercase; margin-bottom: 6px;" id="qModeLabel">MODE: EASY</div>
             <div style="font-size: 18px; font-weight: 800; margin-bottom: 16px; min-height: 54px; display:flex; align-items:center; justify-content:center;" id="qText">Loading...</div>
-            <input type="text" inputmode="decimal" id="qInput" class="input-box" style="text-align: center; font-size: 18px; font-weight: bold;" placeholder="Numeric Answer likhein..." onkeypress="if(event.key==='Enter') checkQuiz()">
+            <input type="text" inputmode="decimal" id="qInput" class="input-box" style="text-align: center; font-size: 18px; font-weight: bold;" placeholder="Numeric Answer likhein..." onkeypress="if(event.key==='Enter') { if(speedAnswered) generateQuestion(); else checkQuiz(); }">
             <div class="row">
               <button class="btn btn-green" id="qCheckBtn" style="flex:2;" onclick="checkQuiz()">✅ Check Answer</button>
               <button class="btn btn-outline" id="qSkipBtn" style="flex:1;" onclick="generateQuestion()">Skip ➔</button>
@@ -1200,6 +1258,50 @@
 
     <!-- ==================== 6. TOOLS TAB ==================== -->
     <section id="tab-tools" class="view-section">
+      <div class="card">
+        <div class="card-title">
+          <span>🎙️ App Voice &amp; Pronunciation Studio (Global Voice)</span>
+          <span class="badge badge-inf" id="voiceStatusBadge">Active</span>
+        </div>
+        <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">
+          Yahan jo voice aur speed select karenge, wahi pure app (Daily Vocab, Synonyms Bank, 99 English Rules, Smart Book &amp; Concept Cards) mein chalegi.
+        </p>
+        <div class="row" style="margin-bottom:10px;">
+          <div style="flex:1.4; min-width:190px;">
+            <label style="font-size:12px; color:var(--muted); display:block; margin-bottom:4px;">Select Voice:</label>
+            <select id="globalVoiceSelect" class="input-box" style="margin-bottom:0;" onchange="updateVoicePref('voiceURI', this.value)"></select>
+          </div>
+          <div style="flex:0.9; min-width:140px;">
+            <label style="font-size:12px; color:var(--muted); display:block; margin-bottom:4px;">Fallback Accent:</label>
+            <select id="globalLangSelect" class="input-box" style="margin-bottom:0;" onchange="updateVoicePref('lang', this.value)">
+              <option value="en-IN">🇮🇳 English (India)</option>
+              <option value="en-GB">🇬🇧 English (UK)</option>
+              <option value="en-US">🇺🇸 English (US)</option>
+              <option value="hi-IN">🇮🇳 Hindi (भारत)</option>
+            </select>
+          </div>
+        </div>
+        <div class="row" style="margin-bottom:10px;">
+          <div style="flex:1; min-width:140px;">
+            <label style="font-size:12px; color:var(--muted); display:block; margin-bottom:4px;">Speed: <b id="voiceRateVal">0.95x</b></label>
+            <input type="range" id="voiceRateSlider" min="0.7" max="1.3" step="0.05" value="0.95" style="width:100%; accent-color:var(--primary);" oninput="updateVoicePref('rate', this.value)">
+          </div>
+          <div style="flex:1; min-width:140px;">
+            <label style="font-size:12px; color:var(--muted); display:block; margin-bottom:4px;">Pitch: <b id="voicePitchVal">1.0</b></label>
+            <input type="range" id="voicePitchSlider" min="0.8" max="1.2" step="0.05" value="1.0" style="width:100%; accent-color:var(--primary);" oninput="updateVoicePref('pitch', this.value)">
+          </div>
+        </div>
+        <div class="row" style="margin-bottom:10px; gap:6px;">
+          <button class="chip-btn" onclick="applyVoicePreset('commander')">🎖️ Commander Crisp</button>
+          <button class="chip-btn" onclick="applyVoicePreset('mentor')">🎓 Calm Mentor</button>
+          <button class="chip-btn" onclick="applyVoicePreset('rapid')">⚡ Rapid Revision</button>
+          <button class="chip-btn" onclick="applyVoicePreset('hindi')">🇮🇳 Hindi Clear</button>
+        </div>
+        <div class="row">
+          <button class="btn btn-primary btn-sm" style="flex:1;" onclick="testGlobalVoice()">🔊 Test Selected Voice</button>
+          <button class="btn btn-outline btn-sm" onclick="stopGlobalVoice()">⏹ Stop</button>
+        </div>
+      </div>
       <div class="card">
         <div class="card-title"><span>🔠 Font Optimization Tool (Reading Comfort)</span><span class="badge badge-inf" id="fontOptReadout">16px • 1.65</span></div>
         <div class="row" style="margin-bottom:12px;">
@@ -1341,6 +1443,8 @@
         font: "'Inter', 'Segoe UI', system-ui, sans-serif", fontSize: 16, lineHeight: '1.65', fontWeight: '400', wide: false
       },
       pomoState: { selectedMins: 25, totalSeconds: 1500, endTimestamp: null, elapsedToCredit: 0 },
+      voicePrefs: { voiceURI: "", lang: "en-IN", rate: 0.95, pitch: 1.0 },
+      rulesShowHindi: true,
       quizScore: 0,
       quizStreak: 0,
       studyMins: 0
@@ -1486,6 +1590,7 @@
     }
 
     function switchTab(tabId, btnEl) {
+      stopGlobalVoice();
       document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       const target = document.getElementById('tab-' + tabId);
@@ -1618,7 +1723,12 @@
       appData.themePrefs.customBg = document.getElementById('customBgPicker').value;
       appData.themePrefs.customAccent = document.getElementById('customAccentPicker').value;
       appData.themePrefs.label = 'Custom Mood';
-      applySavedThemePrefs(); syncData();
+      applySavedThemePrefs();
+    syncVoiceControlsUI();
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = populateVoiceList;
+      setTimeout(populateVoiceList, 400);
+    } syncData();
     }
     function applyFontStyle(fontVal) { appData.themePrefs.font = fontVal; applySavedThemePrefs(); syncData(); showToast('Font family updated!', 'success'); }
     function applyFontSize(pxVal) { appData.themePrefs.fontSize = Number(pxVal) || 16; applySavedThemePrefs(); syncData(); }
@@ -1664,7 +1774,7 @@
       return VOCAB_HI_MAP[key] || EXTRA_HINDI[key] || '';
     }
 
-    const NDA_99_RULES = [{"id":1,"title":"Neither...nor / Either...or","rule":"When two subjects are joined by 'neither...nor' or 'either...or', the verb agrees in number and person with the NEAREST subject.","ex":"Neither the captain nor the players WERE present. (Nearest subject 'players' is plural)"},{"id":2,"title":"Along with / As well as / Together with","rule":"When two subjects are joined by 'along with', 'as well as', 'together with', 'in addition to', or 'besides', the verb agrees with the FIRST subject.","ex":"The commander, along with his soldiers, IS marching. (First subject 'commander' is singular)"},{"id":3,"title":"Each / Every / Everyone / Anyone","rule":"Distributive pronouns and indefinite pronouns like 'each', 'every', 'everyone', 'someone', 'nobody', 'many a' always take a SINGULAR verb and singular pronoun.","ex":"Each of the cadets HAS submitted his report."},{"id":4,"title":"One of the + Plural Noun","rule":"'One of the' is always followed by a PLURAL noun, but the main verb remains SINGULAR (unless a relative pronoun 'who/which/that' precedes the verb).","ex":"One of the officers IS from Pune. / He is one of those officers who ARE always punctual."},{"id":5,"title":"No sooner...than","rule":"'No sooner' is always paired with 'than' (never 'when' or 'then') and uses inversion (did/had + subject) when starting a sentence.","ex":"No sooner did the bell ring THAN the cadets rushed out."},{"id":6,"title":"Hardly / Scarcely...when","rule":"'Hardly' and 'Scarcely' are always paired with 'when' (or 'before'), never 'than'. They also take inversion if placed at the start.","ex":"Scarcely had he reached the camp WHEN it started raining."},{"id":7,"title":"Lest...should","rule":"'Lest' means 'for fear that'. It is always followed by 'should' (or base subjunctive verb) and NEVER takes 'not' because it is already negative.","ex":"Work hard lest you SHOULD fail."},{"id":8,"title":"Unless & Until (No Double Negative)","rule":"'Unless' expresses condition and 'Until' expresses time. Both are negative in sense, so never use 'not', 'no', or 'never' in their clause.","ex":"Unless you work hard, you cannot clear NDA."},{"id":9,"title":"Latin Adjectives (-ior) + to","rule":"Adjectives ending in '-ior' (senior, junior, superior, inferior, prior, anterior, posterior) and 'prefer' take 'to', never 'than'.","ex":"He is senior TO me by two years."},{"id":10,"title":"Uncountable Nouns (Singular Only)","rule":"Luggage, baggage, furniture, advice, information, scenery, poetry, machinery, and stationery have no plural '-s' and take a singular verb.","ex":"His luggage WAS misplaced at the station."},{"id":11,"title":"Plural-Looking Subjects (-ics / News)","rule":"Subject names ending in '-ics' (Mathematics, Physics, Politics) and words like News, Measles, Rickets, Billiards take a SINGULAR verb.","ex":"Mathematics IS my favourite subject for NDA."},{"id":12,"title":"Plural-Only Nouns","rule":"Nouns with two inseparable parts (Scissors, Trousers, Spectacles, Binoculars, Tongs) and Alms, Premises, Congratulations take a PLURAL verb.","ex":"My spectacles ARE missing."},{"id":13,"title":"Collective Nouns (Unit vs Divided)","rule":"Jury, Team, Committee, Audience take a singular verb when acting as one unit, and a plural verb when divided in opinion.","ex":"The jury WAS unanimous. / The jury WERE divided in their opinions."},{"id":14,"title":"Since vs For (Time)","rule":"'Since' denotes a specific starting point in time (2020, Monday, morning), while 'For' denotes a duration/period (3 years, 2 hours).","ex":"He has been training SINCE 2022. / He trained FOR three years."},{"id":15,"title":"Unreal / Hypothetical Condition (If I were)","rule":"In imaginary or impossible present conditions, 'were' is used for all subjects (I, he, she, it).","ex":"If I WERE a pilot, I would fly Rafale."},{"id":16,"title":"Third Conditional (Had + V3 → Would have + V3)","rule":"To express an unfulfilled past condition, use 'Had + V3' in the if-clause and 'would have + V3' in the main clause.","ex":"If he HAD studied, he WOULD HAVE cleared the exam."},{"id":17,"title":"One as Subject → One's","rule":"When 'One' is used as an indefinite subject, its possessive adjective must be 'one's' (never 'his' or 'their').","ex":"One must always keep ONE'S promise."},{"id":18,"title":"Between vs Among","rule":"'Between' is used for two entities (or reciprocal relationships among a specific group); 'Among' is used for more than two.","ex":"Distribute sweets BETWEEN Ram and Shyam. / Distribute them AMONG the cadets."},{"id":19,"title":"Beside vs Besides","rule":"'Beside' means 'by the side of / next to', whereas 'Besides' means 'in addition to / apart from'.","ex":"Sit BESIDE me. / BESIDES Maths, he studies Physics."},{"id":20,"title":"A Number of vs The Number of","rule":"'A number of + plural noun' means 'many' and takes a PLURAL verb. 'The number of + plural noun' takes a SINGULAR verb.","ex":"A number of cadets ARE present. / The number of cadets IS 300."},{"id":21,"title":"Few / A Few / The Few","rule":"Used with countable nouns: 'Few' = almost none (negative); 'A few' = some; 'The few' = all that are available.","ex":"A FEW cadets attended the extra session."},{"id":22,"title":"Little / A Little / The Little","rule":"Used with uncountable nouns: 'Little' = negligible; 'A little' = some; 'The little' = whatever small amount exists.","ex":"A LITTLE knowledge is a dangerous thing."},{"id":23,"title":"It is high time + V2","rule":"Expressions like 'It is time', 'It is high time', 'It is about time' followed by a subject always take Simple Past (V2).","ex":"It is high time you STARTED preparing seriously."},{"id":24,"title":"Gerund (V-ing) After Specific Verbs & Phrases","rule":"Verbs/phrases like avoid, enjoy, mind, worth, look forward to, accustomed to, used to (with be/get) are followed by Gerund (V-ing).","ex":"I look forward to MEETING you at the academy."},{"id":25,"title":"Superfluous Words (Redundancy)","rule":"Avoid double-meaning words: never write 'return back', 'cousin brother', 'final conclusion', 'enter into (a room)', or 'repeat again'.","ex":"He entered the room quietly. (Not 'entered into')"},{"id":26,"title":"Question Tag Polarity","rule":"A positive statement takes a negative question tag, while a negative statement (including hardly, seldom, scarcely, never) takes a positive tag.","ex":"He seldom comes late, DOES he?"},{"id":27,"title":"Each other vs One another","rule":"'Each other' is used for two persons/things, while 'One another' is used for more than two.","ex":"The two brothers help EACH OTHER."},{"id":28,"title":"Parallel Comparatives (The...the)","rule":"To show proportional increase or decrease, use 'The + comparative..., the + comparative...' in both clauses.","ex":"THE higher you climb, THE colder it gets."},{"id":29,"title":"Comprise vs Consist of","rule":"'Comprise' in active voice NEVER takes 'of' (it means 'consist of'). 'Consist' always takes 'of'.","ex":"The NDA paper COMPRISES Maths and GAT."},{"id":30,"title":"Use of 'Not only...but also'","rule":"Correlative conjunctions 'not only...but also' must connect parallel grammatical structures (noun with noun, verb with verb).","ex":"He is not only brave BUT ALSO intelligent."},{"id":31,"title":"Both...and (Not 'as well as')","rule":"'Both' is always followed by 'and', never 'as well as' or 'along with'. Also, 'both' is not used in negative sentences.","ex":"BOTH Ram AND Shyam attended the parade."},{"id":32,"title":"Although / Though...yet","rule":"'Although' and 'Though' are followed by 'yet' or a comma (,), never by 'but'.","ex":"Although he was tired, YET he completed the run."},{"id":33,"title":"Same...that / Same...as","rule":"'The same' is followed by 'that' when a verb follows, and by 'as' when no verb follows.","ex":"This is the same book THAT I bought yesterday."},{"id":34,"title":"Such...as / Such...that","rule":"'Such' is followed by 'as' to show category/example, and by 'that' to show result/effect.","ex":"He is not SUCH a fool AS you think. / It was SUCH a cold night THAT we stayed indoors."},{"id":35,"title":"So...that vs Too...to","rule":"'So + adj + that' takes a full clause (cannot/could not), whereas 'Too + adj + to' takes an infinitive.","ex":"He is TOO weak TO walk. = He is SO weak THAT he cannot walk."},{"id":36,"title":"Comparison of Equal Degree (As...as / So...as)","rule":"'As...as' is used in both affirmative and negative sentences; 'So...as' is used only in negative sentences.","ex":"He is as brave as a lion. / He is not SO tall AS his brother."},{"id":37,"title":"Double Comparatives & Superlatives Forbidden","rule":"Never use two comparative ('more better') or two superlative ('most tallest') forms together.","ex":"He is MUCH better today. (Not 'more better')"},{"id":38,"title":"Comparison Between Two vs Many","rule":"Use Comparative degree (+ 'the' when 'of the two' is used) for two, and Superlative degree for more than two.","ex":"She is THE wiser of the two sisters."},{"id":39,"title":"Preferable Takes 'to' (No 'more')","rule":"'Preferable' is already comparative in meaning; never use 'more' before it, and always follow it with 'to'.","ex":"Death is PREFERABLE TO dishonour."},{"id":40,"title":"Older vs Elder","rule":"'Elder/Eldest' is used only for family members (blood relation) and never takes 'than'; 'Older/Oldest' is used for age/objects and takes 'than'.","ex":"He is my ELDER brother. / He is OLDER THAN his friend."},{"id":41,"title":"Farther vs Further","rule":"'Farther' refers to physical distance, while 'Further' means 'additional' or 'more'.","ex":"Delhi is FARTHER than Agra. / No FURTHER orders were given."},{"id":42,"title":"Later vs Latter","rule":"'Later' refers to time, whereas 'Latter' refers to the second of two things/persons mentioned.","ex":"He arrived LATER than expected. / Of tea and coffee, I prefer the LATTER."},{"id":43,"title":"Many a + Singular Noun + Singular Verb","rule":"'Many a/an' takes a singular noun and a singular verb, though it means 'many'.","ex":"MANY A cadet HAS won the gallantry award."},{"id":44,"title":"More than one + Singular Noun","rule":"'More than one' takes a singular noun and singular verb, whereas 'More + plural noun + than one' takes a plural verb.","ex":"More than one officer WAS honoured. / More officers than one WERE honoured."},{"id":45,"title":"Nothing but + Noun → Singular Verb","rule":"When 'Nothing but' introduces a subject, the verb is always SINGULAR even if the noun is plural.","ex":"Nothing but trees WAS visible in the valley."},{"id":46,"title":"Pair Nouns Treated as Singular","rule":"Expressions like 'Bread and butter', 'Slow and steady', 'Horse and carriage', 'Rice and curry' representing one idea take a SINGULAR verb.","ex":"Slow and steady WINS the race."},{"id":47,"title":"Article 'The' Determines Singular vs Plural","rule":"When two nouns share ONE 'the', they refer to one person (singular verb). When BOTH have 'the', they refer to two persons (plural verb).","ex":"The captain and coach IS here. / The captain and THE coach ARE here."},{"id":48,"title":"Distance / Weight / Amount as a Whole","rule":"Plural numbers denoting a single fixed sum, distance, weight, or period take a SINGULAR verb.","ex":"Ten kilometres IS a long distance to run."},{"id":49,"title":"Fractions & Percentages Verb Rule","rule":"With 'Half of', 'Two-thirds of', 'Most of', '20% of', the verb agrees with the noun following 'of'.","ex":"Half of the cake IS gone. / Half of the cadets ARE absent."},{"id":50,"title":"Who vs Whom","rule":"'Who' is used as a subject (followed by a verb); 'Whom' is used as an object (followed by subject + verb).","ex":"The boy WHO won the medal is my friend. / The officer WHOM you met is my CO."},{"id":51,"title":"Whose vs Which (Possession)","rule":"'Whose' is used for persons (and sometimes things), while 'Of which' is preferred for non-living things in formal grammar.","ex":"The house WHOSE roof / the roof OF WHICH collapsed was old."},{"id":52,"title":"Superlative / All / Only / Nothing + That","rule":"After superlative adjectives, 'all', 'only', 'none', 'nothing', 'the same', always use relative pronoun 'that' (not 'who/which').","ex":"All THAT glitters is not gold. / This is the best book THAT I have read."},{"id":53,"title":"Order of Pronouns (231 vs 123)","rule":"For good/neutral actions, order is 2nd, 3rd, 1st person (231: You, he and I). For admitting guilt/mistakes, order is 1st, 2nd, 3rd (123: I, you and he).","ex":"You, he and I ARE friends. / I, you and he ARE to blame."},{"id":54,"title":"Reflexive Pronoun After Specific Verbs","rule":"Verbs like avail, absent, enjoy (without object), pride, acquit, resign, adapt take a reflexive pronoun (himself, myself).","ex":"He availed HIMSELF of the opportunity."},{"id":55,"title":"Verbs Without Reflexive Pronoun","rule":"Keep, stop, turn, qualify, bathe, move, rest, hide NEVER take a reflexive pronoun.","ex":"He hid behind the wall. (Not 'hid himself')"},{"id":56,"title":"Subjective Case After 'Than / As' & 'It is'","rule":"After 'It is / It was' and in comparisons after 'than/as' (when comparing subjects), use subjective pronoun (I, he, she, we).","ex":"It was HE who helped me. / She runs faster than I (do)."},{"id":57,"title":"Objective Case After Prepositions & 'Let'","rule":"After prepositions (between, except, like, for) and 'let', always use objective case (me, him, her, us, them).","ex":"Between you and ME, he is honest. / Let HIM go."},{"id":58,"title":"Possessive Before Gerund (V-ing)","rule":"A noun or pronoun placed directly before a Gerund (V-ing) must be in the POSSESSIVE case (my, his, Ram's).","ex":"I don't mind HIS coming late."},{"id":59,"title":"Subjunctive Mood: Suggest / Demand / Insist","rule":"Verbs like suggest, propose, recommend, demand, insist followed by 'that' take base verb (V1) or 'should + V1'.","ex":"The doctor suggested that he TAKE rest."},{"id":60,"title":"Had Better / Would Rather + Bare Infinitive","rule":"'Had better', 'would rather', 'would sooner' are followed by bare infinitive (V1 without 'to').","ex":"You had better LEAVE now."},{"id":61,"title":"Causative Verbs: Make / Let / Bid + V1","rule":"In active voice, 'make', 'let', 'bid', 'see', 'hear', 'watch' take a bare infinitive (V1 without 'to'). In passive, 'make' takes 'to + V1'.","ex":"He made me LAUGH. / I was made TO laugh."},{"id":62,"title":"Dare & Need as Semi-Modals","rule":"In negative/interrogative sentences as modals, 'need not' and 'dare not' take V1 without 'to' and have no '-s'.","ex":"He need not GO there. (Not 'needs not to go')"},{"id":63,"title":"Used to (Past Habit) vs Be Used to (Accustomed)","rule":"'Subject + used to + V1' shows past habit. 'Subject + is/am/are + used to + V-ing' shows present habit.","ex":"He used to smoke. / He is used to WORKING hard."},{"id":64,"title":"Past Action with Specific Time → Simple Past (V2)","rule":"If a sentence has a past time marker (yesterday, ago, last year, in 1947), ALWAYS use Simple Past (V2), never Present Perfect.","ex":"India GOT independence in 1947. (Not 'has got')"},{"id":65,"title":"Two Past Actions: Earlier = Had + V3, Later = V2","rule":"When two actions happen in the past, the earlier one takes Past Perfect (had + V3) and the later one takes Simple Past (V2).","ex":"The train HAD LEFT before I reached the station."},{"id":66,"title":"Present Perfect + Since + Simple Past","rule":"When 'since' joins two clauses as a time conjunction, the main clause is in Present Perfect and the 'since'-clause is in Simple Past (V2).","ex":"Ten years HAVE PASSED since I left school."},{"id":67,"title":"Stative Verbs Avoid Continuous (-ing)","rule":"Verbs of perception/emotion/possession (know, believe, love, hate, own, belong, resemble, seem) are rarely used in continuous (-ing) form.","ex":"I KNOW the answer. (Not 'I am knowing')"},{"id":68,"title":"Future Conditional: If + Present → Future","rule":"In open/probable conditions, the 'if/when/until/as soon as' clause takes Simple Present (never 'will/shall'), and the main clause takes Future.","ex":"If it RAINS, we will cancel the drill."},{"id":69,"title":"By the time + Present → Future Perfect","rule":"'By the time + Simple Present' pairs with 'will have + V3' (Future Perfect).","ex":"By the time you arrive, we WILL HAVE FINISHED the test."},{"id":70,"title":"Lay vs Lie","rule":"'Lie – lay – lain' means to recline/rest (intransitive). 'Lay – laid – laid' means to put/place something (transitive).","ex":"He LAY down to rest. / She LAID the book on the table."},{"id":71,"title":"Hang: Hanged vs Hung","rule":"'Hanged' is used for execution by hanging; 'Hung' is used for suspending objects (pictures, clothes).","ex":"The traitor was HANGED. / He HUNG the uniform in the closet."},{"id":72,"title":"Rise vs Raise","rule":"'Rise – rose – risen' means to go up on its own (intransitive). 'Raise – raised – raised' means to lift something (transitive).","ex":"The sun RISES in the east. / RAISE your hands."},{"id":73,"title":"Found vs Find","rule":"'Find – found – found' means to discover. 'Found – founded – founded' means to establish.","ex":"NDA was FOUNDED in 1954."},{"id":74,"title":"Die of (Disease) vs Die from (Cause)","rule":"Use 'die of' for a disease/hunger/thirst, and 'die from' for an external cause (wound, overeating, snakebite).","ex":"He died OF malaria. / He died FROM a gunshot wound."},{"id":75,"title":"Angry with (Person) vs Angry at (Thing)","rule":"Use 'angry with' for a living person, and 'angry at/about' for a situation or behaviour.","ex":"The instructor was angry WITH the cadet AT his carelessness."},{"id":76,"title":"Agree with (Person) vs Agree to (Proposal)","rule":"Use 'agree with' for a person/opinion, and 'agree to' for a proposal/plan/terms.","ex":"I agree WITH you, and I agree TO your plan."},{"id":77,"title":"Differ with (Opinion) vs Differ from (Appearance)","rule":"Use 'differ with' when disagreeing with someone, and 'differ from' when contrasting qualities.","ex":"I differ WITH you on this point. / Gold differs FROM brass."},{"id":78,"title":"Wait for vs Await (No 'for')","rule":"'Wait' takes 'for', whereas 'Await' already means 'wait for' and takes NO preposition.","ex":"We are WAITING FOR the result. = We are AWAITING the result."},{"id":79,"title":"Discuss / Describe / Order / Attack (No Preposition)","rule":"Transitive verbs like discuss, describe, order, attack, resemble, investigate, marry (active) take NO preposition before their direct object.","ex":"We discussed the plan. (Not 'discussed about')"},{"id":80,"title":"Prevent / Prohibit / Abstain / Refrain + From + V-ing","rule":"These verbs are always followed by 'from + V-ing' (Gerund).","ex":"He prevented me FROM making a mistake."},{"id":81,"title":"In vs Into (Static vs Motion)","rule":"'In' shows static position inside; 'Into' shows inward movement or transformation.","ex":"The cadets are IN the hall. / He jumped INTO the river."},{"id":82,"title":"On vs Upon (Static vs Motion)","rule":"'On' shows rest on a surface; 'Upon' shows upward/onto movement.","ex":"The book is ON the desk. / The tiger sprang UPON the deer."},{"id":83,"title":"By (Agent) vs With (Instrument)","rule":"In passive voice, 'by' introduces the doer/agent, while 'with' introduces the tool/instrument.","ex":"The letter was written BY him WITH a pen."},{"id":84,"title":"In spite of vs Despite (No 'of')","rule":"'In spite' takes 'of', whereas 'Despite' NEVER takes 'of'.","ex":"DESPITE his injury, he completed the race."},{"id":85,"title":"Article 'A/An' Depends on Sound","rule":"Use 'an' before vowel SOUNDS (an honest man, an M.P., an hour), and 'a' before consonant sounds (a university, a one-rupee note, a European).","ex":"He is AN honest officer studying at A university."},{"id":86,"title":"Article 'The' Before Musical Instruments & Inventions","rule":"Use 'the' before musical instruments (play the guitar) and scientific inventions (invented the telescope).","ex":"She plays THE violin brilliantly."},{"id":87,"title":"Zero Article Before Meals, Languages & Abstract Nouns","rule":"No article is used before meals (breakfast, lunch), languages (English), or general abstract/material nouns unless specified.","ex":"We had breakfast at 7 AM. / THE breakfast you made was delicious."},{"id":88,"title":"No Article After 'Kind of / Sort of / Type of'","rule":"Do not put 'a/an' after 'kind of', 'sort of', 'type of', or 'manner of'.","ex":"What kind of officer is he? (Not 'kind of an officer')"},{"id":89,"title":"Dangling Participle Rule","rule":"A participle phrase at the start of a sentence must logically refer to the subject of the main clause.","ex":"Walking in the park, HE saw a snake. (Not 'Walking in the park, a snake bit him')"},{"id":90,"title":"Split Infinitive Avoidance","rule":"Keep 'to + V1' together; place adverbs before 'to' or after the verb rather than splitting 'to' and V1.","ex":"He decided TO work HARD. (Preferred over 'to hardly work')"},{"id":91,"title":"Adjective vs Adverb After Linking Verbs","rule":"Linking/sense verbs (look, feel, smell, taste, sound, seem, become) take an ADJECTIVE, not an adverb.","ex":"The soup smells DELICIOUS. (Not 'deliciously')"},{"id":92,"title":"Hard vs Hardly / Late vs Lately","rule":"'Hard' = diligently; 'Hardly' = scarcely/almost not. 'Late' = after time; 'Lately' = recently.","ex":"He works HARD. / He HARDLY sleeps. / Have you met him LATELY?"},{"id":93,"title":"Scarcely / Seldom / Never Inversion","rule":"When a negative adverb (Never, Seldom, Hardly, Rarely, Only then) starts a sentence, use auxiliary + subject inversion.","ex":"Never HAVE I seen such discipline."},{"id":94,"title":"Hyphenated Compound Nouns Are Singular","rule":"In hyphenated expressions with numbers (a five-year plan, a ten-rupee note, a two-hour exam), the unit noun stays SINGULAR.","ex":"I have a FIVE-HUNDRED-RUPEE note. (Not 'rupees')"},{"id":95,"title":"Nouns Ending in '-s' Singular in Meaning","rule":"Summons (singular) → Summonses (plural). Innings, Series, Species, Deer, Sheep have the same singular and plural form.","ex":"Two DEER were spotted. / A SUMMONS was issued."},{"id":96,"title":"Hundred / Thousand / Million Without 's'","rule":"When preceded by a definite number (two hundred, five thousand), do NOT add '-s'. Add '-s' only for indefinite numbers (hundreds of).","ex":"Five THOUSAND cadets marched. / THOUSANDS OF people watched."},{"id":97,"title":"Passive Voice of 'Who' → 'By whom'","rule":"Questions starting with 'Who' change to 'By whom + auxiliary + subject + V3' in passive voice.","ex":"Who wrote this? → BY WHOM was this written?"},{"id":98,"title":"Indirect Speech Tense & Universal Truth","rule":"In indirect speech, past reporting verb shifts tense back, EXCEPT for universal truths, habits, or proverbs.","ex":"The teacher said that the earth MOVES round the sun."},{"id":99,"title":"Subjunctive 'I wish / As if' + Were / Had","rule":"With 'I wish', 'as if', 'as though', use 'were' for present unreal state and 'had + V3' for past regret.","ex":"He talks AS IF he WERE the commander."}];
+    const NDA_99_RULES = [{"id":1,"title":"Neither...nor / Either...or","rule":"When two subjects are joined by 'neither...nor' or 'either...or', the verb agrees in number and person with the NEAREST subject.","ex":"Neither the captain nor the players WERE present. (Nearest subject 'players' is plural)","hi":"जब दो Subject 'neither...nor' या 'either...or' से जुड़े हों, तो Verb हमेशा सबसे नज़दीकी (दूसरे) Subject के अनुसार लगती है।","ex2":"NDA Tip: Remember Rule 1 (Neither...nor / Either...or) for Spotting Errors & Sentence Improvement."},{"id":2,"title":"Along with / As well as / Together with","rule":"When two subjects are joined by 'along with', 'as well as', 'together with', 'in addition to', or 'besides', the verb agrees with the FIRST subject.","ex":"The commander, along with his soldiers, IS marching. (First subject 'commander' is singular)","hi":"जब दो Subject 'along with', 'as well as', 'together with', या 'besides' से जुड़े हों, तो Verb हमेशा पहले Subject के अनुसार लगती है।","ex2":"NDA Tip: Remember Rule 2 (Along with / As well as / Together with) for Spotting Errors & Sentence Improvement."},{"id":3,"title":"Each / Every / Everyone / Anyone","rule":"Distributive pronouns and indefinite pronouns like 'each', 'every', 'everyone', 'someone', 'nobody', 'many a' always take a SINGULAR verb and singular pronoun.","ex":"Each of the cadets HAS submitted his report.","hi":"'Each', 'every', 'everyone', 'someone', 'nobody', 'many a' के साथ हमेशा Singular Verb और Singular Pronoun लगता है।","ex2":"NDA Tip: Remember Rule 3 (Each / Every / Everyone / Anyone) for Spotting Errors & Sentence Improvement."},{"id":4,"title":"One of the + Plural Noun","rule":"'One of the' is always followed by a PLURAL noun, but the main verb remains SINGULAR (unless a relative pronoun 'who/which/that' precedes the verb).","ex":"One of the officers IS from Pune. / He is one of those officers who ARE always punctual.","hi":"'One of the' के बाद Noun हमेशा Plural आता है, लेकिन मुख्य Verb हमेशा Singular रहती है (जब तक बीच में who/which न हो)।","ex2":"NDA Tip: Remember Rule 4 (One of the + Plural Noun) for Spotting Errors & Sentence Improvement."},{"id":5,"title":"No sooner...than","rule":"'No sooner' is always paired with 'than' (never 'when' or 'then') and uses inversion (did/had + subject) when starting a sentence.","ex":"No sooner did the bell ring THAN the cadets rushed out.","hi":"'No sooner' के साथ हमेशा 'than' का प्रयोग होता है ('when' या 'then' का नहीं), और शुरुआत में आने पर Inversion (did/had + subject) लगता है।","ex2":"NDA Tip: Remember Rule 5 (No sooner...than) for Spotting Errors & Sentence Improvement."},{"id":6,"title":"Hardly / Scarcely...when","rule":"'Hardly' and 'Scarcely' are always paired with 'when' (or 'before'), never 'than'. They also take inversion if placed at the start.","ex":"Scarcely had he reached the camp WHEN it started raining.","hi":"'Hardly' और 'Scarcely' के साथ हमेशा 'when' (या 'before') आता है, 'than' कभी नहीं आता।","ex2":"NDA Tip: Remember Rule 6 (Hardly / Scarcely...when) for Spotting Errors & Sentence Improvement."},{"id":7,"title":"Lest...should","rule":"'Lest' means 'for fear that'. It is always followed by 'should' (or base subjunctive verb) and NEVER takes 'not' because it is already negative.","ex":"Work hard lest you SHOULD fail.","hi":"'Lest' का अर्थ है 'कहीं ऐसा न हो कि'। इसके बाद हमेशा 'should' (या V1) आता है और 'not' कभी नहीं लगता।","ex2":"NDA Tip: Remember Rule 7 (Lest...should) for Spotting Errors & Sentence Improvement."},{"id":8,"title":"Unless & Until (No Double Negative)","rule":"'Unless' expresses condition and 'Until' expresses time. Both are negative in sense, so never use 'not', 'no', or 'never' in their clause.","ex":"Unless you work hard, you cannot clear NDA.","hi":"'Unless' (शर्त) और 'Until' (समय) दोनों नकारात्मक हैं; इनके clause में कभी 'not' या 'never' न लगाएं।","ex2":"NDA Tip: Remember Rule 8 (Unless & Until (No Double Negative)) for Spotting Errors & Sentence Improvement."},{"id":9,"title":"Latin Adjectives (-ior) + to","rule":"Adjectives ending in '-ior' (senior, junior, superior, inferior, prior, anterior, posterior) and 'prefer' take 'to', never 'than'.","ex":"He is senior TO me by two years.","hi":"'-ior' पर खत्म होने वाले Latin Adjectives (senior, junior, superior, inferior, prior) और 'prefer' के साथ 'to' लगता है, 'than' नहीं।","ex2":"NDA Tip: Remember Rule 9 (Latin Adjectives (-ior) + to) for Spotting Errors & Sentence Improvement."},{"id":10,"title":"Uncountable Nouns (Singular Only)","rule":"Luggage, baggage, furniture, advice, information, scenery, poetry, machinery, and stationery have no plural '-s' and take a singular verb.","ex":"His luggage WAS misplaced at the station.","hi":"Luggage, baggage, furniture, advice, information, scenery, poetry हमेशा Singular रहते हैं; इनमें '-s' नहीं जुड़ता।","ex2":"NDA Tip: Remember Rule 10 (Uncountable Nouns (Singular Only)) for Spotting Errors & Sentence Improvement."},{"id":11,"title":"Plural-Looking Subjects (-ics / News)","rule":"Subject names ending in '-ics' (Mathematics, Physics, Politics) and words like News, Measles, Rickets, Billiards take a SINGULAR verb.","ex":"Mathematics IS my favourite subject for NDA.","hi":"'-ics' वाले विषय (Mathematics, Physics, Politics) और News, Measles, Billiards दिखने में बहुवचन होते हैं पर Singular Verb लेते हैं।","ex2":"NDA Tip: Remember Rule 11 (Plural-Looking Subjects (-ics / News)) for Spotting Errors & Sentence Improvement."},{"id":12,"title":"Plural-Only Nouns","rule":"Nouns with two inseparable parts (Scissors, Trousers, Spectacles, Binoculars, Tongs) and Alms, Premises, Congratulations take a PLURAL verb.","ex":"My spectacles ARE missing.","hi":"दो भागों वाले शब्द (Scissors, Trousers, Spectacles, Binoculars) और Alms, Premises हमेशा Plural Verb लेते हैं।","ex2":"NDA Tip: Remember Rule 12 (Plural-Only Nouns) for Spotting Errors & Sentence Improvement."},{"id":13,"title":"Collective Nouns (Unit vs Divided)","rule":"Jury, Team, Committee, Audience take a singular verb when acting as one unit, and a plural verb when divided in opinion.","ex":"The jury WAS unanimous. / The jury WERE divided in their opinions.","hi":"Collective Nouns (Jury, Team, Committee) एकमत होने पर Singular और मतभेद होने पर Plural Verb लेते हैं।","ex2":"NDA Tip: Remember Rule 13 (Collective Nouns (Unit vs Divided)) for Spotting Errors & Sentence Improvement."},{"id":14,"title":"Since vs For (Time)","rule":"'Since' denotes a specific starting point in time (2020, Monday, morning), while 'For' denotes a duration/period (3 years, 2 hours).","ex":"He has been training SINCE 2022. / He trained FOR three years.","hi":"'Since' निश्चित शुरुआती समय (Point of time: 2020, Monday) के लिए और 'For' समय अवधि (Duration: 3 years) के लिए आता है।","ex2":"NDA Tip: Remember Rule 14 (Since vs For (Time)) for Spotting Errors & Sentence Improvement."},{"id":15,"title":"Unreal / Hypothetical Condition (If I were)","rule":"In imaginary or impossible present conditions, 'were' is used for all subjects (I, he, she, it).","ex":"If I WERE a pilot, I would fly Rafale.","hi":"काल्पनिक या असंभव वर्तमान शर्त (If I were...) में सभी Subjects के साथ 'were' का प्रयोग होता है।","ex2":"NDA Tip: Remember Rule 15 (Unreal / Hypothetical Condition (If I were)) for Spotting Errors & Sentence Improvement."},{"id":16,"title":"Third Conditional (Had + V3 → Would have + V3)","rule":"To express an unfulfilled past condition, use 'Had + V3' in the if-clause and 'would have + V3' in the main clause.","ex":"If he HAD studied, he WOULD HAVE cleared the exam.","hi":"भूतकाल की अधूरी शर्त (Third Conditional) में If-clause में 'Had + V3' और मुख्य clause में 'would have + V3' लगता है।","ex2":"NDA Tip: Remember Rule 16 (Third Conditional (Had + V3 → Would have + V3)) for Spotting Errors & Sentence Improvement."},{"id":17,"title":"One as Subject → One's","rule":"When 'One' is used as an indefinite subject, its possessive adjective must be 'one's' (never 'his' or 'their').","ex":"One must always keep ONE'S promise.","hi":"जब Subject 'One' हो, तो उसका अपना (Possessive) रूप हमेशा 'one's' होता है, 'his' या 'their' नहीं।","ex2":"NDA Tip: Remember Rule 17 (One as Subject → One's) for Spotting Errors & Sentence Improvement."},{"id":18,"title":"Between vs Among","rule":"'Between' is used for two entities (or reciprocal relationships among a specific group); 'Among' is used for more than two.","ex":"Distribute sweets BETWEEN Ram and Shyam. / Distribute them AMONG the cadets.","hi":"दो व्यक्तियों/वस्तुओं के लिए 'Between' और दो से अधिक के लिए 'Among' का प्रयोग किया जाता है।","ex2":"NDA Tip: Remember Rule 18 (Between vs Among) for Spotting Errors & Sentence Improvement."},{"id":19,"title":"Beside vs Besides","rule":"'Beside' means 'by the side of / next to', whereas 'Besides' means 'in addition to / apart from'.","ex":"Sit BESIDE me. / BESIDES Maths, he studies Physics.","hi":"'Beside' का अर्थ 'बगल में / पास में' और 'Besides' का अर्थ 'के अलावा / अतिरिक्त' होता है।","ex2":"NDA Tip: Remember Rule 19 (Beside vs Besides) for Spotting Errors & Sentence Improvement."},{"id":20,"title":"A Number of vs The Number of","rule":"'A number of + plural noun' means 'many' and takes a PLURAL verb. 'The number of + plural noun' takes a SINGULAR verb.","ex":"A number of cadets ARE present. / The number of cadets IS 300.","hi":"'A number of + Plural Noun' के साथ Plural Verb, जबकि 'The number of + Plural Noun' के साथ Singular Verb लगती है।","ex2":"NDA Tip: Remember Rule 20 (A Number of vs The Number of) for Spotting Errors & Sentence Improvement."},{"id":21,"title":"Few / A Few / The Few","rule":"Used with countable nouns: 'Few' = almost none (negative); 'A few' = some; 'The few' = all that are available.","ex":"A FEW cadets attended the extra session.","hi":"Countable Nouns के लिए: 'Few' (न के बराबर), 'A few' (कुछ), और 'The few' (जो थोड़ा है वह सब)।","ex2":"NDA Tip: Remember Rule 21 (Few / A Few / The Few) for Spotting Errors & Sentence Improvement."},{"id":22,"title":"Little / A Little / The Little","rule":"Used with uncountable nouns: 'Little' = negligible; 'A little' = some; 'The little' = whatever small amount exists.","ex":"A LITTLE knowledge is a dangerous thing.","hi":"Uncountable Nouns के लिए: 'Little' (नगण्य), 'A little' (थोड़ा), और 'The little' (जो भी मौजूद है)।","ex2":"NDA Tip: Remember Rule 22 (Little / A Little / The Little) for Spotting Errors & Sentence Improvement."},{"id":23,"title":"It is high time + V2","rule":"Expressions like 'It is time', 'It is high time', 'It is about time' followed by a subject always take Simple Past (V2).","ex":"It is high time you STARTED preparing seriously.","hi":"'It is time / It is high time / It is about time' के बाद Subject आने पर हमेशा Simple Past (V2) लगता है।","ex2":"NDA Tip: Remember Rule 23 (It is high time + V2) for Spotting Errors & Sentence Improvement."},{"id":24,"title":"Gerund (V-ing) After Specific Verbs & Phrases","rule":"Verbs/phrases like avoid, enjoy, mind, worth, look forward to, accustomed to, used to (with be/get) are followed by Gerund (V-ing).","ex":"I look forward to MEETING you at the academy.","hi":"Avoid, enjoy, mind, worth, look forward to, accustomed to के बाद हमेशा Gerund (V-ing) आता है।","ex2":"NDA Tip: Remember Rule 24 (Gerund (V-ing) After Specific Verbs & Phrases) for Spotting Errors & Sentence Improvement."},{"id":25,"title":"Superfluous Words (Redundancy)","rule":"Avoid double-meaning words: never write 'return back', 'cousin brother', 'final conclusion', 'enter into (a room)', or 'repeat again'.","ex":"He entered the room quietly. (Not 'entered into')","hi":"दोहरे अर्थ वाले अनावश्यक शब्दों से बचें: 'return back', 'cousin brother', 'final conclusion', 'enter into room' गलत हैं।","ex2":"NDA Tip: Remember Rule 25 (Superfluous Words (Redundancy)) for Spotting Errors & Sentence Improvement."},{"id":26,"title":"Question Tag Polarity","rule":"A positive statement takes a negative question tag, while a negative statement (including hardly, seldom, scarcely, never) takes a positive tag.","ex":"He seldom comes late, DOES he?","hi":"Question Tag: सकारात्मक वाक्य का Tag नकारात्मक, और नकारात्मक वाक्य (hardly/seldom/never) का Tag सकारात्मक होता है।","ex2":"NDA Tip: Remember Rule 26 (Question Tag Polarity) for Spotting Errors & Sentence Improvement."},{"id":27,"title":"Each other vs One another","rule":"'Each other' is used for two persons/things, while 'One another' is used for more than two.","ex":"The two brothers help EACH OTHER.","hi":"दो के लिए 'Each other' और दो से अधिक के लिए 'One another' का प्रयोग होता है।","ex2":"NDA Tip: Remember Rule 27 (Each other vs One another) for Spotting Errors & Sentence Improvement."},{"id":28,"title":"Parallel Comparatives (The...the)","rule":"To show proportional increase or decrease, use 'The + comparative..., the + comparative...' in both clauses.","ex":"THE higher you climb, THE colder it gets.","hi":"समानुपातिक वृद्धि/कमी दिखाने के लिए दोनों ओर 'The + Comparative Degree' का प्रयोग होता है।","ex2":"NDA Tip: Remember Rule 28 (Parallel Comparatives (The...the)) for Spotting Errors & Sentence Improvement."},{"id":29,"title":"Comprise vs Consist of","rule":"'Comprise' in active voice NEVER takes 'of' (it means 'consist of'). 'Consist' always takes 'of'.","ex":"The NDA paper COMPRISES Maths and GAT.","hi":"Active voice में 'Comprise' के साथ 'of' नहीं लगता, जबकि 'Consist' के साथ हमेशा 'of' लगता है।","ex2":"NDA Tip: Remember Rule 29 (Comprise vs Consist of) for Spotting Errors & Sentence Improvement."},{"id":30,"title":"Use of 'Not only...but also'","rule":"Correlative conjunctions 'not only...but also' must connect parallel grammatical structures (noun with noun, verb with verb).","ex":"He is not only brave BUT ALSO intelligent.","hi":"'Not only...but also' को हमेशा समान व्याकरणिक इकाइयों (Noun-Noun या Verb-Verb) को जोड़ना चाहिए।","ex2":"NDA Tip: Remember Rule 30 (Use of 'Not only...but also') for Spotting Errors & Sentence Improvement."},{"id":31,"title":"Both...and (Not 'as well as')","rule":"'Both' is always followed by 'and', never 'as well as' or 'along with'. Also, 'both' is not used in negative sentences.","ex":"BOTH Ram AND Shyam attended the parade.","hi":"'Both' के साथ हमेशा 'and' का प्रयोग होता है, 'as well as' या 'along with' का नहीं।","ex2":"NDA Tip: Remember Rule 31 (Both...and (Not 'as well as')) for Spotting Errors & Sentence Improvement."},{"id":32,"title":"Although / Though...yet","rule":"'Although' and 'Though' are followed by 'yet' or a comma (,), never by 'but'.","ex":"Although he was tired, YET he completed the run.","hi":"'Although' और 'Though' के साथ 'yet' या कॉमा (,) लगता है, कभी 'but' नहीं।","ex2":"NDA Tip: Remember Rule 32 (Although / Though...yet) for Spotting Errors & Sentence Improvement."},{"id":33,"title":"Same...that / Same...as","rule":"'The same' is followed by 'that' when a verb follows, and by 'as' when no verb follows.","ex":"This is the same book THAT I bought yesterday.","hi":"'The same' के बाद Verb आने पर 'that' और Verb न होने पर 'as' लगता है।","ex2":"NDA Tip: Remember Rule 33 (Same...that / Same...as) for Spotting Errors & Sentence Improvement."},{"id":34,"title":"Such...as / Such...that","rule":"'Such' is followed by 'as' to show category/example, and by 'that' to show result/effect.","ex":"He is not SUCH a fool AS you think. / It was SUCH a cold night THAT we stayed indoors.","hi":"'Such' के साथ उदाहरण देने के लिए 'as' और परिणाम दिखाने के लिए 'that' लगता है।","ex2":"NDA Tip: Remember Rule 34 (Such...as / Such...that) for Spotting Errors & Sentence Improvement."},{"id":35,"title":"So...that vs Too...to","rule":"'So + adj + that' takes a full clause (cannot/could not), whereas 'Too + adj + to' takes an infinitive.","ex":"He is TOO weak TO walk. = He is SO weak THAT he cannot walk.","hi":"'So + adj + that' में पूरा वाक्य आता है, जबकि 'Too + adj + to' में Infinitive (to + V1) आता है।","ex2":"NDA Tip: Remember Rule 35 (So...that vs Too...to) for Spotting Errors & Sentence Improvement."},{"id":36,"title":"Comparison of Equal Degree (As...as / So...as)","rule":"'As...as' is used in both affirmative and negative sentences; 'So...as' is used only in negative sentences.","ex":"He is as brave as a lion. / He is not SO tall AS his brother.","hi":"समान तुलना में 'As...as' सकारात्मक व नकारात्मक दोनों में आता है, जबकि 'So...as' केवल नकारात्मक वाक्यों में आता है।","ex2":"NDA Tip: Remember Rule 36 (Comparison of Equal Degree (As...as / So...as)) for Spotting Errors & Sentence Improvement."},{"id":37,"title":"Double Comparatives & Superlatives Forbidden","rule":"Never use two comparative ('more better') or two superlative ('most tallest') forms together.","ex":"He is MUCH better today. (Not 'more better')","hi":"एक साथ दो Comparative ('more better') या दो Superlative ('most tallest') शब्दों का प्रयोग वर्जित है।","ex2":"NDA Tip: Remember Rule 37 (Double Comparatives & Superlatives Forbidden) for Spotting Errors & Sentence Improvement."},{"id":38,"title":"Comparison Between Two vs Many","rule":"Use Comparative degree (+ 'the' when 'of the two' is used) for two, and Superlative degree for more than two.","ex":"She is THE wiser of the two sisters.","hi":"दो में तुलना के लिए Comparative (+ 'the' जब 'of the two' हो) और दो से अधिक के लिए Superlative Degree लगती है।","ex2":"NDA Tip: Remember Rule 38 (Comparison Between Two vs Many) for Spotting Errors & Sentence Improvement."},{"id":39,"title":"Preferable Takes 'to' (No 'more')","rule":"'Preferable' is already comparative in meaning; never use 'more' before it, and always follow it with 'to'.","ex":"Death is PREFERABLE TO dishonour.","hi":"'Preferable' स्वयं तुलनात्मक है; इससे पहले 'more' न लगाएं और इसके बाद हमेशा 'to' लगाएं।","ex2":"NDA Tip: Remember Rule 39 (Preferable Takes 'to' (No 'more')) for Spotting Errors & Sentence Improvement."},{"id":40,"title":"Older vs Elder","rule":"'Elder/Eldest' is used only for family members (blood relation) and never takes 'than'; 'Older/Oldest' is used for age/objects and takes 'than'.","ex":"He is my ELDER brother. / He is OLDER THAN his friend.","hi":"'Elder' केवल परिवार (खून के रिश्ते) के लिए आता है ('to' के साथ); 'Older' आयु व वस्तुओं के लिए ('than' के साथ)।","ex2":"NDA Tip: Remember Rule 40 (Older vs Elder) for Spotting Errors & Sentence Improvement."},{"id":41,"title":"Farther vs Further","rule":"'Farther' refers to physical distance, while 'Further' means 'additional' or 'more'.","ex":"Delhi is FARTHER than Agra. / No FURTHER orders were given.","hi":"'Farther' भौतिक दूरी (Distance) के लिए और 'Further' अतिरिक्त/आगे (Additional) के लिए प्रयोग होता है।","ex2":"NDA Tip: Remember Rule 41 (Farther vs Further) for Spotting Errors & Sentence Improvement."},{"id":42,"title":"Later vs Latter","rule":"'Later' refers to time, whereas 'Latter' refers to the second of two things/persons mentioned.","ex":"He arrived LATER than expected. / Of tea and coffee, I prefer the LATTER.","hi":"'Later' समय (देर से) के लिए और 'Latter' दो में से दूसरे (बाद वाले) के लिए प्रयोग होता है।","ex2":"NDA Tip: Remember Rule 42 (Later vs Latter) for Spotting Errors & Sentence Improvement."},{"id":43,"title":"Many a + Singular Noun + Singular Verb","rule":"'Many a/an' takes a singular noun and a singular verb, though it means 'many'.","ex":"MANY A cadet HAS won the gallantry award.","hi":"'Many a/an' के बाद Singular Noun और Singular Verb लगती है, यद्यपि इसका अर्थ बहुवचन होता है।","ex2":"NDA Tip: Remember Rule 43 (Many a + Singular Noun + Singular Verb) for Spotting Errors & Sentence Improvement."},{"id":44,"title":"More than one + Singular Noun","rule":"'More than one' takes a singular noun and singular verb, whereas 'More + plural noun + than one' takes a plural verb.","ex":"More than one officer WAS honoured. / More officers than one WERE honoured.","hi":"'More than one' के साथ Singular Noun/Verb, जबकि 'More + Plural Noun + than one' के साथ Plural Verb लगती है।","ex2":"NDA Tip: Remember Rule 44 (More than one + Singular Noun) for Spotting Errors & Sentence Improvement."},{"id":45,"title":"Nothing but + Noun → Singular Verb","rule":"When 'Nothing but' introduces a subject, the verb is always SINGULAR even if the noun is plural.","ex":"Nothing but trees WAS visible in the valley.","hi":"यदि वाक्य 'Nothing but' से शुरू हो तो Noun Plural होने पर भी Verb हमेशा Singular रहती है।","ex2":"NDA Tip: Remember Rule 45 (Nothing but + Noun → Singular Verb) for Spotting Errors & Sentence Improvement."},{"id":46,"title":"Pair Nouns Treated as Singular","rule":"Expressions like 'Bread and butter', 'Slow and steady', 'Horse and carriage', 'Rice and curry' representing one idea take a SINGULAR verb.","ex":"Slow and steady WINS the race.","hi":"एक ही विचार को दर्शाने वाले युग्म शब्द (Bread and butter, Slow and steady) Singular Verb लेते हैं।","ex2":"NDA Tip: Remember Rule 46 (Pair Nouns Treated as Singular) for Spotting Errors & Sentence Improvement."},{"id":47,"title":"Article 'The' Determines Singular vs Plural","rule":"When two nouns share ONE 'the', they refer to one person (singular verb). When BOTH have 'the', they refer to two persons (plural verb).","ex":"The captain and coach IS here. / The captain and THE coach ARE here.","hi":"दो Nouns से पहले एक 'The' होने पर एक व्यक्ति (Singular Verb), और दोनों के पहले 'The' होने पर दो व्यक्ति (Plural Verb) माने जाते हैं।","ex2":"NDA Tip: Remember Rule 47 (Article 'The' Determines Singular vs Plural) for Spotting Errors & Sentence Improvement."},{"id":48,"title":"Distance / Weight / Amount as a Whole","rule":"Plural numbers denoting a single fixed sum, distance, weight, or period take a SINGULAR verb.","ex":"Ten kilometres IS a long distance to run.","hi":"निश्चित दूरी, वजन, राशि या समय को एक इकाई मानने पर हमेशा Singular Verb लगती है।","ex2":"NDA Tip: Remember Rule 48 (Distance / Weight / Amount as a Whole) for Spotting Errors & Sentence Improvement."},{"id":49,"title":"Fractions & Percentages Verb Rule","rule":"With 'Half of', 'Two-thirds of', 'Most of', '20% of', the verb agrees with the noun following 'of'.","ex":"Half of the cake IS gone. / Half of the cadets ARE absent.","hi":"'Half of', 'Two-thirds of', 'Most of' में Verb हमेशा 'of' के बाद आने वाले Noun के अनुसार लगती है।","ex2":"NDA Tip: Remember Rule 49 (Fractions & Percentages Verb Rule) for Spotting Errors & Sentence Improvement."},{"id":50,"title":"Who vs Whom","rule":"'Who' is used as a subject (followed by a verb); 'Whom' is used as an object (followed by subject + verb).","ex":"The boy WHO won the medal is my friend. / The officer WHOM you met is my CO.","hi":"'Who' Subject (कर्ता) के रूप में और 'Whom' Object (कर्म) के रूप में प्रयोग होता है।","ex2":"NDA Tip: Remember Rule 50 (Who vs Whom) for Spotting Errors & Sentence Improvement."},{"id":51,"title":"Whose vs Which (Possession)","rule":"'Whose' is used for persons (and sometimes things), while 'Of which' is preferred for non-living things in formal grammar.","ex":"The house WHOSE roof / the roof OF WHICH collapsed was old.","hi":"'Whose' व्यक्तियों के लिए और निर्जीव वस्तुओं के लिए औपचारिक रूप से 'Of which' का प्रयोग बेहतर माना जाता है।","ex2":"NDA Tip: Remember Rule 51 (Whose vs Which (Possession)) for Spotting Errors & Sentence Improvement."},{"id":52,"title":"Superlative / All / Only / Nothing + That","rule":"After superlative adjectives, 'all', 'only', 'none', 'nothing', 'the same', always use relative pronoun 'that' (not 'who/which').","ex":"All THAT glitters is not gold. / This is the best book THAT I have read.","hi":"Superlative degree, 'all', 'only', 'none', 'nothing' के बाद Relative Pronoun हमेशा 'that' आता है।","ex2":"NDA Tip: Remember Rule 52 (Superlative / All / Only / Nothing + That) for Spotting Errors & Sentence Improvement."},{"id":53,"title":"Order of Pronouns (231 vs 123)","rule":"For good/neutral actions, order is 2nd, 3rd, 1st person (231: You, he and I). For admitting guilt/mistakes, order is 1st, 2nd, 3rd (123: I, you and he).","ex":"You, he and I ARE friends. / I, you and he ARE to blame.","hi":"Pronouns का क्रम: सामान्य बात में 231 (You, he and I); गलती स्वीकार करने में 123 (I, you and he)।","ex2":"NDA Tip: Remember Rule 53 (Order of Pronouns (231 vs 123)) for Spotting Errors & Sentence Improvement."},{"id":54,"title":"Reflexive Pronoun After Specific Verbs","rule":"Verbs like avail, absent, enjoy (without object), pride, acquit, resign, adapt take a reflexive pronoun (himself, myself).","ex":"He availed HIMSELF of the opportunity.","hi":"Avail, absent, enjoy (बिना object), pride, acquit के बाद Reflexive Pronoun (himself/myself) लगाना आवश्यक है।","ex2":"NDA Tip: Remember Rule 54 (Reflexive Pronoun After Specific Verbs) for Spotting Errors & Sentence Improvement."},{"id":55,"title":"Verbs Without Reflexive Pronoun","rule":"Keep, stop, turn, qualify, bathe, move, rest, hide NEVER take a reflexive pronoun.","ex":"He hid behind the wall. (Not 'hid himself')","hi":"Keep, stop, turn, qualify, bathe, move, rest, hide के बाद कभी भी Reflexive Pronoun नहीं लगता।","ex2":"NDA Tip: Remember Rule 55 (Verbs Without Reflexive Pronoun) for Spotting Errors & Sentence Improvement."},{"id":56,"title":"Subjective Case After 'Than / As' & 'It is'","rule":"After 'It is / It was' and in comparisons after 'than/as' (when comparing subjects), use subjective pronoun (I, he, she, we).","ex":"It was HE who helped me. / She runs faster than I (do).","hi":"'It is / It was' के बाद और 'than/as' के बाद (Subjects की तुलना में) Subjective Pronoun (I, he, she) आता है।","ex2":"NDA Tip: Remember Rule 56 (Subjective Case After 'Than / As' & 'It is') for Spotting Errors & Sentence Improvement."},{"id":57,"title":"Objective Case After Prepositions & 'Let'","rule":"After prepositions (between, except, like, for) and 'let', always use objective case (me, him, her, us, them).","ex":"Between you and ME, he is honest. / Let HIM go.","hi":"Prepositions और 'Let' के बाद हमेशा Objective Pronoun (me, him, her, us, them) का प्रयोग होता है।","ex2":"NDA Tip: Remember Rule 57 (Objective Case After Prepositions & 'Let') for Spotting Errors & Sentence Improvement."},{"id":58,"title":"Possessive Before Gerund (V-ing)","rule":"A noun or pronoun placed directly before a Gerund (V-ing) must be in the POSSESSIVE case (my, his, Ram's).","ex":"I don't mind HIS coming late.","hi":"Gerund (V-ing) से ठीक पहले आने वाला Noun या Pronoun हमेशा Possessive Case (my, his, Ram's) में होता है।","ex2":"NDA Tip: Remember Rule 58 (Possessive Before Gerund (V-ing)) for Spotting Errors & Sentence Improvement."},{"id":59,"title":"Subjunctive Mood: Suggest / Demand / Insist","rule":"Verbs like suggest, propose, recommend, demand, insist followed by 'that' take base verb (V1) or 'should + V1'.","ex":"The doctor suggested that he TAKE rest.","hi":"Suggest, propose, demand, insist के बाद 'that' आने पर Subjunctive Mood (V1 या should + V1) लगता है।","ex2":"NDA Tip: Remember Rule 59 (Subjunctive Mood: Suggest / Demand / Insist) for Spotting Errors & Sentence Improvement."},{"id":60,"title":"Had Better / Would Rather + Bare Infinitive","rule":"'Had better', 'would rather', 'would sooner' are followed by bare infinitive (V1 without 'to').","ex":"You had better LEAVE now.","hi":"'Had better', 'would rather', 'would sooner' के बाद बिना 'to' के V1 (Bare Infinitive) आता है।","ex2":"NDA Tip: Remember Rule 60 (Had Better / Would Rather + Bare Infinitive) for Spotting Errors & Sentence Improvement."},{"id":61,"title":"Causative Verbs: Make / Let / Bid + V1","rule":"In active voice, 'make', 'let', 'bid', 'see', 'hear', 'watch' take a bare infinitive (V1 without 'to'). In passive, 'make' takes 'to + V1'.","ex":"He made me LAUGH. / I was made TO laugh.","hi":"Active voice में make, let, bid के बाद बिना 'to' के V1, लेकिन Passive में 'make' के बाद 'to + V1' आता है।","ex2":"NDA Tip: Remember Rule 61 (Causative Verbs: Make / Let / Bid + V1) for Spotting Errors & Sentence Improvement."},{"id":62,"title":"Dare & Need as Semi-Modals","rule":"In negative/interrogative sentences as modals, 'need not' and 'dare not' take V1 without 'to' and have no '-s'.","ex":"He need not GO there. (Not 'needs not to go')","hi":"नकारात्मक/प्रश्नवाचक में Semi-modal 'need not' और 'dare not' के बाद बिना 'to' के V1 आता है और '-s' नहीं जुड़ता।","ex2":"NDA Tip: Remember Rule 62 (Dare & Need as Semi-Modals) for Spotting Errors & Sentence Improvement."},{"id":63,"title":"Used to (Past Habit) vs Be Used to (Accustomed)","rule":"'Subject + used to + V1' shows past habit. 'Subject + is/am/are + used to + V-ing' shows present habit.","ex":"He used to smoke. / He is used to WORKING hard.","hi":"'Used to + V1' भूतकाल की आदत बताता है, जबकि 'is/am/are + used to + V-ing' वर्तमान की आदत बताता है।","ex2":"NDA Tip: Remember Rule 63 (Used to (Past Habit) vs Be Used to (Accustomed)) for Spotting Errors & Sentence Improvement."},{"id":64,"title":"Past Action with Specific Time → Simple Past (V2)","rule":"If a sentence has a past time marker (yesterday, ago, last year, in 1947), ALWAYS use Simple Past (V2), never Present Perfect.","ex":"India GOT independence in 1947. (Not 'has got')","hi":"यदि वाक्य में भूतकाल का निश्चित समय (yesterday, ago, 1947) हो, तो हमेशा Simple Past (V2) लगाएं।","ex2":"NDA Tip: Remember Rule 64 (Past Action with Specific Time → Simple Past (V2)) for Spotting Errors & Sentence Improvement."},{"id":65,"title":"Two Past Actions: Earlier = Had + V3, Later = V2","rule":"When two actions happen in the past, the earlier one takes Past Perfect (had + V3) and the later one takes Simple Past (V2).","ex":"The train HAD LEFT before I reached the station.","hi":"भूतकाल की दो घटनाओं में पहले हुई घटना के लिए 'Had + V3' और बाद वाली के लिए Simple Past (V2) आता है।","ex2":"NDA Tip: Remember Rule 65 (Two Past Actions: Earlier = Had + V3, Later = V2) for Spotting Errors & Sentence Improvement."},{"id":66,"title":"Present Perfect + Since + Simple Past","rule":"When 'since' joins two clauses as a time conjunction, the main clause is in Present Perfect and the 'since'-clause is in Simple Past (V2).","ex":"Ten years HAVE PASSED since I left school.","hi":"जब 'Since' समय संयोजक के रूप में दो वाक्यों को जोड़े, तो मुख्य वाक्य Present Perfect और since-clause Simple Past में रहता है।","ex2":"NDA Tip: Remember Rule 66 (Present Perfect + Since + Simple Past) for Spotting Errors & Sentence Improvement."},{"id":67,"title":"Stative Verbs Avoid Continuous (-ing)","rule":"Verbs of perception/emotion/possession (know, believe, love, hate, own, belong, resemble, seem) are rarely used in continuous (-ing) form.","ex":"I KNOW the answer. (Not 'I am knowing')","hi":"Stative Verbs (know, believe, own, love, seem, belong) सामान्यतः Continuous (-ing) रूप में प्रयोग नहीं होतीं।","ex2":"NDA Tip: Remember Rule 67 (Stative Verbs Avoid Continuous (-ing)) for Spotting Errors & Sentence Improvement."},{"id":68,"title":"Future Conditional: If + Present → Future","rule":"In open/probable conditions, the 'if/when/until/as soon as' clause takes Simple Present (never 'will/shall'), and the main clause takes Future.","ex":"If it RAINS, we will cancel the drill.","hi":"संभावित भविष्य की शर्त में 'If/When/Until' वाले हिस्से में Simple Present (will नहीं) और मुख्य वाक्य में Future लगता है।","ex2":"NDA Tip: Remember Rule 68 (Future Conditional: If + Present → Future) for Spotting Errors & Sentence Improvement."},{"id":69,"title":"By the time + Present → Future Perfect","rule":"'By the time + Simple Present' pairs with 'will have + V3' (Future Perfect).","ex":"By the time you arrive, we WILL HAVE FINISHED the test.","hi":"'By the time + Simple Present' के साथ मुख्य वाक्य में Future Perfect (will have + V3) आता है।","ex2":"NDA Tip: Remember Rule 69 (By the time + Present → Future Perfect) for Spotting Errors & Sentence Improvement."},{"id":70,"title":"Lay vs Lie","rule":"'Lie – lay – lain' means to recline/rest (intransitive). 'Lay – laid – laid' means to put/place something (transitive).","ex":"He LAY down to rest. / She LAID the book on the table.","hi":"'Lie-lay-lain' का अर्थ लेटना/पड़े रहना और 'Lay-laid-laid' का अर्थ कोई वस्तु रखना होता है।","ex2":"NDA Tip: Remember Rule 70 (Lay vs Lie) for Spotting Errors & Sentence Improvement."},{"id":71,"title":"Hang: Hanged vs Hung","rule":"'Hanged' is used for execution by hanging; 'Hung' is used for suspending objects (pictures, clothes).","ex":"The traitor was HANGED. / He HUNG the uniform in the closet.","hi":"फांसी देने के लिए 'Hanged' और किसी वस्तु (तस्वीर/कपड़े) को लटकाने के लिए 'Hung' का प्रयोग होता है।","ex2":"NDA Tip: Remember Rule 71 (Hang: Hanged vs Hung) for Spotting Errors & Sentence Improvement."},{"id":72,"title":"Rise vs Raise","rule":"'Rise – rose – risen' means to go up on its own (intransitive). 'Raise – raised – raised' means to lift something (transitive).","ex":"The sun RISES in the east. / RAISE your hands.","hi":"'Rise' (अपने आप ऊपर उठना) Intransitive है, जबकि 'Raise' (किसी चीज़ को उठाना) Transitive क्रिया है।","ex2":"NDA Tip: Remember Rule 72 (Rise vs Raise) for Spotting Errors & Sentence Improvement."},{"id":73,"title":"Found vs Find","rule":"'Find – found – found' means to discover. 'Found – founded – founded' means to establish.","ex":"NDA was FOUNDED in 1954.","hi":"'Find-found-found' का अर्थ खोजना है, जबकि 'Found-founded-founded' का अर्थ स्थापना करना है।","ex2":"NDA Tip: Remember Rule 73 (Found vs Find) for Spotting Errors & Sentence Improvement."},{"id":74,"title":"Die of (Disease) vs Die from (Cause)","rule":"Use 'die of' for a disease/hunger/thirst, and 'die from' for an external cause (wound, overeating, snakebite).","ex":"He died OF malaria. / He died FROM a gunshot wound.","hi":"बीमारी/भूख से मृत्यु के लिए 'die of', और बाहरी कारण (घाव/सांप काटना) के लिए 'die from' का प्रयोग होता है।","ex2":"NDA Tip: Remember Rule 74 (Die of (Disease) vs Die from (Cause)) for Spotting Errors & Sentence Improvement."},{"id":75,"title":"Angry with (Person) vs Angry at (Thing)","rule":"Use 'angry with' for a living person, and 'angry at/about' for a situation or behaviour.","ex":"The instructor was angry WITH the cadet AT his carelessness.","hi":"किसी व्यक्ति से नाराजगी के लिए 'angry with' और किसी बात/व्यवहार पर नाराजगी के लिए 'angry at' लगता है।","ex2":"NDA Tip: Remember Rule 75 (Angry with (Person) vs Angry at (Thing)) for Spotting Errors & Sentence Improvement."},{"id":76,"title":"Agree with (Person) vs Agree to (Proposal)","rule":"Use 'agree with' for a person/opinion, and 'agree to' for a proposal/plan/terms.","ex":"I agree WITH you, and I agree TO your plan.","hi":"किसी व्यक्ति/राय से सहमत होने पर 'agree with' और किसी प्रस्ताव/योजना से सहमत होने पर 'agree to' लगता है।","ex2":"NDA Tip: Remember Rule 76 (Agree with (Person) vs Agree to (Proposal)) for Spotting Errors & Sentence Improvement."},{"id":77,"title":"Differ with (Opinion) vs Differ from (Appearance)","rule":"Use 'differ with' when disagreeing with someone, and 'differ from' when contrasting qualities.","ex":"I differ WITH you on this point. / Gold differs FROM brass.","hi":"विचारों में मतभेद के लिए 'differ with' और गुणों/दिखावे में अंतर के लिए 'differ from' लगता है।","ex2":"NDA Tip: Remember Rule 77 (Differ with (Opinion) vs Differ from (Appearance)) for Spotting Errors & Sentence Improvement."},{"id":78,"title":"Wait for vs Await (No 'for')","rule":"'Wait' takes 'for', whereas 'Await' already means 'wait for' and takes NO preposition.","ex":"We are WAITING FOR the result. = We are AWAITING the result.","hi":"'Wait' के साथ 'for' लगता है, लेकिन 'Await' के साथ कभी भी 'for' नहीं लगता।","ex2":"NDA Tip: Remember Rule 78 (Wait for vs Await (No 'for')) for Spotting Errors & Sentence Improvement."},{"id":79,"title":"Discuss / Describe / Order / Attack (No Preposition)","rule":"Transitive verbs like discuss, describe, order, attack, resemble, investigate, marry (active) take NO preposition before their direct object.","ex":"We discussed the plan. (Not 'discussed about')","hi":"Discuss, describe, order, attack, resemble, investigate के बाद Active voice में कोई Preposition नहीं लगता।","ex2":"NDA Tip: Remember Rule 79 (Discuss / Describe / Order / Attack (No Preposition)) for Spotting Errors & Sentence Improvement."},{"id":80,"title":"Prevent / Prohibit / Abstain / Refrain + From + V-ing","rule":"These verbs are always followed by 'from + V-ing' (Gerund).","ex":"He prevented me FROM making a mistake.","hi":"Prevent, prohibit, abstain, refrain के बाद हमेशा 'from + V-ing' का प्रयोग होता है।","ex2":"NDA Tip: Remember Rule 80 (Prevent / Prohibit / Abstain / Refrain + From + V-ing) for Spotting Errors & Sentence Improvement."},{"id":81,"title":"In vs Into (Static vs Motion)","rule":"'In' shows static position inside; 'Into' shows inward movement or transformation.","ex":"The cadets are IN the hall. / He jumped INTO the river.","hi":"'In' स्थिर स्थिति (अंदर) और 'Into' अंदर की ओर गति या अवस्था परिवर्तन को दर्शाता है।","ex2":"NDA Tip: Remember Rule 81 (In vs Into (Static vs Motion)) for Spotting Errors & Sentence Improvement."},{"id":82,"title":"On vs Upon (Static vs Motion)","rule":"'On' shows rest on a surface; 'Upon' shows upward/onto movement.","ex":"The book is ON the desk. / The tiger sprang UPON the deer.","hi":"'On' सतह पर स्थिर अवस्था और 'Upon' ऊपर की ओर गति को दर्शाता है।","ex2":"NDA Tip: Remember Rule 82 (On vs Upon (Static vs Motion)) for Spotting Errors & Sentence Improvement."},{"id":83,"title":"By (Agent) vs With (Instrument)","rule":"In passive voice, 'by' introduces the doer/agent, while 'with' introduces the tool/instrument.","ex":"The letter was written BY him WITH a pen.","hi":"Passive voice में कार्य करने वाले (Agent) के लिए 'by' और औज़ार/साधन (Instrument) के लिए 'with' लगता है।","ex2":"NDA Tip: Remember Rule 83 (By (Agent) vs With (Instrument)) for Spotting Errors & Sentence Improvement."},{"id":84,"title":"In spite of vs Despite (No 'of')","rule":"'In spite' takes 'of', whereas 'Despite' NEVER takes 'of'.","ex":"DESPITE his injury, he completed the race.","hi":"'In spite' के साथ 'of' लगता है, जबकि 'Despite' के साथ कभी भी 'of' नहीं लगता।","ex2":"NDA Tip: Remember Rule 84 (In spite of vs Despite (No 'of')) for Spotting Errors & Sentence Improvement."},{"id":85,"title":"Article 'A/An' Depends on Sound","rule":"Use 'an' before vowel SOUNDS (an honest man, an M.P., an hour), and 'a' before consonant sounds (a university, a one-rupee note, a European).","ex":"He is AN honest officer studying at A university.","hi":"'A/An' का प्रयोग अक्षर से नहीं बल्कि ध्वनि (Sound) से तय होता है: An honest man, A university।","ex2":"NDA Tip: Remember Rule 85 (Article 'A/An' Depends on Sound) for Spotting Errors & Sentence Improvement."},{"id":86,"title":"Article 'The' Before Musical Instruments & Inventions","rule":"Use 'the' before musical instruments (play the guitar) and scientific inventions (invented the telescope).","ex":"She plays THE violin brilliantly.","hi":"वाद्य यंत्रों (the guitar) और वैज्ञानिक आविष्कारों (the telescope) से पहले 'The' का प्रयोग होता है।","ex2":"NDA Tip: Remember Rule 86 (Article 'The' Before Musical Instruments & Inventions) for Spotting Errors & Sentence Improvement."},{"id":87,"title":"Zero Article Before Meals, Languages & Abstract Nouns","rule":"No article is used before meals (breakfast, lunch), languages (English), or general abstract/material nouns unless specified.","ex":"We had breakfast at 7 AM. / THE breakfast you made was delicious.","hi":"भोजन (breakfast, lunch), भाषाओं और सामान्य भाववाचक संज्ञाओं से पहले Article नहीं लगता (जब तक विशेष न हों)।","ex2":"NDA Tip: Remember Rule 87 (Zero Article Before Meals, Languages & Abstract Nouns) for Spotting Errors & Sentence Improvement."},{"id":88,"title":"No Article After 'Kind of / Sort of / Type of'","rule":"Do not put 'a/an' after 'kind of', 'sort of', 'type of', or 'manner of'.","ex":"What kind of officer is he? (Not 'kind of an officer')","hi":"'Kind of', 'Sort of', 'Type of' के बाद 'a/an' का प्रयोग नहीं किया जाता।","ex2":"NDA Tip: Remember Rule 88 (No Article After 'Kind of / Sort of / Type of') for Spotting Errors & Sentence Improvement."},{"id":89,"title":"Dangling Participle Rule","rule":"A participle phrase at the start of a sentence must logically refer to the subject of the main clause.","ex":"Walking in the park, HE saw a snake. (Not 'Walking in the park, a snake bit him')","hi":"वाक्य की शुरुआत में आया Participle Phrase हमेशा मुख्य वाक्य के Subject से तार्किक रूप से जुड़ा होना चाहिए।","ex2":"NDA Tip: Remember Rule 89 (Dangling Participle Rule) for Spotting Errors & Sentence Improvement."},{"id":90,"title":"Split Infinitive Avoidance","rule":"Keep 'to + V1' together; place adverbs before 'to' or after the verb rather than splitting 'to' and V1.","ex":"He decided TO work HARD. (Preferred over 'to hardly work')","hi":"'to + V1' को अलग (split) न करें; Adverb को 'to' से पहले या क्रिया के बाद रखें।","ex2":"NDA Tip: Remember Rule 90 (Split Infinitive Avoidance) for Spotting Errors & Sentence Improvement."},{"id":91,"title":"Adjective vs Adverb After Linking Verbs","rule":"Linking/sense verbs (look, feel, smell, taste, sound, seem, become) take an ADJECTIVE, not an adverb.","ex":"The soup smells DELICIOUS. (Not 'deliciously')","hi":"Linking Verbs (look, feel, smell, taste, sound, seem) के बाद Adverb नहीं बल्कि Adjective आता है।","ex2":"NDA Tip: Remember Rule 91 (Adjective vs Adverb After Linking Verbs) for Spotting Errors & Sentence Improvement."},{"id":92,"title":"Hard vs Hardly / Late vs Lately","rule":"'Hard' = diligently; 'Hardly' = scarcely/almost not. 'Late' = after time; 'Lately' = recently.","ex":"He works HARD. / He HARDLY sleeps. / Have you met him LATELY?","hi":"'Hard' = कठिन परिश्रम, 'Hardly' = मुश्किल से/न के बराबर। 'Late' = देर से, 'Lately' = हाल ही में।","ex2":"NDA Tip: Remember Rule 92 (Hard vs Hardly / Late vs Lately) for Spotting Errors & Sentence Improvement."},{"id":93,"title":"Scarcely / Seldom / Never Inversion","rule":"When a negative adverb (Never, Seldom, Hardly, Rarely, Only then) starts a sentence, use auxiliary + subject inversion.","ex":"Never HAVE I seen such discipline.","hi":"जब वाक्य Never, Seldom, Hardly, Rarely से शुरू हो, तो Verb को Subject से पहले रखें (Inversion)।","ex2":"NDA Tip: Remember Rule 93 (Scarcely / Seldom / Never Inversion) for Spotting Errors & Sentence Improvement."},{"id":94,"title":"Hyphenated Compound Nouns Are Singular","rule":"In hyphenated expressions with numbers (a five-year plan, a ten-rupee note, a two-hour exam), the unit noun stays SINGULAR.","ex":"I have a FIVE-HUNDRED-RUPEE note. (Not 'rupees')","hi":"संख्या वाले हाइफनयुक्त शब्दों (a five-year plan, a ten-rupee note) में इकाई शब्द हमेशा Singular रहता है।","ex2":"NDA Tip: Remember Rule 94 (Hyphenated Compound Nouns Are Singular) for Spotting Errors & Sentence Improvement."},{"id":95,"title":"Nouns Ending in '-s' Singular in Meaning","rule":"Summons (singular) → Summonses (plural). Innings, Series, Species, Deer, Sheep have the same singular and plural form.","ex":"Two DEER were spotted. / A SUMMONS was issued.","hi":"Summons (एकवचन) → Summonses (बहुवचन)। Deer, Sheep, Innings, Series एकवचन व बहुवचन में समान रहते हैं।","ex2":"NDA Tip: Remember Rule 95 (Nouns Ending in '-s' Singular in Meaning) for Spotting Errors & Sentence Improvement."},{"id":96,"title":"Hundred / Thousand / Million Without 's'","rule":"When preceded by a definite number (two hundred, five thousand), do NOT add '-s'. Add '-s' only for indefinite numbers (hundreds of).","ex":"Five THOUSAND cadets marched. / THOUSANDS OF people watched.","hi":"निश्चित संख्या (two hundred, five thousand) के बाद '-s' नहीं लगता; अनिश्चित संख्या (hundreds of) में '-s' लगता है।","ex2":"NDA Tip: Remember Rule 96 (Hundred / Thousand / Million Without 's') for Spotting Errors & Sentence Improvement."},{"id":97,"title":"Passive Voice of 'Who' → 'By whom'","rule":"Questions starting with 'Who' change to 'By whom + auxiliary + subject + V3' in passive voice.","ex":"Who wrote this? → BY WHOM was this written?","hi":"'Who' से शुरू होने वाले वाक्यों का Passive Voice 'By whom + auxiliary + subject + V3' से बनता है।","ex2":"NDA Tip: Remember Rule 97 (Passive Voice of 'Who' → 'By whom') for Spotting Errors & Sentence Improvement."},{"id":98,"title":"Indirect Speech Tense & Universal Truth","rule":"In indirect speech, past reporting verb shifts tense back, EXCEPT for universal truths, habits, or proverbs.","ex":"The teacher said that the earth MOVES round the sun.","hi":"Indirect Speech में यदि बात सार्वभौमिक सत्य (Universal truth) या कहावत हो, तो उसका Tense नहीं बदलता।","ex2":"NDA Tip: Remember Rule 98 (Indirect Speech Tense & Universal Truth) for Spotting Errors & Sentence Improvement."},{"id":99,"title":"Subjunctive 'I wish / As if' + Were / Had","rule":"With 'I wish', 'as if', 'as though', use 'were' for present unreal state and 'had + V3' for past regret.","ex":"He talks AS IF he WERE the commander.","hi":"'I wish', 'as if', 'as though' के साथ वर्तमान कल्पना के लिए 'were' और भूतकाल के पछतावे के लिए 'had + V3' लगता है।","ex2":"NDA Tip: Remember Rule 99 (Subjunctive 'I wish / As if' + Were / Had) for Spotting Errors & Sentence Improvement."}];
 
     let dvDailyBatch = [], dvDailyIdx = 0, dvDailyFlipped = false;
     let dvFilteredBank = [], dvBankIdx = 0, dvBankFlipped = false;
@@ -1786,16 +1896,130 @@
       renderDailyWordCard(); updateBankCountBadge();
     }
 
-    function speakCurrentVocab(source) {
-      const item = source === 'daily' ? dvDailyBatch[dvDailyIdx] : dvFilteredBank[dvBankIdx];
-      if (!item) return;
+    let availableVoices = [];
+    function populateVoiceList() {
+      const sel = document.getElementById('globalVoiceSelect');
+      if (!('speechSynthesis' in window) || !sel) return;
+      availableVoices = window.speechSynthesis.getVoices() || [];
+      const currentUri = (appData.voicePrefs && appData.voicePrefs.voiceURI) || '';
+      if (!availableVoices.length) {
+        sel.innerHTML = '<option value="">Default Browser Voice</option>';
+        return;
+      }
+      const preferred = availableVoices.filter(v => /^(en|hi)/i.test(v.lang));
+      const list = preferred.length ? preferred : availableVoices;
+      sel.innerHTML = '<option value="">Auto (Best Available)</option>' +
+        list.map(v => `<option value="${escapeHTML(v.voiceURI)}" ${v.voiceURI === currentUri ? 'selected' : ''}>${escapeHTML(v.name)} (${escapeHTML(v.lang)})</option>`).join('');
+      const badge = document.getElementById('voiceStatusBadge');
+      if (badge) badge.textContent = `${list.length} Voices Ready`;
+    }
+    function syncVoiceControlsUI() {
+      const vp = appData.voicePrefs || DEFAULT_STATE.voicePrefs;
+      if (document.getElementById('globalLangSelect')) document.getElementById('globalLangSelect').value = vp.lang || 'en-IN';
+      if (document.getElementById('voiceRateSlider')) document.getElementById('voiceRateSlider').value = vp.rate || 0.95;
+      if (document.getElementById('voiceRateVal')) document.getElementById('voiceRateVal').textContent = (vp.rate || 0.95) + 'x';
+      if (document.getElementById('voicePitchSlider')) document.getElementById('voicePitchSlider').value = vp.pitch || 1.0;
+      if (document.getElementById('voicePitchVal')) document.getElementById('voicePitchVal').textContent = String(vp.pitch || 1.0);
+      populateVoiceList();
+    }
+    function updateVoicePref(key, val) {
+      if (!appData.voicePrefs) appData.voicePrefs = { ...DEFAULT_STATE.voicePrefs };
+      appData.voicePrefs[key] = (key === 'rate' || key === 'pitch') ? Number(val) : val;
+      syncVoiceControlsUI();
+      syncData();
+    }
+    function stopGlobalVoice() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      const btn = document.getElementById('sbSpeakBtn');
+      if (btn) { btn.textContent = '🔊 Listen Summary'; btn.classList.remove('active-chip'); }
+    }
+    function applyVoicePreset(preset) {
+      if (!appData.voicePrefs) appData.voicePrefs = { ...DEFAULT_STATE.voicePrefs };
+      if (preset === 'commander') { appData.voicePrefs.lang = 'en-IN'; appData.voicePrefs.rate = 1.05; appData.voicePrefs.pitch = 0.95; }
+      else if (preset === 'mentor') { appData.voicePrefs.lang = 'en-GB'; appData.voicePrefs.rate = 0.9; appData.voicePrefs.pitch = 1.0; }
+      else if (preset === 'rapid') { appData.voicePrefs.lang = 'en-US'; appData.voicePrefs.rate = 1.2; appData.voicePrefs.pitch = 1.05; }
+      else if (preset === 'hindi') { appData.voicePrefs.lang = 'hi-IN'; appData.voicePrefs.rate = 0.95; appData.voicePrefs.pitch = 1.0; }
+      syncVoiceControlsUI();
+      syncData();
+      testGlobalVoice();
+    }
+
+    // Focus Ambience Soundscape Generator (Web Audio API)
+    let ambienceCtx = null, ambienceNode = null, ambienceGain = null;
+    function setFocusAmbience(mode) {
+      ['off', 'rain', 'brown', 'ocean'].forEach(m => {
+        const b = document.getElementById('ambBtn_' + m);
+        if (b) b.classList.toggle('active-chip', m === mode);
+      });
+      if (ambienceNode) { try { ambienceNode.stop(); ambienceNode.disconnect(); } catch (e) {} ambienceNode = null; }
+      if (mode === 'off') { showToast("Focus sound off.", "info"); return; }
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!ambienceCtx) ambienceCtx = new Ctx();
+        if (ambienceCtx.state === 'suspended') ambienceCtx.resume();
+        const bufSize = ambienceCtx.sampleRate * 2;
+        const buf = ambienceCtx.createBuffer(1, bufSize, ambienceCtx.sampleRate);
+        const out = buf.getChannelData(0);
+        let lastOut = 0.0;
+        for (let i = 0; i < bufSize; i++) {
+          const white = Math.random() * 2 - 1;
+          if (mode === 'brown') {
+            out[i] = (lastOut + (0.02 * white)) / 1.02;
+            lastOut = out[i];
+            out[i] *= 2.8;
+          } else if (mode === 'ocean') {
+            const wave = 0.55 + 0.45 * Math.sin((i / ambienceCtx.sampleRate) * Math.PI * 0.35);
+            out[i] = ((lastOut + (0.03 * white)) / 1.03) * wave * 2.4;
+            lastOut = (lastOut + (0.03 * white)) / 1.03;
+          } else {
+            out[i] = white * 0.14;
+          }
+        }
+        const src = ambienceCtx.createBufferSource();
+        src.buffer = buf; src.loop = true;
+        const filter = ambienceCtx.createBiquadFilter();
+        filter.type = mode === 'rain' ? 'bandpass' : 'lowpass';
+        filter.frequency.value = mode === 'rain' ? 1100 : (mode === 'ocean' ? 420 : 320);
+        const gain = ambienceCtx.createGain();
+        gain.gain.value = 0.22;
+        src.connect(filter); filter.connect(gain); gain.connect(ambienceCtx.destination);
+        src.start();
+        ambienceNode = src; ambienceGain = gain;
+        showToast(`Playing ${mode} focus soundscape.`, "success");
+      } catch (e) {}
+    }
+
+    function testGlobalVoice() {
+      speakText("Touch the sky with glory. Welcome to ANSH Study Master Pro!");
+    }
+    function speakText(text, onDoneCb) {
       if (!('speechSynthesis' in window)) { showToast("Pronunciation not supported in this browser.", "warn"); return; }
       try {
         window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(`${item.word}. Synonym: ${item.syn}. Antonym: ${item.ant}.`);
-        u.lang = 'en-IN'; u.rate = 0.92;
+        const u = new SpeechSynthesisUtterance(text);
+        const vp = appData.voicePrefs || DEFAULT_STATE.voicePrefs;
+        const voices = availableVoices.length ? availableVoices : (window.speechSynthesis.getVoices() || []);
+        if (vp.voiceURI) {
+          const matched = voices.find(v => v.voiceURI === vp.voiceURI);
+          if (matched) u.voice = matched;
+        }
+        u.lang = (u.voice && u.voice.lang) ? u.voice.lang : (vp.lang || 'en-IN');
+        u.rate = Number(vp.rate) || 0.95;
+        u.pitch = Number(vp.pitch) || 1.0;
+        if (typeof onDoneCb === 'function') { u.onend = onDoneCb; u.onerror = onDoneCb; }
         window.speechSynthesis.speak(u);
       } catch (e) {}
+    }
+    function speakCurrentVocab(source) {
+      const item = source === 'daily' ? dvDailyBatch[dvDailyIdx] : dvFilteredBank[dvBankIdx];
+      if (!item) return;
+      speakText(`${item.word}. Synonym: ${item.syn}. Antonym: ${item.ant}.`);
+    }
+    function speakConceptCard() {
+      if (!fcDeck.length) return;
+      const card = fcDeck[fcIndex];
+      speakText(`${card.title}. ${card.formula}`);
     }
 
     function toggleVocabFavorite(source) {
@@ -1907,17 +2131,43 @@
       renderBankCard();
     }
 
+    function toggleRulesHindi() {
+      appData.rulesShowHindi = !appData.rulesShowHindi;
+      const btn = document.getElementById('dvRulesHindiBtn');
+      if (btn) {
+        btn.textContent = appData.rulesShowHindi ? '🌐 Hindi: ON' : '🌐 Hindi: OFF';
+        btn.classList.toggle('active-chip', appData.rulesShowHindi);
+      }
+      syncData();
+      renderNda29Rules();
+    }
+    function speakRuleById(ruleId) {
+      const r = NDA_99_RULES.find(x => x.id === ruleId);
+      if (!r) return;
+      speakText(`Rule ${r.id}: ${r.title}. ${r.rule} Example: ${r.ex}`);
+    }
     function renderNda29Rules() {
       const listEl = document.getElementById('dvRulesList');
       if (!listEl) return;
+      const showHi = appData.rulesShowHindi !== false;
+      const btn = document.getElementById('dvRulesHindiBtn');
+      if (btn) {
+        btn.textContent = showHi ? '🌐 Hindi: ON' : '🌐 Hindi: OFF';
+        btn.classList.toggle('active-chip', showHi);
+      }
       const q = (document.getElementById('dvRulesSearch').value || '').trim().toLowerCase();
-      const filtered = NDA_99_RULES.filter(r => !q || `${r.title} ${r.rule} ${r.ex}`.toLowerCase().includes(q));
+      const filtered = NDA_99_RULES.filter(r => !q || `${r.title} ${r.rule} ${r.hi || ''} ${r.ex} ${r.ex2 || ''}`.toLowerCase().includes(q));
       if (!filtered.length) { listEl.innerHTML = `<div class="empty-state">No matching rule found.</div>`; return; }
       listEl.innerHTML = filtered.map(r => `
         <div class="rule-card">
-          <div style="font-size:14.5px; font-weight:800; color:var(--primary); margin-bottom:4px;">Rule ${r.id}: ${escapeHTML(r.title)}</div>
-          <div style="font-size:13.5px; margin-bottom:4px; line-height:1.5;">${escapeHTML(r.rule)}</div>
-          <div style="font-size:12.5px; color:var(--accent);"><b>Example:</b> ${escapeHTML(r.ex)}</div>
+          <div class="row" style="justify-content:space-between; margin-bottom:5px;">
+            <div style="font-size:14.5px; font-weight:800; color:var(--primary);">Rule ${r.id}: ${escapeHTML(r.title)}</div>
+            <button class="chip-btn" style="padding:3px 9px; font-size:12px;" onclick="speakRuleById(${r.id})">🔊 Speak</button>
+          </div>
+          <div style="font-size:13.5px; margin-bottom:5px; line-height:1.55;">${escapeHTML(r.rule)}</div>
+          ${showHi && r.hi ? `<div style="font-size:13px; color:#fde68a; background:rgba(245,158,11,0.12); padding:6px 9px; border-radius:8px; margin-bottom:6px; line-height:1.5;"><b>हिंदी अर्थ:</b> ${escapeHTML(r.hi)}</div>` : ''}
+          <div style="font-size:12.8px; color:var(--accent); margin-bottom:3px;"><b>Example:</b> ${escapeHTML(r.ex)}</div>
+          ${r.ex2 ? `<div style="font-size:12px; color:var(--muted);">💡 ${escapeHTML(r.ex2)}</div>` : ''}
         </div>
       `).join('');
     }
@@ -2912,24 +3162,114 @@
           { q: "Q4. Wartime ka highest gallantry award kaunsa hai?", a: "Param Vir Chakra (PVC)." }
         ] },
 
-      // English (2 Chapters)
-      { id: "gat_eng_1", cls: "GAT", sub: "English", ch: 1, title: "99 High-Yield NDA Grammar Rules", topicKey: "eng_grammar",
-        theory: "NDA English (200 Marks / 50 Qs) mein Spotting Errors (10 Qs) aur Fill in the Blanks/Sentence Improvement (10–15 Qs) sabse scoring hote hain. Vocab tab ke '99 Rules' section mein sabhi 99 rules examples ke saath diye gaye hain.\n• Top 5 Recurring NDA Traps:\n  (1) Subject-Verb Agreement: 'Along with / As well as' mein 1st subject, aur 'Neither...nor / Either...or' mein nearest subject ke hisab se verb lagti hai.\n  (2) Correlative Pairs: No sooner...than, Hardly/Scarcely...when, Lest...should (no 'not'!), Although...yet.\n  (3) Latin Adjectives (-ior): Senior, Junior, Superior, Inferior, Prefer ke saath 'to' aata hai ('than' kabhi nahi).\n  (4) Uncountable Nouns: Luggage, Baggage, Furniture, Advice, Information, Scenery hamesha singular rehte hain.\n  (5) Conditionals: 'If I were...', 'Had + V3 → would have + V3'.",
-        formulas: ["No sooner...than | Hardly/Scarcely...when | Lest...should (No 'not')", "Senior / Junior / Superior / Inferior / Prefer + to (Never 'than')", "One of the + Plural Noun + Singular Verb | A number of (Plural) vs The number of (Singular)", "Unless / Until = Negative sense (Never add 'not' in their clause)"],
+      // English (12 Complete NDA Chapters)
+      { id: "gat_eng_1", cls: "GAT", sub: "English", ch: 1, title: "Parts of Speech, Nouns & Pronouns", topicKey: "eng_grammar",
+        theory: "NDA English mein Parts of Speech identification (10 Qs tak) aur Noun/Pronoun errors bahut puchhe jate hain.\n• Uncountable Nouns: Luggage, Baggage, Furniture, Advice, Information, Scenery, Poetry, Machinery kabhi plural nahi hote aur Singular Verb lete hain.\n• Plural-Only Nouns: Scissors, Trousers, Spectacles, Binoculars, Alms, Premises hamesha Plural Verb lete hain.\n• Pronoun Order Rule: Good/Neutral action mein 231 (You, he and I); Guilt/Mistake admit karne mein 123 (I, you and he).\n• Reflexive Pronouns: Avail, Absent, Enjoy (without object), Pride, Acquit ke saath lagte hain; Keep, Hide, Bathe, Stop ke saath nahi.",
+        formulas: ["Uncountable (Singular): Luggage, Advice, Furniture, Scenery, Information", "Pronoun Order: 231 (Normal) | 123 (Mistake/Guilt)", "Possessive before Gerund: My/His/Ram's + V-ing", "Each other (2 persons) | One another (>2 persons) | One → One's"],
         qas: [
-          { q: "Q1. 'He is senior than me by two years' ko correct karein:", a: "He is senior TO me by two years." },
-          { q: "Q2. 'Neither the captain nor the players was present' mein error?", a: "'was' ki jagah 'WERE' aayega (nearest subject 'players' plural hai)." },
-          { q: "Q3. 'Scarcely had he arrived than it rained' ko correct karein:", a: "'than' ki jagah 'WHEN' aayega." },
-          { q: "Q4. 'All his luggages were lost' mein kya galti hai?", a: "Luggage uncountable hai ⇒ 'All his luggage WAS lost'." }
+          { q: "Q1. 'All his luggages were lost' ko correct karein:", a: "All his luggage WAS lost (Luggage uncountable hai)." },
+          { q: "Q2. 'I, you and he have won the match' mein kya galti hai?", a: "Good action mein 231 order hoga: 'You, he and I have won the match'." },
+          { q: "Q3. 'He availed of the opportunity' correct karein:", a: "He availed HIMSELF of the opportunity." },
+          { q: "Q4. 'One must do his duty' mein error?", a: "'his' ki jagah 'ONE'S' aayega." }
         ] },
-      { id: "gat_eng_2", cls: "GAT", sub: "English", ch: 2, title: "999+ Synonyms, Antonyms & Idioms Mastery", topicKey: "eng_vocab",
-        theory: "NDA English ke 50 questions mein se 30 questions (120 Marks!) direct Vocabulary par aate hain: Synonyms (10), Antonyms (10), aur Idioms & Phrases (10).\n• Smart Root Word Strategy:\n  • BENE / BON (Good): Benevolent, Benefactor, Benign, Bona fide.\n  • MAL (Bad): Malevolent, Malice, Malign, Malady.\n  • OMNI (All): Omnipotent, Omniscient, Omnipresent.\n  • EU (Well/Good): Eulogy, Euphemism, Euphoria.\n  • CHRON (Time): Chronic, Chronology, Synchronize.\n• Context Elimination Trick: Pehle sentence mein word ka tone (+ve, -ve, ya neutral) pehchanein — 2 options turant eliminate ho jate hain! Ab Vocab tab mein har word ke saath uske Synonym aur Antonym dono ki Hindi meaning bhi milegi.",
-        formulas: ["Root Clues: BENE = Good | MAL = Bad | OMNI = All | EU = Well | ANTI = Against", "Prefix Negators: A-, AN-, IN-, IM-, UN-, DIS-, NON- (Opposite meaning)", "Daily Target: 10 Words (Word + Synonym Hindi + Antonym Hindi) + 5 Idioms"],
+      { id: "gat_eng_2", cls: "GAT", sub: "English", ch: 2, title: "Subject-Verb Agreement (Syntax)", topicKey: "eng_grammar",
+        theory: "Subject-Verb Agreement NDA Spotting Errors ka sabse important topic hai:\n• Rule 1 (Nearest Subject): 'Neither...nor', 'Either...or', 'Not only...but also' mein Verb hamesha sabse nazdeeki subject ke anusar lagti hai.\n• Rule 2 (First Subject): 'Along with', 'As well as', 'Together with', 'In addition to' mein Verb pehle subject ke anusar lagti hai.\n• Rule 3 (Distributives): Each, Every, Everyone, Nobody, Many a, Nothing but hamesha Singular Verb lete hain.\n• Rule 4 (Number of): 'A number of + Plural Noun' = Plural Verb; 'The number of + Plural Noun' = Singular Verb.",
+        formulas: ["Neither A nor B → Verb agrees with B (Nearest)", "A along with B → Verb agrees with A (First)", "One of the + Plural Noun + Singular Verb", "A number of (Plural Verb) | The number of (Singular Verb)"],
         qas: [
-          { q: "Q1. METICULOUS ka Synonym aur uski Hindi meaning?", a: "Fastidious / Careful (अति सावधान / सूक्ष्म)." },
-          { q: "Q2. 'Burn the midnight oil' idiom ka arth?", a: "Der raat tak mehnat / padhai karna (Work late into the night)." },
-          { q: "Q3. EPHEMERAL ka Antonym kya hoga?", a: "Permanent / Enduring / Eternal (स्थायी / अमर)." },
-          { q: "Q4. 'A blessing in disguise' ka matlab?", a: "Shuru mein bura lagne wali cheez jo baad mein faydemand nikle." }
+          { q: "Q1. Neither the captain nor the players ___ present. (was/were)", a: "WERE (nearest subject 'players' plural hai)." },
+          { q: "Q2. The commander, along with 20 soldiers, ___ marching. (is/are)", a: "IS (first subject 'commander' singular hai)." },
+          { q: "Q3. One of the cadets ___ won the gold medal. (has/have)", a: "HAS (One of the + plural noun + singular verb)." },
+          { q: "Q4. The number of NDA applicants ___ increasing every year. (is/are)", a: "IS ('The number of' singular verb leta hai)." }
+        ] },
+      { id: "gat_eng_3", cls: "GAT", sub: "English", ch: 3, title: "Tenses & Conditional Sentences", topicKey: "eng_grammar",
+        theory: "Tense aur Conditionals se NDA mein har baar 4–6 direct questions aate hain:\n• Past Time Marker: Yesterday, ago, last year, in 1947 aane par hamesha Simple Past (V2) lagayein, Present Perfect nahi.\n• Two Past Actions: Pehle hui ghatna = Past Perfect (Had + V3), baad wali ghatna = Simple Past (V2).\n• It is high time + Subject + V2 (Simple Past).\n• 3 Conditionals: (1) Open: If + Present → Future (will+V1). (2) Imaginary: If + were → would + V1. (3) Unfulfilled Past: If + Had + V3 → would have + V3.",
+        formulas: ["Past Marker (in 1947, yesterday) → Simple Past (V2)", "It is high time + Subject + V2", "If I WERE a pilot, I WOULD FLY Rafale.", "If he HAD studied, he WOULD HAVE cleared NDA."],
+        qas: [
+          { q: "Q1. 'India has got independence in 1947' correct karein:", a: "India GOT independence in 1947 (past time marker → V2)." },
+          { q: "Q2. 'It is high time we start preparing' mein galti?", a: "'start' ki jagah 'STARTED' (V2) aayega." },
+          { q: "Q3. 'If I was you, I would join NDA' correct karein:", a: "If I WERE you, I would join NDA." },
+          { q: "Q4. The train ___ (leave) before I reached the station.", a: "HAD LEFT (earlier past action)." }
+        ] },
+      { id: "gat_eng_4", cls: "GAT", sub: "English", ch: 4, title: "Modals, Gerunds, Infinitives & Participles", topicKey: "eng_grammar",
+        theory: "Non-finite verbs aur Modals ka sahi use NDA Sentence Improvement mein puchha jata hai:\n• Gerund (V-ing as Noun): Avoid, enjoy, mind, worth, look forward to, accustomed to, is/am/are used to ke baad hamesha V-ing lagta hai.\n• Bare Infinitive (V1 without 'to'): Had better, would rather, make, let, bid (Active voice), aur need not / dare not ke baad 'to' nahi lagta.\n• Dangling Participle: Sentence ke start mein aaya participle phrase hamesha main clause ke subject ko refer karna chahiye.",
+        formulas: ["Look forward to / With a view to / Used to (be) + V-ing", "Had better / Would rather / Let / Make (Active) + V1 (No 'to')", "Need not / Dare not + V1 (No 's', No 'to')", "Passive 'Make': He made me laugh → I was made TO laugh"],
+        qas: [
+          { q: "Q1. 'I look forward to meet you' mein error?", a: "'meet' ki jagah 'MEETING' aayega." },
+          { q: "Q2. 'You had better to leave now' correct karein:", a: "You had better LEAVE now (no 'to')." },
+          { q: "Q3. 'He need not to worry' correct karein:", a: "He need not WORRY (semi-modal)." },
+          { q: "Q4. 'Walking in the park, a snake bit him' sahi hai?", a: "Nahi! 'While he was walking in the park, a snake bit him'." }
+        ] },
+      { id: "gat_eng_5", cls: "GAT", sub: "English", ch: 5, title: "Prepositions & Fixed Phrasal Verbs", topicKey: "eng_grammar",
+        theory: "NDA GAT mein Prepositions par alag se 10 Fill-in-the-Blanks questions aate hain!\n• Fixed Preposition Pairs: Senior/Junior/Superior/Prefer + TO; Prevent/Prohibit/Abstain/Refrain + FROM + V-ing; Die OF (disease) vs Die FROM (wound); Angry WITH (person) vs Angry AT (thing); Agree WITH (person) vs Agree TO (proposal).\n• Zero Preposition Traps: Discuss, Describe, Order, Attack, Resemble, Await, Despite, Enter (room) ke saath koi preposition nahi lagta!\n• Motion vs Static: In (static) vs Into (motion); On (static) vs Upon (motion); Between (2) vs Among (>2).",
+        formulas: ["Despite (No 'of') = In spite OF | Await (No 'for') = Wait FOR", "Discuss / Describe / Order / Attack / Resemble → NO Preposition", "Die OF (malaria) | Die FROM (gunshot wound)", "Prevent / Abstain / Refrain + FROM + V-ing"],
+        qas: [
+          { q: "Q1. 'We discussed about the NDA strategy' correct karein:", a: "We discussed the NDA strategy ('about' hata dein)." },
+          { q: "Q2. 'Despite of his injury, he ran' correct karein:", a: "DESPITE his injury (ya In spite OF his injury)." },
+          { q: "Q3. He died ___ malaria, while his friend died ___ a wound.", a: "OF malaria, FROM a wound." },
+          { q: "Q4. The officer was angry ___ the cadet ___ his carelessness.", a: "WITH the cadet, AT his carelessness." }
+        ] },
+      { id: "gat_eng_6", cls: "GAT", sub: "English", ch: 6, title: "Articles, Adjectives & Adverbs", topicKey: "eng_grammar",
+        theory: "Articles aur Modifiers ke subtle rules NDA mein score booster hote hain:\n• A vs An (Sound Rule): Vowel sound par 'an' (an honest man, an hour, an M.P.); Consonant sound par 'a' (a university, a one-rupee note, a European).\n• Use of 'The': Musical instruments (play the guitar), superlatives, unique things, rivers/seas, aur 'of the two' comparison (She is THE wiser of the two).\n• Adjectives vs Adverbs: Linking verbs (smell, taste, look, feel, sound, seem) ke baad Adjective aata hai (The soup smells delicious, not deliciously!).\n• Double Comparatives ('more better') aur Hyphenated plural ('five-hundred-rupees note') galat hain.",
+        formulas: ["An honest / hour / M.P. | A university / one-rupee / European", "Linking Verbs (look, smell, taste, feel) + Adjective (not -ly)", "Hard (diligently) vs Hardly (almost not) | Older (age) vs Elder (family)", "Farther (distance) vs Further (additional) | Later (time) vs Latter (second)"],
+        qas: [
+          { q: "Q1. 'He is a honest officer' mein kya error hai?", a: "AN honest officer ('h' silent hai, vowel sound)." },
+          { q: "Q2. 'He is more wiser than his brother' correct karein:", a: "He is MUCH wiser (double comparative 'more wiser' galat hai)." },
+          { q: "Q3. 'The rose smells sweetly' correct karein:", a: "The rose smells SWEET (linking verb + adjective)." },
+          { q: "Q4. 'I have a five-hundred-rupees note' correct karein:", a: "a five-hundred-RUPEE note (hyphenated unit singular)." }
+        ] },
+      { id: "gat_eng_7", cls: "GAT", sub: "English", ch: 7, title: "Conjunctions, Correlatives & Inversion", topicKey: "eng_grammar",
+        theory: "Correlative Conjunctions ke pairs aur Negative Inversion NDA ke favourite patterns hain:\n• Fixed Pairs: No sooner...than, Hardly/Scarcely...when, Lest...should, Both...and, Although/Though...yet, Not only...but also, The same...that/as.\n• Double Negative Forbidden: Unless, Until, Lest ke saath 'not' kabhi nahi lagta.\n• Parallel Comparatives: 'The higher you climb, the colder it gets' (dono taraf Comparative).\n• Negative Inversion: Jab sentence Never, Seldom, Hardly, Scarcely, No sooner se shuru ho, to Auxiliary Verb Subject se pehle aati hai (Never HAVE I seen...).",
+        formulas: ["No sooner...than | Hardly/Scarcely...when | Lest...should", "Both...and | Although/Though...yet (Never 'but')", "Inversion: Never HAVE I seen... | No sooner DID he arrive THAN...", "Unless / Until = No 'not' in their clause"],
+        qas: [
+          { q: "Q1. 'No sooner did the siren blow when the cadets fell in' error?", a: "'when' ki jagah 'THAN' aayega." },
+          { q: "Q2. 'Work hard lest you should not fail' correct karein:", a: "Work hard lest you SHOULD fail ('not' hata dein)." },
+          { q: "Q3. 'Seldom I have seen such courage' correct karein:", a: "Seldom HAVE I seen such courage (Inversion)." },
+          { q: "Q4. 'Both Ram as well as Shyam came' correct karein:", a: "Both Ram AND Shyam came." }
+        ] },
+      { id: "gat_eng_8", cls: "GAT", sub: "English", ch: 8, title: "Active-Passive Voice & Narration", topicKey: "eng_grammar",
+        theory: "Voice aur Direct-Indirect Speech rules quick elimination mein madad karte hain:\n• Passive Voice Golden Rule: Tense kabhi nahi badalta! Har passive mein 'be' form + V3 zaroor hota hai. 'Who' → 'By whom'. Preposition verb ke saath juda rehta hai (laughed at → was laughed at).\n• Direct-Indirect Narration: Past reporting verb hone par tense back-shift hota hai (Simple Present → Simple Past, Present Continuous → Past Continuous, can → could, will → would), EXCEPT Universal Truths aur Proverbs (The earth moves round the sun).\n• Questions mein 'said to' → 'asked' aur reported clause assertive order (Subject + Verb) mein ho jata hai.",
+        formulas: ["Passive: Object + (is/am/are/was/were/been/being) + V3 + by Subject", "Who wrote this? → By whom was this written?", "Narration: Universal Truth / Proverb → Tense NEVER changes", "Reported Question: Asked + if/whether/wh-word + Subject + Verb"],
+        qas: [
+          { q: "Q1. Passive of 'Who taught you English?':", a: "By whom were you taught English?" },
+          { q: "Q2. Passive of 'Open the door':", a: "Let the door be opened." },
+          { q: "Q3. Indirect of: He said, 'The sun rises in the east.'", a: "He said that the sun RISES in the east (universal truth)." },
+          { q: "Q4. Indirect of: She said to me, 'Where do you live?'", a: "She asked me where I lived (assertive order)." }
+        ] },
+      { id: "gat_eng_9", cls: "GAT", sub: "English", ch: 9, title: "99 High-Yield NDA Grammar Rules Digest", topicKey: "eng_grammar",
+        theory: "Is chapter mein sabhi 99 Spotting Error aur Sentence Improvement rules ka quick revision digest hai (Vocab tab ke '99 Rules' mein aap sabhi 99 rules Hindi translation aur Voice ke saath padh sakte hain):\n• Redundancy (Superfluous): Return back (use return), Cousin brother (use cousin), Final conclusion (use conclusion), Repeat again (use repeat).\n• Singular/Plural Traps: Two deer (not deers), Five thousand cadets (not thousands), A summons was issued (singular), Two summonses (plural).\n• Subjunctive & Wish: 'I wish I were...', 'He talks as if he were the CO', 'The doctor suggested that he take rest'.",
+        formulas: ["Avoid Redundancy: Return (not back), Cousin (not brother/sister)", "Same Singular & Plural: Deer, Sheep, Innings, Series, Species", "Definite Number: Five thousand (No '-s') | Indefinite: Thousands of", "Subjunctive: Suggest/Demand + that + Subject + V1"],
+        qas: [
+          { q: "Q1. 'He returned back from Pune yesterday' error?", a: "'back' superfluous hai → 'He returned from Pune yesterday'." },
+          { q: "Q2. 'I saw five deers in Kaziranga' correct karein:", a: "I saw five DEER in Kaziranga." },
+          { q: "Q3. 'Two thousands cadets attended the camp' error?", a: "Two THOUSAND cadets (definite number mein '-s' nahi)." },
+          { q: "Q4. 'He talks as if he was the commander' correct karein:", a: "He talks as if he WERE the commander." }
+        ] },
+      { id: "gat_eng_10", cls: "GAT", sub: "English", ch: 10, title: "999+ Synonyms, Antonyms & Root Words", topicKey: "eng_vocab",
+        theory: "NDA English ke 50 questions mein se 20–25 questions direct Synonyms & Antonyms par aate hain. Vocab tab mein 1,192+ words ke saath ab Word, Synonym aur Antonym TEENO ki Hindi meanings aur Voice Pronunciation di gayi hai.\n• Power Root Words:\n  • BENE / BON (Good): Benevolent, Benefactor, Benign.\n  • MAL (Bad): Malevolent, Malice, Malign, Malady.\n  • OMNI (All): Omnipotent, Omniscient, Omnipresent.\n  • EU (Good/Well): Eulogy, Euphemism, Euphoria.\n  • LOQU / LOC (Speak): Loquacious, Eloquent, Soliloquy.\n• Tone Elimination: Word ka tone (+ve, -ve, neutral) pehchankar options eliminate karein.",
+        formulas: ["Root Clues: BENE = Good | MAL = Bad | OMNI = All | LOQU = Speak", "Prefix Negators: A-, AN-, IN-, IM-, UN-, DIS-, NON- (Antonyms)", "Daily Target: 10 Words (Word + Syn Hindi + Ant Hindi) + Star Tough Words"],
+        qas: [
+          { q: "Q1. METICULOUS ka Synonym aur Hindi meaning?", a: "Fastidious / Careful (अति सावधान / सूक्ष्म)." },
+          { q: "Q2. EPHEMERAL ka Antonym kya hoga?", a: "Permanent / Enduring / Eternal (स्थायी / अमर)." },
+          { q: "Q3. GARRULOUS ka Synonym aur Antonym?", a: "Synonym: Talkative (बातूनी); Antonym: Taciturn / Reticent (अल्पभाषी)." },
+          { q: "Q4. UBIQUITOUS ka arth?", a: "Omnipresent (सर्वव्यापी — har jagah maujood)." }
+        ] },
+      { id: "gat_eng_11", cls: "GAT", sub: "English", ch: 11, title: "Idioms, Phrases & One-Word Substitution", topicKey: "eng_vocab",
+        theory: "Idioms & Phrases (10 Questions = 40 Marks!) NDA English ka sabse scoring aur predictable section hai.\n• Top NDA Idioms:\n  • Bite the bullet: Mushkil sthiti ka bahaduri se samna karna.\n  • Break the ice: Chuppi todna / baat shuru karna.\n  • Burn the midnight oil: Der raat tak padhai/mehnat karna.\n  • A blessing in disguise: Chhupa hua vardaan.\n  • At the eleventh hour: Bilkul aakhiri waqt par.\n  • Bury the hatchet: Purani dushmani bhulakar dosti karna.\n• One-Word Substitution Roots: -CRACY (Rule), -PHOBIA (Fear), -MANIA (Obsession), -CIDE (Killing), -LOGY (Study).",
+        formulas: ["Once in a blue moon = Very rarely | Spill the beans = Reveal a secret", "Leave no stone unturned = Make every effort | Hit the nail on the head = Exact point", "-CIDE = Killing (Homicide, Regicide) | -PHOBIA = Fear | -CRACY = Government"],
+        qas: [
+          { q: "Q1. 'Burn the midnight oil' idiom ka arth?", a: "Work or study late into the night (देर रात तक मेहनत करना)." },
+          { q: "Q2. 'Bury the hatchet' ka matlab?", a: "End a quarrel and make peace (झगड़ा खत्म कर समझौता करना)." },
+          { q: "Q3. One who knows everything (One-word):", a: "Omniscient (सर्वज्ञ)." },
+          { q: "Q4. Killing of a King (One-word):", a: "Regicide (राजहत्या)." }
+        ] },
+      { id: "gat_eng_12", cls: "GAT", sub: "English", ch: 12, title: "Cloze Test, PQRS Ordering & Comprehension", topicKey: "eng_vocab",
+        theory: "Ordering of Sentences (S1-S6 / PQRS — 10 Qs) aur Cloze Test / Comprehension (10 Qs) se 80 Marks aate hain!\n• PQRS / Ordering of Words (5-Second Tricks):\n  (1) Mandatory Pairs dhoondhein: Noun pehle aur uska Pronoun (he/it/they/this) baad mein aata hai.\n  (2) Linker Words: However, Therefore, Moreover, But, Also kabhi opening sentence nahi hote.\n  (3) Chronological Order: Past dates/events pehle, present/conclusion baad mein.\n  (4) Options Elimination: Pehle S1 se S-start match karein, phir S6 se ending link check karein.\n• Cloze Test: Pehle poora passage padhkar tense (Past/Present) aur tone (+ve/-ve) samjhein, phir grammar + collocation lagayein.",
+        formulas: ["PQRS Link: Noun → Pronoun | Full Name → Short Name | Cause → Effect", "Never start with: However, Therefore, Moreover, Thus, But", "Cloze Test Check: 1. Passage Tense, 2. Fixed Preposition, 3. Tone", "RC Strategy: Read questions first, then scan keywords in passage"],
+        qas: [
+          { q: "Q1. PQRS mein Noun aur Pronoun ka order kya hota hai?", a: "Noun hamesha pehle aata hai aur uska Pronoun baad wale sentence mein." },
+          { q: "Q2. Kya 'However' ya 'Therefore' se shuru hone wala sentence S1 ke turant baad opening ban sakta hai?", a: "Aksar nahi; ye contrast ya conclusion dikhate hain isliye beech/ant mein aate hain." },
+          { q: "Q3. Cloze test mein blank ke turant baad 'to' ya 'from' ho to kya check karein?", a: "Fixed Preposition collocation (e.g. abstain from, senior to)." },
+          { q: "Q4. Comprehension mein 'Title of the passage' kaise chunte hain?", a: "Jo option poore passage ke central idea ko cover kare (na too narrow, na too broad)." }
         ] }
     ];
 
@@ -2955,7 +3295,7 @@
       const boxes = document.querySelectorAll('#sbSubjectBoxes .sb-sub-box');
       boxes.forEach(b => {
         const oc = b.getAttribute('onclick') || '';
-        const match = oc.includes(`'${subVal}'`);
+        const match = oc.includes(`, '${subVal}',`);
         b.classList.toggle('active-box', match);
       });
     }
@@ -2980,6 +3320,8 @@
         return true;
       });
 
+      const mc = document.getElementById('sbMatchCount');
+      if (mc) mc.textContent = `Showing ${filtered.length} of ${smartBookChapters.length} Chapters`;
       if (!filtered.length) { grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">Koi chapter match nahi hua. Filter ya search keyword badal kar dekhein.</div>`; return; }
 
       grid.innerHTML = filtered.map((ch, idx) => {
@@ -3045,21 +3387,16 @@
       const ch = smartBookChapters.find(c => c.id === currentSmartBookChId);
       const btn = document.getElementById('sbSpeakBtn');
       if (!ch || !('speechSynthesis' in window)) { showToast("Audio summary not supported in this browser.", "warn"); return; }
-      try {
-        if (window.speechSynthesis.speaking) {
-          window.speechSynthesis.cancel();
-          if (btn) { btn.textContent = '🔊 Listen Summary'; btn.classList.remove('active-chip'); }
-          showToast("Audio stopped.", "info");
-          return;
-        }
-        const u = new SpeechSynthesisUtterance(`${ch.sub} Chapter ${ch.ch}: ${ch.title}. ${ch.theory.slice(0, 500)}`);
-        u.lang = 'en-IN'; u.rate = 0.95;
-        u.onend = () => { if (btn) { btn.textContent = '🔊 Listen Summary'; btn.classList.remove('active-chip'); } };
-        u.onerror = () => { if (btn) { btn.textContent = '🔊 Listen Summary'; btn.classList.remove('active-chip'); } };
-        window.speechSynthesis.speak(u);
-        if (btn) { btn.textContent = '⏹ Stop Audio'; btn.classList.add('active-chip'); }
-        showToast("Playing chapter audio summary...", "info");
-      } catch (e) {}
+      if (window.speechSynthesis.speaking) {
+        stopGlobalVoice();
+        showToast("Audio stopped.", "info");
+        return;
+      }
+      if (btn) { btn.textContent = '⏹ Stop Audio'; btn.classList.add('active-chip'); }
+      showToast("Playing chapter audio summary...", "info");
+      speakText(`${ch.sub} Chapter ${ch.ch}: ${ch.title}. ${ch.theory.replace(/\n+/g, ". ")}`, () => {
+        if (btn) { btn.textContent = '🔊 Listen Summary'; btn.classList.remove('active-chip'); }
+      });
     }
 
     // Subject Formula Vault Modal
@@ -3126,7 +3463,8 @@
       }
       syncData();
     }
-    function closeSmartBookChapter() { document.getElementById('sbDetailView').style.display = 'none'; document.getElementById('sbListView').style.display = 'block'; renderSmartBookList(); }
+    function closeSmartBookChapter() {
+      stopGlobalVoice(); document.getElementById('sbDetailView').style.display = 'none'; document.getElementById('sbListView').style.display = 'block'; renderSmartBookList(); }
     function updateSmartBookActionButtons() {
       const isRead = (appData.smartBookRead || []).includes(currentSmartBookChId), isBm = (appData.smartBookBookmarks || []).includes(currentSmartBookChId);
       const readBtn = document.getElementById('sbReadBtn'), bmBtn = document.getElementById('sbBookmarkBtn');
@@ -3187,13 +3525,40 @@
     }
     function toggleQuickUtilityBar() { const bar = document.getElementById('quickUtilityBar'); if (bar) bar.classList.toggle('open'); }
     function renderFuturisticDashboard() {
-      const readCount = (appData.smartBookRead || []).length, totalCh = smartBookChapters.length || 94, pct = Math.min(100, Math.round((readCount / totalCh) * 100));
+      const readCount = (appData.smartBookRead || []).length, totalCh = smartBookChapters.length || 104, pct = Math.min(100, Math.round((readCount / totalCh) * 100));
       const ringEl = document.getElementById('overallRingCircle');
       if (ringEl) { const c = 2 * Math.PI * 62; ringEl.style.strokeDasharray = c.toFixed(2); ringEl.style.strokeDashoffset = (c * (1 - pct / 100)).toFixed(2); }
       document.getElementById('overallProgressPct').textContent = pct + '%';
       document.getElementById('overallProgressDetail').textContent = `${readCount} / ${totalCh} Chapters Completed`;
       const stats = Object.values(appData.topicStats || {}), att = stats.reduce((a, b) => a + (b.attempted || 0), 0), cor = stats.reduce((a, b) => a + (b.correct || 0), 0);
-      document.getElementById('dashFocusPct').textContent = (att > 0 ? Math.max(40, Math.min(100, Math.round((cor / att) * 100))) : 94) + '%';
+      document.getElementById('dashFocusPct').textContent = att > 0 ? `${Math.round((cor / att) * 100)}%` : 'Ready';
+
+      // Officer Rank Progression
+      const xp = appData.quizScore || 0;
+      const ranks = [
+        { name: 'Cadet Recruit', min: 0, next: 100, nextName: 'NDA Aspirant' },
+        { name: 'NDA Aspirant', min: 100, next: 300, nextName: 'Squadron Leader' },
+        { name: 'Squadron Leader', min: 300, next: 700, nextName: 'Wing Commander' },
+        { name: 'Wing Commander', min: 700, next: 1500, nextName: 'Air Marshal' },
+        { name: 'Air Marshal', min: 1500, next: 1500, nextName: 'MAX RANK' }
+      ];
+      const curRank = [...ranks].reverse().find(r => xp >= r.min) || ranks[0];
+      const rankEl2 = document.getElementById('officerRankBadge');
+      const nextEl = document.getElementById('officerNextRankText');
+      const fillEl = document.getElementById('officerRankProgFill');
+      if (rankEl2) rankEl2.textContent = `🎖️ Rank: ${curRank.name}`;
+      if (nextEl) nextEl.textContent = curRank.min === curRank.next ? '🏆 Top Officer Rank!' : `Next: ${curRank.nextName} (${curRank.next - xp} XP left)`;
+      if (fillEl) {
+        const rPct = curRank.min === curRank.next ? 100 : Math.min(100, Math.round(((xp - curRank.min) / (curRank.next - curRank.min)) * 100));
+        fillEl.style.width = rPct + '%';
+      }
+      const readSet = new Set(appData.smartBookRead || []);
+      const subPct = (sub) => {
+        const list = smartBookChapters.filter(c => c.sub === sub);
+        return list.length ? Math.round((list.filter(c => readSet.has(c.id)).length / list.length) * 100) : 0;
+      };
+      const smEl = document.getElementById('subjectMasteryMini');
+      if (smEl) smEl.textContent = `📐 Maths ${subPct('Maths')}% • ⚡ Physics ${subPct('Physics')}% • 🧪 Chem ${subPct('Chemistry')}% • 📚 Eng ${subPct('English')}%`;
       const rankEl = document.getElementById('achieveRankTitle');
       if (appData.quizScore >= 300 || readCount >= 15) rankEl.textContent = 'NDA Cadet';
       else if (appData.quizScore >= 100 || readCount >= 5) rankEl.textContent = 'Study Pro';
@@ -3242,7 +3607,11 @@
     let pomoCreditedSec = 0;
     function savePomoState() {
       appData.pomoState = { selectedMins: pomoSelectedMins, totalSeconds: pomoTotalSeconds, endTimestamp: pomoEndTimestamp, creditedSec: pomoCreditedSec };
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); } catch (e) {}
+      try {
+        const toSave = { ...appData };
+        if ((toSave.customQuestions || []).length > 400) toSave.customQuestions = toSave.customQuestions.slice(0, 400);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+      } catch (e) {}
     }
     function creditPartialPomoMins() {
       const totalPlanned = pomoSelectedMins * 60;
@@ -3344,7 +3713,21 @@
       { idm: "Add fuel to the fire", mean: "Make a bad situation worse" },
       { idm: "Leave no stone unturned", mean: "Make every possible effort" },
       { idm: "At the eleventh hour", mean: "At the very last moment" },
-      { idm: "Bury the hatchet", mean: "End a quarrel and make peace" }
+      { idm: "Bury the hatchet", mean: "End a quarrel and make peace" },
+      { idm: "Piece of cake", mean: "Something very easy to do" },
+      { idm: "Under the weather", mean: "Feeling slightly unwell or sick" },
+      { idm: "Cry over spilt milk", mean: "Regret something that cannot be undone" },
+      { idm: "A dark horse", mean: "An unexpected winner or hidden talent" },
+      { idm: "Beat around the bush", mean: "Avoid talking directly about the main topic" },
+      { idm: "By leaps and bounds", mean: "Rapidly and with great progress" },
+      { idm: "Face the music", mean: "Accept the unpleasant consequences of one's actions" },
+      { idm: "Gift of the gab", mean: "Talent for speaking fluently and persuasively" },
+      { idm: "In black and white", mean: "Clearly written down on paper" },
+      { idm: "Keep at bay", mean: "Keep something or someone at a safe distance" },
+      { idm: "Nip in the bud", mean: "Stop a problem at its very beginning" },
+      { idm: "Pros and cons", mean: "Advantages and disadvantages of something" },
+      { idm: "Read between the lines", mean: "Understand the hidden or implied meaning" },
+      { idm: "Through thick and thin", mean: "Support in both good and bad times" }
     ];
     const ENG_GRAMMAR_MATRIX = [
       { q: "Spotting Error: Neither the captain nor the players (A) / was present (B) / at the parade ground. (C) / No error (D)", ans: "(B) was present", dist: ["(A) Neither the captain nor the players", "(C) at the parade ground", "(D) No error"], exp: "Rule 1: With 'Neither...nor', verb agrees with nearest subject ('players' → 'were present')." },
@@ -3693,7 +4076,15 @@
       }
     };
     function buildPdfLines(docKey) {
-      if (docKey === 'nda_99_rules') return { title: "99 High-Yield NDA English Grammar Rules", lines: NDA_99_RULES.map(r => `Rule ${r.id}. ${r.title}: ${r.rule} (Ex: ${r.ex})`) };
+      if (docKey === 'nda_99_rules') return { title: "99 High-Yield NDA English Grammar Rules (Bilingual)", lines: NDA_99_RULES.map(r => `Rule ${r.id}. ${r.title}: ${r.rule}\nहिंदी: ${r.hi || ""}\nEx: ${r.ex} | ${r.ex2 || ""}`) };
+      if (docKey === 'nda_pathfinder_math') {
+        const mathChs = smartBookChapters.filter(c => c.sub === 'Maths');
+        return { title: "NDA Pathfinder Maths Complete Revision Book (27 Chapters)", lines: mathChs.map(c => `Ch ${c.ch}. ${c.title} (Class ${c.cls}):\n${c.formulas.map(f => "• " + f).join("\n")}`) };
+      }
+      if (docKey === 'nda_gat_world') {
+        const gatChs = smartBookChapters.filter(c => c.sub !== 'Maths');
+        return { title: "NDA GAT Science, Polity, History, Geo & English Book", lines: gatChs.map(c => `[${c.sub}] Ch ${c.ch}. ${c.title}:\n${c.formulas.map(f => "• " + f).join("\n")}`) };
+      }
       if (docKey === 'personal_ai_notes') { const lines = ["Saved Voice & Revision Notes:"]; appData.notes.forEach((n, idx) => lines.push(`${idx + 1}. ${n.text}`)); return { title: "My Revision Notes", lines }; }
       return PDF_DOCS[docKey] || { title: "ANSH.STUDY Notes", lines: ["No content."] };
     }
@@ -3770,3 +4161,4 @@
   </script>
 </body>
 </html>
+```
