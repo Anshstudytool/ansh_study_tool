@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ANSH.STUDY MASTER PRO - Modern NDA Hub</title>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script async src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
     :root {
       --bg: #050816;
@@ -81,6 +81,39 @@
       --primary: #a3e635;
       --accent: #84cc16;
     }
+    body.theme-obsidian {
+      --bg: #070709;
+      --bg-glow-1: rgba(245, 196, 81, 0.16);
+      --bg-glow-2: rgba(217, 119, 6, 0.10);
+      --card: #121216;
+      --card-solid: #121216;
+      --card-alt: #1a1a21;
+      --border: rgba(245, 196, 81, 0.24);
+      --primary: #f5c451;
+      --accent: #fbbf24;
+    }
+    body.theme-platinum {
+      --bg: #0b1017;
+      --bg-glow-1: rgba(226, 232, 240, 0.14);
+      --bg-glow-2: rgba(147, 197, 253, 0.12);
+      --card: #131b26;
+      --card-solid: #131b26;
+      --card-alt: #1b2636;
+      --border: rgba(203, 213, 225, 0.22);
+      --primary: #e2e8f0;
+      --accent: #93c5fd;
+    }
+    body.theme-crimson {
+      --bg: #14060b;
+      --bg-glow-1: rgba(244, 63, 94, 0.20);
+      --bg-glow-2: rgba(251, 191, 36, 0.12);
+      --card: #210b13;
+      --card-solid: #210b13;
+      --card-alt: #2e101b;
+      --border: rgba(251, 113, 133, 0.26);
+      --primary: #fb7185;
+      --accent: #fbbf24;
+    }
     body.full-expand .container { max-width: 100% !important; padding: 12px 18px; }
     body.full-expand .bottom-bar { max-width: calc(100% - 20px); }
     body.light {
@@ -106,7 +139,7 @@
       background-image:
         radial-gradient(circle at 15% 10%, var(--bg-glow-1), transparent 42%),
         radial-gradient(circle at 85% 25%, var(--bg-glow-2), transparent 45%);
-      background-attachment: fixed;
+      /* fixed bg removed for 60fps mobile scroll */
       color: var(--text);
       padding-bottom: 120px;
       min-height: 100vh;
@@ -121,14 +154,13 @@
     @keyframes emblemFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-2px); } }
     @keyframes modalPopIn { from { opacity: 0; transform: translateY(18px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
     @keyframes slideUp { from { opacity: 0; transform: translateY(14px) scale(0.988); } to { opacity: 1; transform: translateY(0) scale(1); } }
-    .view-section.active, .sb-chapter-card, .flashcard-face, .mcq-option, .btn, .chip-btn, .quick-tile, .modal-box {
-      will-change: transform, opacity;
+    .view-section.active, .flashcard-face, .btn, .modal-box {
       transition-timing-function: var(--ease-spring);
     }
 
     .topbar {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 10px 14px; background: var(--card); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      padding: 10px 14px; background: var(--card-solid); box-shadow: 0 4px 20px rgba(0,0,0,0.28);
       border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; gap: 10px; flex-wrap: wrap;
     }
     .brand-wrap { display: flex; align-items: center; gap: 11px; }
@@ -136,7 +168,7 @@
       width: 44px; height: 44px; flex-shrink: 0;
       filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.45)) drop-shadow(0 2px 6px rgba(251, 191, 36, 0.25));
       transition: transform 0.35s var(--ease-spring), filter 0.35s ease;
-      animation: emblemFloat 4.5s ease-in-out infinite;
+      
     }
     .brand-wrap:hover .brand-emblem { transform: scale(1.08) rotate(-2deg); }
     .logo { font-size: 17.5px; font-weight: 900; letter-spacing: 0.4px; display: flex; align-items: center; gap: 6px; }
@@ -164,7 +196,7 @@
     @keyframes fadeToast { from { opacity: 0; transform: translateX(18px) scale(0.96); } to { opacity: 1; transform: translateX(0) scale(1); } }
 
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.72); backdrop-filter: blur(6px);
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.84);
       z-index: 2500; display: none; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
@@ -179,7 +211,7 @@
     .view-section.active { display: block; animation: slideUp 0.28s var(--ease-spring); }
 
     .card {
-      background: var(--card); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      background: var(--card-solid); box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 10px 28px rgba(0,0,0,0.32);
       border: 1px solid var(--border); box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.06);
       border-radius: 18px; padding: 18px; margin-bottom: 16px; transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
@@ -239,9 +271,10 @@
     @media (min-width: 650px) { .sb-grid { grid-template-columns: repeat(2, 1fr); } }
     .sb-chapter-card {
       background: var(--card-alt); border: 1px solid var(--border); border-radius: 14px; padding: 14px; cursor: pointer;
-      transition: transform 0.24s var(--ease-spring), border-color 0.22s ease, box-shadow 0.24s ease;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+      transition: transform 0.18s ease, border-color 0.18s ease;
       display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
-      animation: slideUp 0.26s var(--ease-spring) backwards;
+      content-visibility: auto; contain-intrinsic-size: 110px;
     }
     .sb-chapter-card:hover { border-color: var(--primary); transform: translateY(-3px); box-shadow: 0 8px 22px rgba(56, 189, 248, 0.16); }
     .sb-chapter-card:active { transform: scale(0.97); }
@@ -274,7 +307,9 @@
     }
     body.light .vocab-sub-box { background: rgba(255, 255, 255, 0.72); }
 
-    .rule-card { background: var(--card-alt); border: 1px solid var(--border); border-left: 3px solid var(--primary); border-radius: 12px; padding: 12px; margin-bottom: 10px; transition: transform 0.2s var(--ease-spring), border-color 0.2s ease; }
+    .rule-card { background: var(--card-alt); border: 1px solid var(--border); border-left: 3px solid var(--primary); border-radius: 12px; padding: 11px 13px; margin-bottom: 8px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.04); content-visibility: auto; contain-intrinsic-size: 56px; }
+    .rule-detail-body { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+    .rule-card.is-open .rule-detail-body { display: block; }
     .rule-card:hover { transform: translateX(3px); border-color: var(--primary); }
 
     .mcq-option {
@@ -307,7 +342,7 @@
     .bottom-bar {
       position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%);
       width: calc(100% - 14px); max-width: 960px; background: var(--card-solid);
-      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      background: var(--card-solid); box-shadow: 0 12px 30px rgba(0,0,0,0.45);
       border: 1px solid var(--border-glow); border-radius: 22px; box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65);
       display: grid; grid-template-columns: repeat(7, 1fr); padding: 12px 6px; z-index: 999; overflow: visible;
     }
@@ -380,7 +415,7 @@
     }
 
     .metrics-strip {
-      display: grid; grid-template-columns: repeat(4, 1fr); background: var(--card); backdrop-filter: blur(14px);
+      display: grid; grid-template-columns: repeat(4, 1fr); background: var(--card-solid);
       border: 1px solid var(--border-glow); border-radius: 16px; padding: 12px 6px; margin-bottom: 14px;
       box-shadow: var(--shadow), 0 0 18px rgba(56, 189, 248, 0.12);
     }
@@ -476,7 +511,7 @@
     .aura-pill {
       background: linear-gradient(120deg, rgba(245,158,11,0.28), rgba(251,191,36,0.14), rgba(56,189,248,0.22));
       background-size: 200% 200%;
-      animation: goldShimmer 5s ease infinite;
+      
     }
     .card {
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.1);
@@ -852,9 +887,7 @@
             <span class="badge badge-inf" id="sbProgressBadge">Read: 0 / 104</span>
           </div>
         </div>
-        <p style="font-size: 12.5px; color: var(--muted); margin-bottom: 12px;">
-          Upgraded NDA Syllabus (<b>Maths, Physics, Chemistry, Biology, Polity, History, Geography &amp; English</b>) — har chapter mein detailed Hinglish Theory, Exam Traps, 4–5 Formulas, Solved NDA Q&amp;As, Live MCQs aur Chapter PDF.
-        </p>
+
 
         <div class="sb-subject-boxes" id="sbSubjectBoxes">
           <button class="sb-sub-box active-box" onclick="selectSmartBookBox('all', 'all', this)">📚 All Chapters (104)</button>
@@ -968,7 +1001,7 @@
       <div class="card">
         <div class="card-title">
           <span>🌟 Daily Vocab (<span id="dvTotalBankTitle">1192</span> Words) &amp; 99 NDA Rules</span>
-          <span class="badge badge-inf" id="dvHeaderMeta">Word + Syn + Ant (सबकी हिंदी सहित)</span>
+          <span class="badge badge-inf" id="dvHeaderMeta" style="display:none;">Bilingual</span>
         </div>
 
         <div class="row" style="margin-bottom:12px; gap:6px;">
@@ -1263,9 +1296,11 @@
           <span>🎙️ App Voice &amp; Pronunciation Studio (Global Voice)</span>
           <span class="badge badge-inf" id="voiceStatusBadge">Active</span>
         </div>
-        <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">
-          Yahan jo voice aur speed select karenge, wahi pure app (Daily Vocab, Synonyms Bank, 99 English Rules, Smart Book &amp; Concept Cards) mein chalegi.
-        </p>
+        <div class="row" style="margin-bottom:10px; gap:6px;">
+          <button class="chip-btn active-chip" id="vGenderAuto" onclick="setVoiceGender('auto')">✨ Clear Auto</button>
+          <button class="chip-btn" id="vGenderMale" onclick="setVoiceGender('male')">👨 Clear Male</button>
+          <button class="chip-btn" id="vGenderFemale" onclick="setVoiceGender('female')">👩 Clear Female</button>
+        </div>
         <div class="row" style="margin-bottom:10px;">
           <div style="flex:1.4; min-width:190px;">
             <label style="font-size:12px; color:var(--muted); display:block; margin-bottom:4px;">Select Voice:</label>
@@ -1348,6 +1383,9 @@
           <button class="chip-btn" onclick="applyMoodTheme('ocean', 'Ocean Deep')">🌊 Ocean</button>
           <button class="chip-btn" onclick="applyMoodTheme('royal', 'Royal Velvet')">💜 Royal</button>
           <button class="chip-btn" onclick="applyMoodTheme('tactical', 'NDA Olive')">🎖️ NDA Olive</button>
+          <button class="chip-btn" onclick="applyMoodTheme('obsidian', 'Obsidian Gold')">🖤 Obsidian Gold</button>
+          <button class="chip-btn" onclick="applyMoodTheme('platinum', 'Platinum Slate')">💎 Platinum Slate</button>
+          <button class="chip-btn" onclick="applyMoodTheme('crimson', 'Crimson Gold')">🍷 Crimson Gold</button>
         </div>
         <div class="row" style="margin-bottom:14px;">
           <div style="flex:1; min-width:140px;">
@@ -1443,7 +1481,7 @@
         font: "'Inter', 'Segoe UI', system-ui, sans-serif", fontSize: 16, lineHeight: '1.65', fontWeight: '400', wide: false
       },
       pomoState: { selectedMins: 25, totalSeconds: 1500, endTimestamp: null, elapsedToCredit: 0 },
-      voicePrefs: { voiceURI: "", lang: "en-IN", rate: 0.95, pitch: 1.0 },
+      voicePrefs: { voiceURI: "", lang: "en-IN", gender: "auto", rate: 0.92, pitch: 1.0 },
       rulesShowHindi: true,
       quizScore: 0,
       quizStreak: 0,
@@ -1644,7 +1682,7 @@
     }
 
     // ================= THEME & FONT OPTIMIZATION TOOL =================
-    const THEME_CLASSES = ['light', 'theme-forest', 'theme-sunset', 'theme-ocean', 'theme-royal', 'theme-tactical'];
+    const THEME_CLASSES = ['light', 'theme-forest', 'theme-sunset', 'theme-ocean', 'theme-royal', 'theme-tactical', 'theme-obsidian', 'theme-platinum', 'theme-crimson'];
 
     function isColorLight(hex) {
       const clean = (hex || '#050816').replace('#', '');
@@ -1913,11 +1951,26 @@
       const badge = document.getElementById('voiceStatusBadge');
       if (badge) badge.textContent = `${list.length} Voices Ready`;
     }
+    function setVoiceGender(gender) {
+      if (!appData.voicePrefs) appData.voicePrefs = { ...DEFAULT_STATE.voicePrefs };
+      appData.voicePrefs.gender = gender;
+      appData.voicePrefs.voiceURI = '';
+      if (gender === 'male') { appData.voicePrefs.pitch = 0.88; appData.voicePrefs.rate = 0.92; }
+      else if (gender === 'female') { appData.voicePrefs.pitch = 1.12; appData.voicePrefs.rate = 0.92; }
+      else { appData.voicePrefs.pitch = 1.0; appData.voicePrefs.rate = 0.92; }
+      syncVoiceControlsUI();
+      syncData();
+      testGlobalVoice();
+    }
     function syncVoiceControlsUI() {
       const vp = appData.voicePrefs || DEFAULT_STATE.voicePrefs;
+      const g = vp.gender || 'auto';
+      if (document.getElementById('vGenderAuto')) document.getElementById('vGenderAuto').classList.toggle('active-chip', g === 'auto');
+      if (document.getElementById('vGenderMale')) document.getElementById('vGenderMale').classList.toggle('active-chip', g === 'male');
+      if (document.getElementById('vGenderFemale')) document.getElementById('vGenderFemale').classList.toggle('active-chip', g === 'female');
       if (document.getElementById('globalLangSelect')) document.getElementById('globalLangSelect').value = vp.lang || 'en-IN';
-      if (document.getElementById('voiceRateSlider')) document.getElementById('voiceRateSlider').value = vp.rate || 0.95;
-      if (document.getElementById('voiceRateVal')) document.getElementById('voiceRateVal').textContent = (vp.rate || 0.95) + 'x';
+      if (document.getElementById('voiceRateSlider')) document.getElementById('voiceRateSlider').value = vp.rate || 0.92;
+      if (document.getElementById('voiceRateVal')) document.getElementById('voiceRateVal').textContent = (vp.rate || 0.92) + 'x';
       if (document.getElementById('voicePitchSlider')) document.getElementById('voicePitchSlider').value = vp.pitch || 1.0;
       if (document.getElementById('voicePitchVal')) document.getElementById('voicePitchVal').textContent = String(vp.pitch || 1.0);
       populateVoiceList();
@@ -1925,6 +1978,7 @@
     function updateVoicePref(key, val) {
       if (!appData.voicePrefs) appData.voicePrefs = { ...DEFAULT_STATE.voicePrefs };
       appData.voicePrefs[key] = (key === 'rate' || key === 'pitch') ? Number(val) : val;
+      if (key === 'lang' || key === 'gender') appData.voicePrefs.voiceURI = '';
       syncVoiceControlsUI();
       syncData();
     }
@@ -1990,23 +2044,72 @@
       } catch (e) {}
     }
 
+    function cleanSpeechText(raw) {
+      return String(raw || '')
+        .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, ' ')
+        .replace(/\bSyn:\s*/gi, 'Synonym: ')
+        .replace(/\bAnt:\s*/gi, 'Antonym: ')
+        .replace(/[•|➔⇒➜★☆]+/g, ', ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+    function pickClearestVoice(voices, vp) {
+      if (!voices || !voices.length) return null;
+      if (vp.voiceURI) {
+        const exact = voices.find(v => v.voiceURI === vp.voiceURI);
+        if (exact) return exact;
+      }
+      const targetLang = (vp.lang || 'en-IN').toLowerCase();
+      const baseLang = targetLang.split('-')[0];
+      const gender = vp.gender || 'auto';
+      const maleRx = /\b(male|david|mark|george|rishi|prabhat|madhur|daniel|alex|arthur|ryan|andrew|guy|james|oliver|thomas|brian|liam|eric|steffan|ankit|aman|mohan|ravi)\b|en-in-x-end|en-gb-x-gbd|en-us-x-iom|hi-in-x-hid/i;
+      const femaleRx = /\b(female|zira|hazel|susan|heera|swara|neerja|lekha|veena|samantha|karen|victoria|ava|aria|jenny|sonia|libby|natasha|clara|emma|olivia|kalpana|priya|aditi|raveena)\b|en-in-x-ene|en-gb-x-gba|en-us-x-sfg|hi-in-x-hia/i;
+      const qualityRx = /(natural|neural|google|microsoft|enhanced|premium|online)/i;
+      let best = null, bestScore = -999;
+      for (const v of voices) {
+        let sc = 0;
+        const vl = (v.lang || '').toLowerCase();
+        const vn = (v.name || '') + ' ' + (v.voiceURI || '');
+        if (vl === targetLang) sc += 30;
+        else if (vl.startsWith(baseLang)) sc += 16;
+        else if (/^en/i.test(vl)) sc += 4;
+        if (qualityRx.test(vn)) sc += 25;
+        if (/espeak|pico/i.test(vn)) sc -= 35;
+        if (gender === 'male') {
+          if (maleRx.test(vn)) sc += 45;
+          if (femaleRx.test(vn)) sc -= 30;
+        } else if (gender === 'female') {
+          if (femaleRx.test(vn)) sc += 45;
+          if (maleRx.test(vn)) sc -= 30;
+        }
+        if (sc > bestScore) { bestScore = sc; best = v; }
+      }
+      return best;
+    }
     function testGlobalVoice() {
-      speakText("Touch the sky with glory. Welcome to ANSH Study Master Pro!");
+      const vp = appData.voicePrefs || DEFAULT_STATE.voicePrefs;
+      const g = vp.gender || 'auto';
+      const msg = g === 'male'
+        ? "Touch the sky with glory. Clear male voice is now active."
+        : (g === 'female'
+          ? "Touch the sky with glory. Clear female voice is now active."
+          : "Touch the sky with glory. Welcome to ANSH Study Master Pro!");
+      speakText(msg);
     }
     function speakText(text, onDoneCb) {
       if (!('speechSynthesis' in window)) { showToast("Pronunciation not supported in this browser.", "warn"); return; }
       try {
         window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
+        const cleaned = cleanSpeechText(text);
+        if (!cleaned) return;
+        const u = new SpeechSynthesisUtterance(cleaned);
         const vp = appData.voicePrefs || DEFAULT_STATE.voicePrefs;
         const voices = availableVoices.length ? availableVoices : (window.speechSynthesis.getVoices() || []);
-        if (vp.voiceURI) {
-          const matched = voices.find(v => v.voiceURI === vp.voiceURI);
-          if (matched) u.voice = matched;
-        }
+        const chosen = pickClearestVoice(voices, vp);
+        if (chosen) u.voice = chosen;
         u.lang = (u.voice && u.voice.lang) ? u.voice.lang : (vp.lang || 'en-IN');
-        u.rate = Number(vp.rate) || 0.95;
-        u.pitch = Number(vp.pitch) || 1.0;
+        u.rate = Number(vp.rate) || 0.92;
+        u.pitch = Number(vp.pitch) || (vp.gender === 'male' ? 0.88 : (vp.gender === 'female' ? 1.12 : 1.0));
         if (typeof onDoneCb === 'function') { u.onend = onDoneCb; u.onerror = onDoneCb; }
         window.speechSynthesis.speak(u);
       } catch (e) {}
@@ -2159,17 +2262,26 @@
       const filtered = NDA_99_RULES.filter(r => !q || `${r.title} ${r.rule} ${r.hi || ''} ${r.ex} ${r.ex2 || ''}`.toLowerCase().includes(q));
       if (!filtered.length) { listEl.innerHTML = `<div class="empty-state">No matching rule found.</div>`; return; }
       listEl.innerHTML = filtered.map(r => `
-        <div class="rule-card">
-          <div class="row" style="justify-content:space-between; margin-bottom:5px;">
-            <div style="font-size:14.5px; font-weight:800; color:var(--primary);">Rule ${r.id}: ${escapeHTML(r.title)}</div>
-            <button class="chip-btn" style="padding:3px 9px; font-size:12px;" onclick="speakRuleById(${r.id})">🔊 Speak</button>
+        <div class="rule-card ${q ? 'is-open' : ''}" id="ruleCard_${r.id}">
+          <div class="row" style="justify-content:space-between; cursor:pointer; gap:8px;" onclick="toggleRuleDetail(${r.id})">
+            <div style="font-size:14px; font-weight:800; color:var(--primary); flex:1;">Rule ${r.id}: ${escapeHTML(r.title)}</div>
+            <div class="row" style="gap:5px;">
+              <button class="chip-btn" style="padding:3px 8px; font-size:11.5px;" onclick="event.stopPropagation(); speakRuleById(${r.id})">🔊</button>
+              <span class="chip-btn" style="padding:3px 8px; font-size:11.5px;">Details ▾</span>
+            </div>
           </div>
-          <div style="font-size:13.5px; margin-bottom:5px; line-height:1.55;">${escapeHTML(r.rule)}</div>
-          ${showHi && r.hi ? `<div style="font-size:13px; color:#fde68a; background:rgba(245,158,11,0.12); padding:6px 9px; border-radius:8px; margin-bottom:6px; line-height:1.5;"><b>हिंदी अर्थ:</b> ${escapeHTML(r.hi)}</div>` : ''}
-          <div style="font-size:12.8px; color:var(--accent); margin-bottom:3px;"><b>Example:</b> ${escapeHTML(r.ex)}</div>
-          ${r.ex2 ? `<div style="font-size:12px; color:var(--muted);">💡 ${escapeHTML(r.ex2)}</div>` : ''}
+          <div class="rule-detail-body">
+            <div style="font-size:13.5px; margin-bottom:6px; line-height:1.55;">${escapeHTML(r.rule)}</div>
+            ${showHi && r.hi ? `<div style="font-size:13px; color:#fde68a; background:rgba(245,158,11,0.12); padding:6px 9px; border-radius:8px; margin-bottom:6px; line-height:1.5;"><b>हिंदी अर्थ:</b> ${escapeHTML(r.hi)}</div>` : ''}
+            <div style="font-size:12.8px; color:var(--accent); margin-bottom:3px;"><b>Example:</b> ${escapeHTML(r.ex)}</div>
+            ${r.ex2 ? `<div style="font-size:12px; color:var(--muted);">💡 ${escapeHTML(r.ex2)}</div>` : ''}
+          </div>
         </div>
       `).join('');
+    }
+    function toggleRuleDetail(id) {
+      const el = document.getElementById('ruleCard_' + id);
+      if (el) el.classList.toggle('is-open');
     }
 
     function openDailyVocabModal(mode = 'daily') {
@@ -4158,6 +4270,10 @@
     initVocabTabIfNeeded();
     restoreActiveMockSessionIfAny();
     restorePomoIfAny();
+    if ('serviceWorker' in navigator && /^https?:$/i.test(location.protocol)) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
   </script>
 </body>
 </html>
+```
