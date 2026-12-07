@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -94,13 +95,6 @@
       padding: 4px 10px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px;
       animation: comboGlow 1.6s infinite;
     }
-    .aura-pill {
-      background: linear-gradient(120deg, rgba(245,158,11,.28), rgba(251,191,36,.14), rgba(56,189,248,.22));
-      border: 1px solid rgba(251,191,36,.65); color: #fde68a; padding: 4px 10px; border-radius: 999px;
-      font-size: 11px; font-weight: 800; letter-spacing: 0.4px; display: inline-flex; align-items: center; gap: 4px;
-    }
-    body.light .aura-pill { color: #b45309; }
-
     .icon-circle-btn {
       position: relative; width: 35px; height: 35px; border-radius: 50%; background: var(--card-alt);
       border: 1px solid var(--border-glow); color: var(--text); display: inline-flex; align-items: center; justify-content: center;
@@ -448,7 +442,7 @@
     </div>
   </div>
 
-  <!-- Subject Cracker Modal (Dedicated Subject-Wise Exam Cracker Toolbox) -->
+  <!-- Subject Cracker Modal -->
   <div id="crackerModal" class="modal-backdrop">
     <div class="modal-box" style="max-width:740px;">
       <div class="row" style="justify-content:space-between; margin-bottom:10px;">
@@ -579,7 +573,7 @@
           <div class="hero-nda-title">GRAND MASTER HUB</div>
           <div class="row" style="gap:6px;">
             <span class="officer-pill">★ Future Officer</span>
-            <span class="badge badge-inf" id="engineCounterBadge">♾️ 999+ Engine | Seen: 0</span>
+            <span class="badge badge-inf" id="engineCounterBadge">♾️ Smart Engine | Seen: 0</span>
           </div>
         </div>
       </div>
@@ -618,7 +612,7 @@
         <div class="prog-track" style="height:8px; margin-bottom:6px;">
           <div class="prog-fill-gold" id="officerRankProgFill" style="width:0%;"></div>
         </div>
-        <div style="font-size:11.5px; color:var(--muted);" id="subjectMasteryMini">📐 Maths 0% • ⚡ Physics 0% • 🧪 Chem 0% • 📚 Eng 0%</div>
+        <div style="font-size:11.5px; color:var(--muted);" id="subjectMasteryMini">📐 Maths 0% • ⚡ Physics 0% • 🧪 Chem/Bio 0% • 📚 Eng 0%</div>
       </div>
 
       <!-- Grand Master Exam-Cracker Quick Launcher -->
@@ -675,7 +669,7 @@
               <span class="ring-sub">Syllabus</span>
             </div>
           </div>
-          <div style="font-size:11.5px; color:var(--muted); margin-top:4px;" id="overallProgressDetail">0 / 104 Chapters</div>
+          <div style="font-size:11.5px; color:var(--muted); margin-top:4px;" id="overallProgressDetail">0 / 17 Modules</div>
         </div>
 
         <div class="mission-card">
@@ -745,7 +739,7 @@
         <div class="achieve-card">
           <div style="font-size:14px; font-weight:800;">🏅 Active Medal</div>
           <div style="font-size:40px;">🏆</div>
-          <div id="achieveRankTitle" style="font-size:15px; font-weight:900; color:#fde047;">Rising Aspirant</div>
+          <div id="achieveRankTitle" style="font-size:15px; font-weight:900; color:#fde047;">Cadet Recruit</div>
           <div style="font-size:11.5px; color:var(--accent); font-weight:700;">Keep Grinding!</div>
         </div>
       </div>
@@ -756,7 +750,7 @@
           <button class="quick-tile" onclick="switchTab('mock', document.querySelector('.tab-btn[data-tab=mock]'))"><span class="qt-icon">📜</span>PYQ Papers</button>
           <button class="quick-tile" onclick="openCurrentAffairsTab()"><span class="qt-icon">📰</span>Daily News</button>
           <button class="quick-tile" onclick="openDailyVocabModal('daily')"><span class="qt-icon">🌟</span>Vocab</button>
-          <button class="quick-tile" onclick="openDailyVocabModal('rules')"><span class="qt-icon">📜</span>99 Rules</button>
+          <button class="quick-tile" onclick="openDailyVocabModal('rules')"><span class="qt-icon">📜</span>Rules</button>
           <button class="quick-tile" onclick="quickLaunchSubjectQuiz()"><span class="qt-icon">⚡</span>60s Blitz</button>
           <button class="quick-tile" onclick="openMistakeModal()"><span class="qt-icon">📓</span>Mistakes (<span id="mistakeTotalCount">0</span>)</button>
         </div>
@@ -779,23 +773,23 @@
     <section id="tab-smartbook" class="view-section">
       <div id="sbListView" class="card">
         <div class="card-title">
-          <span>📖 NDA Smart Book (104 Chapters)</span>
+          <span>📖 NDA Smart Book (<span id="sbTotalChTitle">17</span> Core Modules)</span>
           <div class="row" style="gap:6px;">
             <button class="chip-btn active-chip" onclick="openFormulaVaultModal()">⚡ Formula Vault</button>
             <button class="chip-btn" onclick="openCrackerModal('7day')">🔥 7-Day Cracker</button>
-            <span class="badge badge-inf" id="sbProgressBadge">Read: 0 / 104</span>
+            <span class="badge badge-inf" id="sbProgressBadge">Read: 0 / 17</span>
           </div>
         </div>
         <div class="sb-subject-boxes" id="sbSubjectBoxes">
-          <button class="sb-sub-box active-box" onclick="selectSmartBookBox('all', 'all', this)">📚 All (104)</button>
-          <button class="sb-sub-box" onclick="selectSmartBookBox('all', 'Maths', this)">📐 Maths (27)</button>
-          <button class="sb-sub-box" onclick="selectSmartBookBox('all', 'Physics', this)">⚡ Physics (28)</button>
-          <button class="sb-sub-box" onclick="selectSmartBookBox('all', 'Chemistry', this)">🧪 Chemistry (19)</button>
-          <button class="sb-sub-box" onclick="selectSmartBookBox('all', 'Biology', this)">🧬 Biology (6)</button>
-          <button class="sb-sub-box" onclick="selectSmartBookBox('all', 'Polity', this)">🏛️ Polity (4)</button>
-          <button class="sb-sub-box" onclick="selectSmartBookBox('all', 'History', this)">📜 History (4)</button>
-          <button class="sb-sub-box" onclick="selectSmartBookBox('all', 'Geography', this)">🌍 Geography (4)</button>
-          <button class="sb-sub-box" onclick="selectSmartBookBox('all', 'English', this)">📚 English (12)</button>
+          <button class="sb-sub-box active-box" onclick="selectSmartBookBox('all', 'all', this)">📚 All (<span id="cnt_all">17</span>)</button>
+          <button class="sb-sub-box" onclick="selectSmartBookBox('all', 'Maths', this)">📐 Maths (<span id="cnt_Maths">8</span>)</button>
+          <button class="sb-sub-box" onclick="selectSmartBookBox('all', 'Physics', this)">⚡ Physics (<span id="cnt_Physics">3</span>)</button>
+          <button class="sb-sub-box" onclick="selectSmartBookBox('all', 'Chemistry', this)">🧪 Chemistry (<span id="cnt_Chemistry">1</span>)</button>
+          <button class="sb-sub-box" onclick="selectSmartBookBox('all', 'Biology', this)">🧬 Biology (<span id="cnt_Biology">1</span>)</button>
+          <button class="sb-sub-box" onclick="selectSmartBookBox('all', 'Polity', this)">🏛️ Polity (<span id="cnt_Polity">1</span>)</button>
+          <button class="sb-sub-box" onclick="selectSmartBookBox('all', 'History', this)">📜 History (<span id="cnt_History">1</span>)</button>
+          <button class="sb-sub-box" onclick="selectSmartBookBox('all', 'Geography', this)">🌍 Geography (<span id="cnt_Geography">1</span>)</button>
+          <button class="sb-sub-box" onclick="selectSmartBookBox('all', 'English', this)">📚 English (<span id="cnt_English">1</span>)</button>
         </div>
         <div class="row" style="margin-bottom: 10px;">
           <select id="sbClassFilter" class="input-box" style="flex:1; min-width:120px; margin-bottom:0;" onchange="renderSmartBookList()">
@@ -842,7 +836,6 @@
             <span id="sbDetailSubBadge" class="badge badge-purple">Physics</span>
             <span id="sbDetailChNum" class="badge badge-pyq">Chapter 1</span>
             <span id="sbDetailPriorityBadge" class="badge badge-inf">🔥 High Yield</span>
-            <span id="sbDetailReadTime" class="badge">⏱ 3 min</span>
           </div>
           <h2 id="sbDetailTitle" style="font-size: 20px;">Chapter Title</h2>
         </div>
@@ -885,15 +878,14 @@
       </div>
     </section>
 
-    <!-- ==================== 2B. DAILY VOCAB, 99 RULES & HANDS-FREE PODCAST ==================== -->
+    <!-- ==================== 2B. DAILY VOCAB, GRAMMAR RULES & HANDS-FREE PODCAST ==================== -->
     <section id="tab-vocab" class="view-section">
       <div class="card">
         <div class="card-title">
-          <span>🌟 Bilingual Vocab (<span id="dvTotalBankTitle">0</span> Words) &amp; 99 Rules</span>
+          <span>🌟 Bilingual Vocab (<span id="dvTotalBankTitle">67</span> Words) &amp; <span id="dvRulesCountTitle">22</span> Rules</span>
           <button class="chip-btn active-chip" onclick="togglePodcastBar()">🎧 Audio Podcast Mode</button>
         </div>
 
-        <!-- Hands-Free Audio Revision Bar -->
         <div class="podcast-bar" id="podcastBar" style="display:none;">
           <div class="row" style="justify-content:space-between; margin-bottom:8px;">
             <span style="font-size:13.5px; font-weight:800; color:var(--primary);">🎧 Hands-Free Bilingual Audio Revision</span>
@@ -903,8 +895,8 @@
           <div class="row">
             <select id="podcastSourceSelect" class="input-box" style="flex:1.2; min-width:150px; margin-bottom:0;">
               <option value="daily">🌟 Today's Daily Vocab</option>
-              <option value="rules">📜 99 English Rules (EN + हिंदी)</option>
-              <option value="concepts">🧠 Chapter 50 Concepts (हिंदी)</option>
+              <option value="rules">📜 NDA English Rules (EN + हिंदी)</option>
+              <option value="concepts">🧠 Chapter Concepts (हिंदी)</option>
             </select>
             <button class="btn btn-green btn-sm" id="podcastPlayBtn" onclick="togglePodcastPlayback()">▶ Play Loop</button>
             <button class="btn btn-outline btn-sm" onclick="stepPodcast(1)">⏭ Next</button>
@@ -914,9 +906,9 @@
 
         <div class="row" style="margin-bottom:12px; gap:6px;">
           <button class="btn btn-primary btn-sm" id="dvTabDaily" style="flex:1; min-width:105px; font-size:12px;" onclick="switchDailyVocabMode('daily')">🌟 Daily (<span id="dvDailyProgress">0/10</span>)</button>
-          <button class="btn btn-outline btn-sm" id="dvTabBank" style="flex:1; min-width:115px; font-size:12px;" onclick="switchDailyVocabMode('bank')">📚 Bank (<span id="dvBankLearnedCount">0</span>/<span id="dvBankTotalSpan">0</span>)</button>
-          <button class="btn btn-outline btn-sm" id="dvTabRules" style="flex:1; min-width:100px; font-size:12px;" onclick="switchDailyVocabMode('rules')">📜 99 Rules</button>
-          <button class="btn btn-outline btn-sm" id="dvTabConcepts" style="flex:1; min-width:115px; font-size:12px;" onclick="switchDailyVocabMode('concepts')">🧠 50-50 Ch</button>
+          <button class="btn btn-outline btn-sm" id="dvTabBank" style="flex:1; min-width:115px; font-size:12px;" onclick="switchDailyVocabMode('bank')">📚 Bank (<span id="dvBankLearnedCount">0</span>/<span id="dvBankTotalSpan">67</span>)</button>
+          <button class="btn btn-outline btn-sm" id="dvTabRules" style="flex:1; min-width:100px; font-size:12px;" onclick="switchDailyVocabMode('rules')">📜 Rules (<span id="dvRulesTabCount">22</span>)</button>
+          <button class="btn btn-outline btn-sm" id="dvTabConcepts" style="flex:1; min-width:115px; font-size:12px;" onclick="switchDailyVocabMode('concepts')">🧠 Concepts</button>
         </div>
 
         <div id="dvPanelDaily">
@@ -978,7 +970,7 @@
 
         <div id="dvPanelRules" style="display:none;">
           <div class="row" style="margin-bottom:8px;">
-            <input type="text" id="dvRulesSearch" class="input-box" style="flex:1; min-width:170px; margin-bottom:0;" placeholder="🔍 Search 99 NDA English rules..." oninput="renderNda29Rules()">
+            <input type="text" id="dvRulesSearch" class="input-box" style="flex:1; min-width:170px; margin-bottom:0;" placeholder="🔍 Search NDA English rules..." oninput="renderNda29Rules()">
             <button class="chip-btn active-chip" id="dvRulesHindiBtn" onclick="toggleRulesHindi()">🌐 Hindi: ON</button>
           </div>
           <div id="dvRulesList" style="max-height:500px; overflow-y:auto;"></div>
@@ -999,8 +991,8 @@
             <select id="fcChapterFilter" class="input-box" style="flex:1.4; min-width:180px; margin-bottom:0;" onchange="buildFlashcardDeck()"></select>
           </div>
           <div class="row" style="justify-content:space-between; margin-bottom:6px;">
-            <span id="fcCounter" style="font-size:12px; color:var(--muted);">Concept 1 / 50</span>
-            <button class="chip-btn" onclick="shuffleFlashcards()">🔀 Shuffle 50</button>
+            <span id="fcCounter" style="font-size:12px; color:var(--muted);">Concept 1</span>
+            <button class="chip-btn" onclick="shuffleFlashcards()">🔀 Shuffle</button>
           </div>
           <div id="fcCardFace" class="flashcard-face" onclick="flipFlashcard()">
             <div class="row" style="justify-content:center; gap:8px; margin-bottom:10px;">
@@ -1075,7 +1067,7 @@
     <section id="tab-mock" class="view-section">
       <div class="card">
         <div class="card-title">
-          <span>📝 NDA Mock &amp; Full Previous Year Papers (PYQ)</span>
+          <span>📝 NDA Mock &amp; PYQ Simulator</span>
           <div class="row">
             <span id="mockTimerBadge" style="font-size: 12px; color: var(--orange); font-weight: 800;">⏱ 00:00</span>
             <button class="chip-btn" onclick="resetSeenQuestions()">🔄 Reset Seen (<span id="seenCountInline">0</span>)</button>
@@ -1083,19 +1075,18 @@
         </div>
 
         <div id="mockSetup">
-          <!-- Dedicated UPSC NDA Previous Year Full Question Papers -->
           <div class="sb-section-box" style="border-color: rgba(245,158,11,0.45); background: rgba(245,158,11,0.06);">
             <div class="sb-section-title" style="color:var(--orange); margin-bottom:8px;">
-              <span>📜 UPSC NDA Previous Year Full Question Papers (Bilingual + Cutoff)</span>
-              <span class="badge badge-pyq">Authentic Pattern</span>
+              <span>📜 UPSC NDA PYQ Pattern Simulator (Bilingual + Cutoff)</span>
+              <span class="badge badge-pyq">10 Curated PYQs + Pattern Gen</span>
             </div>
             <div class="row" style="margin-bottom:8px;">
               <select id="pyqYearSelect" class="input-box" style="flex:1.2; min-width:170px; margin-bottom:0;">
-                <option value="2025-I">📜 NDA-I 2025 Full Paper</option>
-                <option value="2024-II">📜 NDA-II 2024 Full Paper</option>
-                <option value="2024-I">📜 NDA-I 2024 Full Paper</option>
-                <option value="2023-II">📜 NDA-II 2023 Full Paper</option>
-                <option value="2023-I">📜 NDA-I 2023 Full Paper</option>
+                <option value="2025-I">📜 NDA-I 2025 Pattern</option>
+                <option value="2024-II">📜 NDA-II 2024 Pattern</option>
+                <option value="2024-I">📜 NDA-I 2024 Pattern</option>
+                <option value="2023-II">📜 NDA-II 2023 Pattern</option>
+                <option value="2023-I">📜 NDA-I 2023 Pattern</option>
               </select>
               <select id="pyqPaperSelect" class="input-box" style="flex:1; min-width:160px; margin-bottom:0;">
                 <option value="maths">📐 Paper-I: Mathematics (2.5m / -0.83)</option>
@@ -1109,14 +1100,14 @@
                 <option value="150">150 Qs (Full GAT)</option>
               </select>
             </div>
-            <button class="btn btn-orange" onclick="startPyqFullPaper()">🚀 Launch Official PYQ Simulator (OMR + Rough Pad)</button>
+            <button class="btn btn-orange" onclick="startPyqFullPaper()">🚀 Launch PYQ Pattern Simulator (OMR + Rough Pad)</button>
           </div>
 
           <div class="row" style="margin-bottom: 12px;">
             <div style="flex:1; min-width: 170px;">
               <label style="font-size:12px; color:var(--muted); display:block; margin-bottom:4px;">Custom Mock Source</label>
               <select id="mockModeSelect" class="input-box" style="margin-bottom:0;">
-                <option value="infinite">♾️ Fresh 999+ Mix</option>
+                <option value="infinite">♾️ Fresh Mix (PYQ + Imported + Gen)</option>
                 <option value="procedural_only">⚡ 100% Fresh Generated</option>
                 <option value="pyq_only">📜 PYQ &amp; Imported Only</option>
               </select>
@@ -1156,7 +1147,6 @@
             </div>
           </div>
 
-          <!-- Built-in Rough Sheet / Scratchpad -->
           <div class="scratchpad-box" id="scratchpadBox">
             <div class="row" style="justify-content:space-between; margin-bottom:6px;">
               <span style="font-size:12px; font-weight:700; color:var(--primary);">✏️ Built-in Rough Sheet (Draw / Calculate)</span>
@@ -1204,36 +1194,36 @@
         <div class="card-title">📚 Offline Hindi + Math PDFs &amp; Cracker Digests</div>
         <div class="pdf-item">
           <div><h4>🔥 7-Day Exam Cracker Capsule ("Only Read This to Crack")</h4><p>80/20 High-Yield NDA Maths + GAT + English Final Revision Sheet</p></div>
-          <div class="row"><button class="btn btn-orange btn-sm" onclick="printNativePDF('nda_7day_cracker')">🖨️ Print Capsule PDF</button></div>
+          <div class="row"><button class="btn btn-orange btn-sm" onclick="printNativePDF('nda_7day_cracker')">🖨️ Print PDF</button><button class="btn btn-outline btn-sm" onclick="generateRealPDF('nda_7day_cracker')">⬇ Download PDF</button></div>
         </div>
         <div class="pdf-item">
-          <div><h4>🎖️ NDA Pathfinder Maths Complete Notes (27 Chapters)</h4><p>Probability, Matrices, Calculus, Trigonometry, Vectors &amp; Short Tricks</p></div>
-          <div class="row"><button class="btn btn-green btn-sm" onclick="printNativePDF('nda_pathfinder_math')">🖨️ Hindi/Math PDF</button><button class="btn btn-outline btn-sm" onclick="generateRealPDF('nda_pathfinder_math')">⬇ jsPDF</button></div>
+          <div><h4>🎖️ NDA Maths Complete Notes (8 Core Modules)</h4><p>Sets, Trigonometry, Complex, PnC, Stats, Matrices, Calculus, Vectors</p></div>
+          <div class="row"><button class="btn btn-green btn-sm" onclick="printNativePDF('nda_pathfinder_math')">🖨️ Print PDF</button><button class="btn btn-outline btn-sm" onclick="generateRealPDF('nda_pathfinder_math')">⬇ Download PDF</button></div>
         </div>
         <div class="pdf-item">
-          <div><h4>📜 99 NDA English Grammar Rules &amp; Vocab Digest</h4><p>Complete 99 Spotting Error Rules (Bilingual)</p></div>
-          <div class="row"><button class="btn btn-orange btn-sm" onclick="printNativePDF('nda_99_rules')">🖨️ Print 99 Rules</button><button class="btn btn-outline btn-sm" onclick="generateRealPDF('nda_99_rules')">⬇ jsPDF</button></div>
+          <div><h4>📜 NDA English Grammar Rules &amp; Vocab Digest</h4><p>Complete Spotting Error Rules (Bilingual)</p></div>
+          <div class="row"><button class="btn btn-orange btn-sm" onclick="printNativePDF('nda_99_rules')">🖨️ Print Rules</button><button class="btn btn-outline btn-sm" onclick="generateRealPDF('nda_99_rules')">⬇ Download PDF</button></div>
         </div>
         <div class="pdf-item">
           <div><h4>🌍 NDA GAT Science, Polity, History &amp; Geography Book</h4><p>Physics, Chemistry, Biology, Indian Polity &amp; Defence</p></div>
-          <div class="row"><button class="btn btn-purple btn-sm" onclick="printNativePDF('nda_gat_world')">🖨️ Hindi/Math PDF</button></div>
+          <div class="row"><button class="btn btn-purple btn-sm" onclick="printNativePDF('nda_gat_world')">🖨️ Print PDF</button><button class="btn btn-outline btn-sm" onclick="generateRealPDF('nda_gat_world')">⬇ Download PDF</button></div>
         </div>
         <div class="pdf-item">
           <div><h4>📰 NDA Daily Current Affairs Digest</h4><p>Cached + Curated Defence, National &amp; International Highlights</p></div>
-          <div class="row"><button class="btn btn-primary btn-sm" onclick="printNativePDF('nda_ca_digest')">🖨️ Print CA Digest</button></div>
+          <div class="row"><button class="btn btn-primary btn-sm" onclick="printNativePDF('nda_ca_digest')">🖨️ Print CA</button><button class="btn btn-outline btn-sm" onclick="generateRealPDF('nda_ca_digest')">⬇ Download PDF</button></div>
         </div>
         <div class="pdf-item">
-          <div><h4>🧠 My Voice &amp; Revision Notes</h4><p>Saved personal notes in crisp Hindi-supported PDF</p></div>
-          <div class="row"><button class="btn btn-green btn-sm" onclick="printNativePDF('personal_ai_notes')">🖨️ Save Hindi PDF</button></div>
+          <div><h4>🧠 My Voice &amp; Revision Notes</h4><p>Saved personal notes in crisp PDF</p></div>
+          <div class="row"><button class="btn btn-green btn-sm" onclick="printNativePDF('personal_ai_notes')">🖨️ Print Notes</button><button class="btn btn-outline btn-sm" onclick="generateRealPDF('personal_ai_notes')">⬇ Download PDF</button></div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 5. QUIZ ARENA TAB (SUBJECT + 60s BOSS BLITZ + SPEED MATH) ==================== -->
+    <!-- ==================== 5. QUIZ ARENA TAB ==================== -->
     <section id="tab-quiz" class="view-section">
       <div class="card">
         <div class="card-title">
-          <span>🎯 Quiz Arena (999+ • 60s Boss Blitz • Speed Math)</span>
+          <span>🎯 Quiz Arena (Smart Engine • 60s Boss Blitz • Speed Math)</span>
           <span style="color: var(--orange); font-size: 14px;">Streak: <span id="qStreak">0</span> 🔥</span>
         </div>
         <div class="row" style="margin-bottom: 14px; gap:6px;">
@@ -1248,19 +1238,19 @@
               <option value="maths_calculus">📐 Maths: Calculus</option>
               <option value="maths_algebra">📐 Maths: Algebra &amp; Matrices</option>
               <option value="maths_trig_vec">📐 Maths: Trigonometry &amp; Vectors</option>
-              <option value="maths_prob_pnc">📐 Maths: Probability, PnC &amp; AP</option>
+              <option value="maths_prob_pnc">📐 Maths: Probability, PnC &amp; Stats</option>
               <option value="sci_physics">⚡ GAT Physics</option>
               <option value="sci_chem_bio">🧪 GAT Chemistry &amp; Biology</option>
               <option value="gk_polity_hist">🏛️ GK: Polity &amp; History</option>
               <option value="gk_geo_def">🌍 GK: Geography &amp; Defence</option>
-              <option value="eng_vocab">📚 English: 1,000+ Vocab &amp; Idioms</option>
-              <option value="eng_grammar">✍️ English: Spotting Errors &amp; 99 Rules</option>
+              <option value="eng_vocab">📚 English: Vocab &amp; Synonyms</option>
+              <option value="eng_grammar">✍️ English: Spotting Errors &amp; Rules</option>
             </select>
             <span class="badge badge-inf" id="subQuizStats">Solved: 0 | Acc: 0%</span>
           </div>
           <div style="background: rgba(2,6,23,.35); padding: 16px; border-radius: 14px; border: 1px solid var(--border);">
             <div class="row" style="justify-content:space-between; margin-bottom:10px;">
-              <span id="subQuizTag" class="badge badge-inf">⚡ 999+ Engine</span>
+              <span id="subQuizTag" class="badge badge-inf">⚡ Smart Engine</span>
               <div class="row" style="gap:5px;">
                 <button class="chip-btn" onclick="speakSubQuizQuestion()">🔊 Speak</button>
                 <button class="chip-btn" onclick="loadNextSubjectQuizQuestion()">Next Fresh Q ➔</button>
@@ -1272,7 +1262,6 @@
           </div>
         </div>
 
-        <!-- 60-Second Rapid Fire Boss Blitz -->
         <div id="blitzQuizPanel" style="display:none;">
           <div class="row" style="justify-content:space-between; margin-bottom:10px;">
             <span class="badge badge-danger" id="blitzHearts">❤️❤️❤️ 3 Lives</span>
@@ -1282,7 +1271,7 @@
           <div id="blitzStartScreen" style="text-align:center; padding:18px; background:rgba(2,6,23,.35); border-radius:14px;">
             <div style="font-size:34px; margin-bottom:6px;">⚡🔥</div>
             <h3 style="margin-bottom:6px;">60-Second NDA Boss Blitz!</h3>
-            <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">60 seconds mein jitne zyada NDA sawal sahi kar sakein! 3 galat jawab par game over. Combo multiplier active!</p>
+            <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">60 seconds mein jitne zyada NDA sawal sahi kar sakein! 3 galat jawab par game over.</p>
             <button class="btn btn-orange" onclick="startBossBlitz()">🚀 Start 60s Blitz</button>
           </div>
           <div id="blitzActiveScreen" style="display:none; background:rgba(2,6,23,.35); padding:16px; border-radius:14px; border:1px solid var(--border-glow);">
@@ -1313,7 +1302,6 @@
 
     <!-- ==================== 6. TOOLS & GRAND MASTER CRACKER TOOLBOX TAB ==================== -->
     <section id="tab-tools" class="view-section">
-      <!-- Subject-Wise Exam Cracker Toolbox -->
       <div class="card">
         <div class="card-title">
           <span>🔥 Subject-Wise Exam-Cracker Toolbox ("Only Read This to Crack")</span>
@@ -1329,7 +1317,6 @@
         </div>
       </div>
 
-      <!-- Master Bilingual Voice Studio -->
       <div class="card">
         <div class="card-title">
           <span>🎙️ Master Bilingual Voice Studio (Auto EN + हिंदी)</span>
@@ -1378,7 +1365,6 @@
         </div>
       </div>
 
-      <!-- Font & Theme Customizer -->
       <div class="card">
         <div class="card-title"><span>🔠 Font &amp; 🎨 Mood Theme Customizer</span><span class="badge badge-purple" id="activeThemeBadge">Midnight Aura</span></div>
         <div class="row" style="margin-bottom:12px;">
@@ -1427,6 +1413,13 @@
         </div>
         <div id="tasksContainer" style="margin-top: 12px;"></div>
       </div>
+
+      <div class="card">
+        <div class="card-title">📚 Quick PDF Digests</div>
+        <div class="row">
+          <button class="btn btn-outline btn-sm" onclick="switchTab('pdf', null)">Open All PDF Capsules ➔</button>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -1439,10 +1432,10 @@
     <button class="tab-btn" data-tab="quiz" onclick="switchTab('quiz', this)"><span class="icon">🎯</span>Quiz</button>
     <button class="tab-btn" data-tab="tools" onclick="switchTab('tools', this)"><span class="icon">🛠️</span>Cracker</button>
   </nav>
+
   <script>
     // ================= SAFE STORAGE, INDEXEDDB & APP STATE =================
-    const STORAGE_KEY = 'ansh_grand_master_v10';
-    const ACTIVE_MOCK_KEY = 'ansh_active_mock_v3';
+    const STORAGE_KEY = 'ansh_grand_master_v11';
     const IDB_NAME = 'AnshStudyGrandMasterDB';
     const IDB_STORE = 'qpacks';
     const MAX_SEEN_HASHES = 25000;
@@ -1451,7 +1444,7 @@
       tasks: [
         { text: "Solve NDA 2025-I PYQ Paper (Maths + GAT)", done: false },
         { text: "Revise 7-Day Exam Cracker Capsule", done: false },
-        { text: "Learn 10 Daily Vocab Words + 99 English Rules", done: false }
+        { text: "Learn 10 Daily Vocab Words + English Rules", done: false }
       ],
       notes: [
         { text: "Grand Master Tip: Maths (Calculus + Trig + Algebra) = 60% paper. GAT English (50 Qs) = 200 easy marks!" }
@@ -1483,7 +1476,7 @@
       dailyScoreToday: 0,
       topicStats: {},
       themePrefs: { mood: 'dark', label: 'Midnight Aura', customBg: '', customAccent: '', font: "'Inter', 'Segoe UI', system-ui, sans-serif", fontSize: 16, lineHeight: '1.65', fontWeight: '400', wide: false },
-      pomoState: { selectedMins: 25, totalSeconds: 1500, endTimestamp: null, creditedSec: 0 },
+      pomoState: { selectedMins: 25, totalSeconds: 1500, endTimestamp: null },
       voicePrefs: { voiceURI: "", lang: "en-IN", gender: "auto", rate: 0.95, pitch: 1.0 },
       rulesShowHindi: true,
       caShowHindi: true,
@@ -1494,7 +1487,7 @@
 
     function loadAppData() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('ansh_master_pro_v9');
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('ansh_grand_master_v10') || localStorage.getItem('ansh_master_pro_v9');
         if (!raw) return structuredClone(DEFAULT_STATE);
         const p = JSON.parse(raw);
         return {
@@ -1515,6 +1508,8 @@
           caArchiveByDate: (p.caArchiveByDate && typeof p.caArchiveByDate === 'object') ? p.caArchiveByDate : {},
           weeklyActivity: Array.isArray(p.weeklyActivity) && p.weeklyActivity.length === 7 ? p.weeklyActivity : [45, 55, 62, 68, 74, 80, 55],
           topicStats: (p.topicStats && typeof p.topicStats === 'object') ? p.topicStats : {},
+          pomoState: (p.pomoState && typeof p.pomoState === 'object') ? { ...DEFAULT_STATE.pomoState, ...p.pomoState } : structuredClone(DEFAULT_STATE.pomoState),
+          voicePrefs: (p.voicePrefs && typeof p.voicePrefs === 'object') ? { ...DEFAULT_STATE.voicePrefs, ...p.voicePrefs } : structuredClone(DEFAULT_STATE.voicePrefs),
           themePrefs: (p.themePrefs && typeof p.themePrefs === 'object') ? { ...DEFAULT_STATE.themePrefs, ...p.themePrefs } : structuredClone(DEFAULT_STATE.themePrefs)
         };
       } catch (e) { return structuredClone(DEFAULT_STATE); }
@@ -1537,7 +1532,7 @@
       if (pill) pill.textContent = mult > 1 ? `🔥 ${mult}x XP (${comboCount} Streak)` : `🔥 1x XP`;
     }
 
-    // ================= SOUND FX & CONFETTI =================
+    // ================= SOUND FX, AMBIENCE & CONFETTI =================
     let sfxCtx = null;
     function toggleSfx() {
       appData.sfxEnabled = !appData.sfxEnabled;
@@ -1570,6 +1565,68 @@
           osc.start(st); osc.stop(st + 0.17);
         });
       } catch (e) {}
+    }
+
+    // Procedural Web Audio Focus Ambience (Rain / Deep Brown / Ocean)
+    let ambCtx = null, ambNodes = [];
+    function stopFocusAmbienceNodes() {
+      ambNodes.forEach(n => { try { if (n.stop) n.stop(); if (n.disconnect) n.disconnect(); } catch (e) {} });
+      ambNodes = [];
+    }
+    function setFocusAmbience(mode) {
+      ['off', 'rain', 'brown', 'ocean'].forEach(m => {
+        const btn = document.getElementById('ambBtn_' + m);
+        if (btn) btn.classList.toggle('active-chip', m === mode);
+      });
+      stopFocusAmbienceNodes();
+      if (mode === 'off') { showToast('Focus Ambience: Off', 'info'); return; }
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) { showToast('Audio not supported in this browser.', 'warn'); return; }
+        if (!ambCtx) ambCtx = new Ctx();
+        if (ambCtx.state === 'suspended') ambCtx.resume();
+
+        const bufLen = ambCtx.sampleRate * 2;
+        const buf = ambCtx.createBuffer(1, bufLen, ambCtx.sampleRate);
+        const data = buf.getChannelData(0);
+        let lastOut = 0;
+        for (let i = 0; i < bufLen; i++) {
+          const white = Math.random() * 2 - 1;
+          if (mode === 'brown' || mode === 'ocean') {
+            lastOut = (lastOut + (0.02 * white)) / 1.02;
+            data[i] = lastOut * 3.2;
+          } else {
+            data[i] = white * 0.35;
+          }
+        }
+        const src = ambCtx.createBufferSource();
+        src.buffer = buf; src.loop = true;
+
+        const filter = ambCtx.createBiquadFilter();
+        filter.type = mode === 'rain' ? 'bandpass' : 'lowpass';
+        filter.frequency.value = mode === 'rain' ? 1100 : (mode === 'brown' ? 280 : 420);
+
+        const gain = ambCtx.createGain();
+        gain.gain.value = mode === 'rain' ? 0.14 : 0.24;
+
+        if (mode === 'ocean') {
+          const lfo = ambCtx.createOscillator();
+          const lfoGain = ambCtx.createGain();
+          lfo.frequency.value = 0.14;
+          lfoGain.gain.value = 0.12;
+          lfo.connect(lfoGain);
+          lfoGain.connect(gain.gain);
+          lfo.start();
+          ambNodes.push(lfo, lfoGain);
+        }
+
+        src.connect(filter); filter.connect(gain); gain.connect(ambCtx.destination);
+        src.start();
+        ambNodes.push(src, filter, gain);
+        showToast(`🎧 Playing ${mode} ambience`, 'success');
+      } catch (e) {
+        showToast('Could not start ambience audio.', 'warn');
+      }
     }
 
     function launchConfetti() {
@@ -1640,6 +1697,7 @@
 
     function showToast(message, type = 'info') {
       const container = document.getElementById('toastContainer');
+      if (!container) return;
       const el = document.createElement('div');
       el.className = `toast ${type}`; el.textContent = message;
       container.appendChild(el);
@@ -1664,6 +1722,28 @@
       if (confirmed && typeof cb === 'function') cb();
     }
 
+    function computeOverallAccuracy() {
+      const entries = Object.values(appData.topicStats || {});
+      let att = 0, cor = 0;
+      entries.forEach(s => { att += (s.attempted || 0); cor += (s.correct || 0); });
+      return att > 0 ? Math.round((cor / att) * 100) + '%' : 'Ready';
+    }
+
+    function computeSubjectMastery() {
+      const map = {
+        Maths: ['maths_calculus', 'maths_algebra', 'maths_trig_vec', 'maths_prob_pnc'],
+        Physics: ['sci_physics'],
+        ChemBio: ['sci_chem_bio'],
+        English: ['eng_vocab', 'eng_grammar']
+      };
+      const pctOf = keys => {
+        let a = 0, c = 0;
+        keys.forEach(k => { const s = appData.topicStats[k]; if (s) { a += s.attempted || 0; c += s.correct || 0; } });
+        return a > 0 ? Math.round((c / a) * 100) : 0;
+      };
+      return `📐 Maths ${pctOf(map.Maths)}% • ⚡ Physics ${pctOf(map.Physics)}% • 🧪 Chem/Bio ${pctOf(map.ChemBio)}% • 📚 Eng ${pctOf(map.English)}%`;
+    }
+
     function syncData() {
       appData.seenHashes = Array.from(seenSet).slice(-MAX_SEEN_HASHES);
       try {
@@ -1673,11 +1753,13 @@
       } catch (e) {}
       document.getElementById('dashTasks').innerText = appData.tasks.filter(t => !t.done).length;
       document.getElementById('dashDone').innerText = appData.tasks.filter(t => t.done).length;
+      document.getElementById('dashFocusPct').innerText = computeOverallAccuracy();
+      document.getElementById('subjectMasteryMini').innerText = computeSubjectMastery();
       document.getElementById('dashQuizScore').innerText = appData.quizScore + ' XP';
       document.getElementById('dashMins').innerText = appData.studyMins + ' min';
       document.getElementById('dashStreakDays').innerText = (appData.streakDays || 1) + ' Day' + ((appData.streakDays || 1) > 1 ? 's' : '');
       document.getElementById('qStreak').innerText = appData.quizStreak;
-      document.getElementById('engineCounterBadge').innerText = `♾️ 999+ Engine | Seen: ${seenSet.size}`;
+      document.getElementById('engineCounterBadge').innerText = `♾️ Smart Engine | Seen: ${seenSet.size}`;
       document.getElementById('seenCountInline').innerText = seenSet.size;
       if (document.getElementById('customQCountBadge')) document.getElementById('customQCountBadge').innerText = (appData.customQuestions || []).length;
       if (document.getElementById('sbProgressBadge')) document.getElementById('sbProgressBadge').innerText = `Read: ${(appData.smartBookRead || []).length} / ${smartBookChapters.length}`;
@@ -1878,15 +1960,15 @@
           <div class="sb-section-box"><div class="sb-section-title">🎯 80/20 Guaranteed Cutoff Blueprint (Target 420+/900)</div>
             <div class="sb-formula-item"><b>Day 1–2 (Maths High-Yield = 140+ Marks):</b> Trigonometry (ASTC, Max/Min, sin 2A), Matrices &amp; Determinants (|kA|, |adj A|), Quadratic &amp; Complex (ω, i), Statistics (Var scaling), Probability.</div>
             <div class="sb-formula-item"><b>Day 3 (Calculus = 75+ Marks):</b> Limits (L'Hôpital, sin ax/tan bx), Derivatives (xˣ, parametric), Definite Integrals (King's Property π/4, Odd-Even = 0), DE Order &amp; Degree.</div>
-            <div class="sb-formula-item"><b>Day 4 (GAT English = 160+ Marks):</b> 99 Grammar Rules (Neither/nor, No sooner...than, Lest...should, Despite no 'of') + Top 100 Synonyms/Antonyms + Idioms.</div>
+            <div class="sb-formula-item"><b>Day 4 (GAT English = 160+ Marks):</b> Grammar Rules (Neither/nor, No sooner...than, Lest...should, Despite no 'of') + Top Synonyms/Antonyms + Idioms.</div>
             <div class="sb-formula-item"><b>Day 5–6 (Physics + Chem + Bio = 140+ Marks):</b> Units/Dimensions, Laws of Motion, Gravitation (11.2 km/s), Optics (TIR, Lens Power), Electricity (n²R), pH, Alloys, Vitamins, Blood (O⁻/AB⁺), Organelles.</div>
             <div class="sb-formula-item"><b>Day 7 (Polity + History + Geo + Defence = 80+ Marks):</b> Art 14, 17, 21, 32, 110, 324, 352–360; Amendments 42/44/61/73; 1857–1947 Dates; Rivers (Godavari, Narmada/Tapi); Defence Academies &amp; Exercises.</div>
           </div>`
       },
       'maths': {
-        title: "📐 Maths Cracker Toolbox + Live Quadratic & Trig Solver",
+        title: "📐 Maths Cracker Toolbox + Live Quadratic Solver",
         html: `
-          <div class="sb-section-box"><div class="sb-section-title">🧮 Live Quadratic &amp; Trig Max/Min Solver</div>
+          <div class="sb-section-box"><div class="sb-section-title">🧮 Live Quadratic Equation Solver</div>
             <div class="row">
               <input type="number" id="qSolveA" class="input-box" style="flex:1;" value="1" placeholder="a">
               <input type="number" id="qSolveB" class="input-box" style="flex:1;" value="-5" placeholder="b">
@@ -1895,7 +1977,7 @@
             </div>
             <div id="qSolveOut" style="font-size:13.5px; color:var(--accent); font-weight:700;"></div>
           </div>
-          <div class="sb-section-box"><div class="sb-section-title">⚡ Top 10 Maths Cutoff Shortcuts</div>
+          <div class="sb-section-box"><div class="sb-section-title">⚡ Top Maths Cutoff Shortcuts</div>
             <div class="sb-formula-item">1. <b>(1+tan A)(1+tan B) = 2</b> if A + B = 45° or 225°</div>
             <div class="sb-formula-item">2. <b>sinθ·sin(60°-θ)·sin(60°+θ) = ¼ sin3θ</b></div>
             <div class="sb-formula-item">3. <b>Max/Min of a sinθ + b cosθ</b> = ±√(a² + b²)</div>
@@ -1905,9 +1987,9 @@
           </div>`
       },
       'physics': {
-        title: "⚡ Physics Cracker Toolbox + Numerical Calculator",
+        title: "⚡ Physics Cracker Toolbox + Projectile Calculator",
         html: `
-          <div class="sb-section-box"><div class="sb-section-title">🔬 Live Projectile &amp; Lens Power Solver</div>
+          <div class="sb-section-box"><div class="sb-section-title">🔬 Live Projectile Motion Solver</div>
             <div class="row">
               <input type="number" id="phyU" class="input-box" style="flex:1;" value="20" placeholder="u (m/s)">
               <input type="number" id="phyDeg" class="input-box" style="flex:1;" value="45" placeholder="θ (deg)">
@@ -1926,7 +2008,7 @@
         title: "🧪 Chemistry & Biology Cracker Vault",
         html: `
           <div class="sb-section-box"><div class="sb-section-title">⚗️ Chemistry Exceptions &amp; Formulas</div>
-            <div class="sb-formula-item">• <b>Periodicity:</b> Max EN = Fluorine | Max EA = Chlorine | IE: F > N > O</div>
+            <div class="sb-formula-item">• <b>Periodicity:</b> Max EN = Fluorine | Max EA = Chlorine | IE: F &gt; N &gt; O</div>
             <div class="sb-formula-item">• <b>Alloys:</b> Brass (Cu+Zn) | Bronze (Cu+Sn) | Solder (Pb+Sn) | Stainless Steel (Fe+Cr+Ni)</div>
             <div class="sb-formula-item">• <b>Common Chemicals:</b> Baking Soda (NaHCO₃) | POP (CaSO₄·½H₂O) | Dry Ice (Solid CO₂) | Laughing Gas (N₂O)</div>
           </div>
@@ -1947,7 +2029,7 @@
           </div>`
       },
       'english': {
-        title: "📚 English Cracker — Top 15 Error Traps & Root Words",
+        title: "📚 English Cracker — Top Error Traps & Root Words",
         html: `
           <div class="sb-section-box"><div class="sb-section-title">✍️ Guaranteed Spotting Error Traps</div>
             <div class="sb-formula-item">• <b>Neither...nor:</b> Verb follows nearest subject | <b>Along with:</b> Verb follows 1st subject.</div>
@@ -2060,8 +2142,7 @@
         : total >= 310 ? "⚡ Borderline Cutoff Zone — Push +40 marks!" : "📘 Below Typical NDA Cutoff (~320-355)";
       document.getElementById('cutResultBox').innerHTML = `<b>Maths:</b> ${mScore.toFixed(1)} / 300 &nbsp;|&nbsp; <b>GAT:</b> ${gScore.toFixed(1)} / 600<br><b>Total Written:</b> ${total.toFixed(1)} / 900<br><span style="color:var(--orange); font-weight:800;">${status}</span>`;
     }
-  </script>
-  <script>
+
     // ================= COUNTDOWN, THEME & FONT CUSTOMIZER =================
     function renderExamCountdown() {
       const tEl = document.getElementById('countdownTitle'), sEl = document.getElementById('countdownSub'), bEl = document.getElementById('countdownDaysBadge');
@@ -2104,6 +2185,8 @@
       root.style.setProperty('--app-font', prefs.font || DEFAULT_STATE.themePrefs.font);
       root.style.setProperty('--base-font-size', (Number(prefs.fontSize) || 16) + 'px');
       if (document.getElementById('fontSizeVal')) document.getElementById('fontSizeVal').textContent = (Number(prefs.fontSize) || 16) + 'px';
+      if (document.getElementById('fontSizeSlider')) document.getElementById('fontSizeSlider').value = Number(prefs.fontSize) || 16;
+      if (document.getElementById('fontStyleSelect')) document.getElementById('fontStyleSelect').value = prefs.font || DEFAULT_STATE.themePrefs.font;
       if (prefs.wide) document.body.classList.add('full-expand'); else document.body.classList.remove('full-expand');
       if (document.getElementById('activeThemeBadge')) document.getElementById('activeThemeBadge').textContent = prefs.label || 'Midnight Aura';
     }
@@ -2126,18 +2209,29 @@
       { id:'ca_6', title:"Supreme Court Constitutional Bench Rulings on Fundamental Rights (Art 21 & 32)", titleHi:"मौलिक अधिकारों (अनुच्छेद 21 व 32) पर सुप्रीम कोर्ट के संवैधानिक निर्णय", summary:"Constitutional Benches interpret Article 21, electoral transparency, and 7th Schedule federalism.", summaryHi:"सुप्रीम कोर्ट अनुच्छेद 21, चुनावी पारदर्शिता व 7वीं अनुसूची की व्याख्या कर रहा है।", cat:"national", angle:"NDA Polity: Writs (Art 32) & Basic Structure", angleHi:"राजव्यवस्था: रिट व मूल ढांचा", date:"Curated NDA Capsule", source:"SCI", score:92, url:"https://www.sci.gov.in" },
       { id:'ca_7', title:"Gallantry & National Honours: Param Vir Chakra, Bharat Ratna & UNESCO Sites", titleHi:"वीरता व राष्ट्रीय पुरस्कार: परमवीर चक्र, भारत रत्न और UNESCO धरोहर", summary:"Review of Wartime (PVC) vs Peacetime (Ashoka Chakra) awards and India's UNESCO heritage.", summaryHi:"युद्धकालीन (PVC) बनाम शांतिकालीन (अशोक चक्र) सम्मान व UNESCO स्थल।", cat:"awards", angle:"NDA GK: Gallantry Awards & Heritage", angleHi:"पुरस्कार व विरासत GK", date:"Curated NDA Capsule", source:"Honours Desk", score:90, url:"https://pib.gov.in" }
     ];
-    let caActiveCategory = 'all', caSelectedDate = 'latest', caInitialized = false, caCurrentQuiz = null, caQuizAnswered = false;
+    let caActiveCategory = 'all', caSelectedDate = 'latest', caCurrentQuiz = null, caQuizAnswered = false;
     function getAllCaItems() {
       const arch = appData.caArchiveByDate || {};
       if (caSelectedDate !== 'latest' && Array.isArray(arch[caSelectedDate])) return arch[caSelectedDate];
       const cached = (appData.currentAffairsCache && Array.isArray(appData.currentAffairsCache.items)) ? appData.currentAffairsCache.items : [];
-      if (cached.length) {
-        const seen = new Set(cached.map(x => x.title.toLowerCase()));
-        return [...cached, ...CURATED_NDA_CA_BANK.filter(c => !seen.has(c.title.toLowerCase()))];
-      }
-      return CURATED_NDA_CA_BANK;
+      const saved = Array.isArray(appData.savedCaItems) ? appData.savedCaItems : [];
+      const combined = [...cached, ...CURATED_NDA_CA_BANK, ...saved];
+      const seen = new Set();
+      return combined.filter(it => {
+        const k = (it.id || it.title || '').toLowerCase();
+        if (seen.has(k)) return false;
+        seen.add(k); return true;
+      });
     }
-    function initCurrentAffairsIfNeeded() { caInitialized = true; renderCurrentAffairs(); }
+    function renderCaDateStrip() {
+      const strip = document.getElementById('caDateStrip');
+      if (!strip) return;
+      const dates = Object.keys(appData.caArchiveByDate || {}).sort().reverse();
+      strip.innerHTML = `<button class="ca-date-chip ${caSelectedDate === 'latest' ? 'active-date' : ''}" onclick="selectCaDate('latest')">🌐 Latest Capsule</button>` +
+        dates.map(d => `<button class="ca-date-chip ${caSelectedDate === d ? 'active-date' : ''}" onclick="selectCaDate('${escapeHTML(d)}')">📅 ${escapeHTML(d)}</button>`).join('');
+    }
+    function selectCaDate(d) { caSelectedDate = d; renderCurrentAffairs(); }
+    function initCurrentAffairsIfNeeded() { renderCurrentAffairs(); }
     function toggleCaHindi() { appData.caShowHindi = !appData.caShowHindi; syncData(); renderCurrentAffairs(); }
     function setCaCategory(cat, btn) { caActiveCategory = cat; document.querySelectorAll('#caFilterPills .chip-btn').forEach(b => b.classList.remove('active-chip')); if (btn) btn.classList.add('active-chip'); renderCurrentAffairs(); }
     async function fetchLiveNdaNews(manual = true) {
@@ -2173,6 +2267,7 @@
       renderCurrentAffairs();
     }
     function renderCurrentAffairs() {
+      renderCaDateStrip();
       const cont = document.getElementById('caNewsContainer'); if (!cont) return;
       const showHi = appData.caShowHindi !== false;
       const all = getAllCaItems(), q = (document.getElementById('caSearchInput')?.value || '').trim().toLowerCase();
@@ -2204,13 +2299,20 @@
           <div style="font-size:13.5px; color:var(--muted);">${escapeHTML(it.summary)}</div>
           ${showHi && it.titleHi ? `<div class="ca-hi-box"><div style="font-size:14px; font-weight:700; color:#fde68a;">🇮🇳 ${escapeHTML(it.titleHi)}</div><div style="font-size:12.5px;">${escapeHTML(it.summaryHi || '')}</div></div>` : ''}
           <div class="ca-angle-box">🎯 <b>${escapeHTML(showHi && it.angleHi ? it.angle + ' | ' + it.angleHi : it.angle)}</b></div>
-          <div class="row" style="gap:6px;"><button class="chip-btn" onclick="speakCaItem('${it.id}')">🔊 Listen</button><button class="chip-btn ${isSav ? 'active-chip' : ''}" onclick="toggleCaBookmark('${it.id}')">${isSav ? '⭐ Saved' : '☆ Save'}</button><button class="chip-btn" onclick="saveCaToNotes('${it.id}')">📝 Note</button></div>
+          <div class="row" style="gap:6px;"><button class="chip-btn" onclick="speakCaItem('${escapeHTML(it.id)}')">🔊 Listen</button><button class="chip-btn ${isSav ? 'active-chip' : ''}" onclick="toggleCaBookmark('${escapeHTML(it.id)}')">${isSav ? '⭐ Saved' : '☆ Save'}</button><button class="chip-btn" onclick="saveCaToNotes('${escapeHTML(it.id)}')">📝 Note</button></div>
         </div>`;
       }).join('') : `<div class="empty-state">Koi news match nahi hui.</div>`;
     }
     function toggleCaBookmark(id) {
       const i = appData.savedCaIds.indexOf(id);
-      if (i === -1) appData.savedCaIds.push(id); else appData.savedCaIds.splice(i, 1);
+      if (i === -1) {
+        appData.savedCaIds.push(id);
+        const found = getAllCaItems().find(x => x.id === id);
+        if (found && !appData.savedCaItems.some(x => x.id === id)) appData.savedCaItems.push(found);
+      } else {
+        appData.savedCaIds.splice(i, 1);
+        appData.savedCaItems = (appData.savedCaItems || []).filter(x => x.id !== id);
+      }
       syncData(); renderCurrentAffairs();
     }
     function saveCaToNotes(id) {
@@ -2238,7 +2340,7 @@
       else { playSfx('wrong'); document.getElementById(`caQOpt_${idx}`).classList.add('opt-wrong'); fb.style.background = 'rgba(244,63,94,.18)'; fb.style.color = '#fb7185'; fb.innerHTML = `❌ Ans: ${escapeHTML(caCurrentQuiz.opts[ans])}`; }
     }
 
-    // ================= BILINGUAL VOCAB, 99 RULES & 50-50 CONCEPTS =================
+    // ================= BILINGUAL VOCAB, RULES & CONCEPTS =================
     const VOCAB_999 = [
       ["ABANDON","Forsake","Retain","त्याग देना / छोड़ देना","Never abandon your NDA preparation."],
       ["ABATE","Subside","Intensify","कम होना / शांत होना","The storm began to abate by dawn."],
@@ -2336,11 +2438,28 @@
     ];
 
     let dvDailyBatch = [], dvDailyIdx = 0, dvDailyFlipped = false, dvFilteredBank = [], dvBankIdx = 0, dvBankFlipped = false, dvStarredOnly = false, vocabTabInitialized = false;
+    function populateVocabLetterFilter() {
+      const sel = document.getElementById('dvBankLetterFilter');
+      if (!sel) return;
+      const letters = Array.from(new Set(VOCAB_999.map(v => v[0][0].toUpperCase()))).sort();
+      sel.innerHTML = '<option value="all">🔤 All Letters</option>' +
+        letters.map(l => `<option value="${l}">${l}</option>`).join('');
+    }
     function initVocabTabIfNeeded() {
       document.getElementById('dvTotalBankTitle').textContent = VOCAB_999.length;
       document.getElementById('dvBankTotalSpan').textContent = VOCAB_999.length;
-      if (!vocabTabInitialized) { vocabTabInitialized = true; buildDailyWordBatch(); filterVocab999(); renderNda29Rules(); }
-      else { renderDailyWordCard(); renderBankCard(); }
+      document.getElementById('dvRulesCountTitle').textContent = NDA_99_RULES.length;
+      document.getElementById('dvRulesTabCount').textContent = NDA_99_RULES.length;
+      if (!vocabTabInitialized) {
+        vocabTabInitialized = true;
+        populateVocabLetterFilter();
+        buildDailyWordBatch();
+        filterVocab999();
+        renderNda29Rules();
+      } else {
+        renderDailyWordCard();
+        renderBankCard();
+      }
     }
     function buildDailyWordBatch() {
       const d = new Date().toISOString().slice(0, 10);
@@ -2391,16 +2510,25 @@
     function toggleStarredFilter() { dvStarredOnly = !dvStarredOnly; document.getElementById('dvStarFilterBtn').classList.toggle('active-chip', dvStarredOnly); filterVocab999(); }
     function launchVocabQuickQuiz() { switchTab('quiz', document.querySelector('.tab-btn[data-tab="quiz"]')); switchQuizSubMode('subject'); document.getElementById('subjectQuizSelect').value = 'eng_vocab'; loadNextSubjectQuizQuestion(); }
     function filterVocab999() {
-      const q = (document.getElementById('dvBankSearch')?.value || '').trim().toLowerCase(), fav = new Set(appData.vocabFavorites || []);
+      const q = (document.getElementById('dvBankSearch')?.value || '').trim().toLowerCase();
+      const letter = (document.getElementById('dvBankLetterFilter')?.value || 'all').toUpperCase();
+      const fav = new Set(appData.vocabFavorites || []);
       dvFilteredBank = VOCAB_999.map((a, i) => ({ idx: i + 1, word: a[0], syn: a[1], ant: a[2], hi: a[3], ex: a[4], synHi: getWordHindi(a[1]), antHi: getWordHindi(a[2]) }))
-        .filter(it => (!dvStarredOnly || fav.has(it.word)) && (!q || `${it.word} ${it.syn} ${it.ant} ${it.hi}`.toLowerCase().includes(q)));
+        .filter(it => (!dvStarredOnly || fav.has(it.word)) && (letter === 'ALL' || it.word[0].toUpperCase() === letter) && (!q || `${it.word} ${it.syn} ${it.ant} ${it.hi}`.toLowerCase().includes(q)));
       dvBankIdx = 0; dvBankFlipped = false; renderBankCard();
     }
     function renderBankCard() {
-      if (!dvFilteredBank.length) { document.getElementById('dvBankWordText').textContent = 'No match'; return; }
+      if (!dvFilteredBank.length) {
+        document.getElementById('dvBankCounter').textContent = '0 / 0';
+        document.getElementById('dvBankWordText').textContent = 'No match';
+        document.getElementById('dvBankRevealText').innerHTML = 'Try another search or letter.';
+        return;
+      }
       const it = dvFilteredBank[dvBankIdx];
+      const fSet = new Set(appData.vocabFavorites || []);
       document.getElementById('dvBankCounter').textContent = `Card ${dvBankIdx + 1} / ${dvFilteredBank.length}`;
       document.getElementById('dvBankBadge').textContent = `#${it.idx}`;
+      document.getElementById('dvBankStarBtn').textContent = fSet.has(it.word) ? '⭐ Starred' : '☆ Star';
       document.getElementById('dvBankWordText').textContent = it.word;
       document.getElementById('dvBankRevealText').innerHTML = dvBankFlipped ? formatVocabRevealHTML(it) : '👆 Tap card';
     }
@@ -2408,12 +2536,21 @@
     function stepBankCard(d) { if (dvFilteredBank.length) { dvBankIdx = (dvBankIdx + d + dvFilteredBank.length) % dvFilteredBank.length; dvBankFlipped = false; renderBankCard(); } }
     function shuffleVocab999() { if (dvFilteredBank.length) { dvBankIdx = Math.floor(Math.random() * dvFilteredBank.length); dvBankFlipped = false; renderBankCard(); } }
     function markBankWordLearned() { const it = dvFilteredBank[dvBankIdx]; if (it && !appData.vocabLearned.includes(it.word)) { appData.vocabLearned.push(it.word); appData.quizScore += 5; syncData(); } renderDailyWordCard(); renderBankCard(); }
-    function toggleRulesHindi() { appData.rulesShowHindi = !appData.rulesShowHindi; syncData(); renderNda29Rules(); }
+    function toggleRulesHindi() {
+      appData.rulesShowHindi = !appData.rulesShowHindi;
+      const b = document.getElementById('dvRulesHindiBtn');
+      if (b) { b.textContent = appData.rulesShowHindi ? '🌐 Hindi: ON' : '🌐 Hindi: OFF'; b.classList.toggle('active-chip', appData.rulesShowHindi); }
+      syncData(); renderNda29Rules();
+    }
+    function speakRuleById(ruleId) {
+      const r = NDA_99_RULES.find(x => x.id === ruleId);
+      if (r) speakText(`Rule ${r.id}: ${r.title}. ${r.rule}. ${r.hi}`);
+    }
     function renderNda29Rules() {
       const el = document.getElementById('dvRulesList'); if (!el) return;
       const showHi = appData.rulesShowHindi !== false, q = (document.getElementById('dvRulesSearch')?.value || '').trim().toLowerCase();
       const flt = NDA_99_RULES.filter(r => !q || `${r.title} ${r.rule} ${r.hi}`.toLowerCase().includes(q));
-      el.innerHTML = flt.map(r => `<div class="rule-card is-open"><div class="row" style="justify-content:space-between;"><b style="color:var(--primary);">Rule ${r.id}: ${escapeHTML(r.title)}</b><button class="chip-btn" onclick="speakText('Rule ${r.id}: ${escapeHTML(r.title)}. ${escapeHTML(r.rule)}. ${escapeHTML(r.hi)}')">🔊</button></div><div class="rule-detail-body"><div style="font-size:13.5px;">${escapeHTML(r.rule)}</div>${showHi ? `<div style="font-size:13px; color:#fde68a; margin-top:4px;">🇮🇳 ${escapeHTML(r.hi)}</div>` : ''}<div style="font-size:12.5px; color:var(--accent); margin-top:4px;"><b>Ex:</b> ${escapeHTML(r.ex)}</div></div></div>`).join('');
+      el.innerHTML = flt.map(r => `<div class="rule-card is-open"><div class="row" style="justify-content:space-between;"><b style="color:var(--primary);">Rule ${r.id}: ${escapeHTML(r.title)}</b><button class="chip-btn" onclick="speakRuleById(${r.id})">🔊</button></div><div class="rule-detail-body"><div style="font-size:13.5px;">${escapeHTML(r.rule)}</div>${showHi ? `<div style="font-size:13px; color:#fde68a; margin-top:4px;">🇮🇳 ${escapeHTML(r.hi)}</div>` : ''}<div style="font-size:12.5px; color:var(--accent); margin-top:4px;"><b>Ex:</b> ${escapeHTML(r.ex)}</div></div></div>`).join('');
     }
     function openDailyVocabModal(mode = 'daily') { switchTab('vocab', document.querySelector('.tab-btn[data-tab="vocab"]')); initVocabTabIfNeeded(); switchDailyVocabMode(mode); }
     function switchDailyVocabMode(m) {
@@ -2434,7 +2571,7 @@
     }
     function buildFlashcardDeck() {
       const ch = smartBookChapters.find(c => c.id === document.getElementById('fcChapterFilter').value) || smartBookChapters[0];
-      fcDeck = [...ch.formulas.map((f, i) => ({ sub: ch.sub, chTitle: ch.title, title: `${ch.title} Formula #${i+1}`, formula: f })), ...ch.qas.map((qa, i) => ({ sub: ch.sub, chTitle: ch.title, title: qa.q, formula: qa.a }))];
+      fcDeck = [...ch.formulas.map((f, i) => ({ sub: ch.sub, chTitle: ch.title, title: `${ch.title} Formula #${i+1}`, formula: f })), ...ch.qas.map(qa => ({ sub: ch.sub, chTitle: ch.title, title: qa.q, formula: qa.a }))];
       fcIndex = 0; fcFlipped = false; renderFlashcard();
     }
     function shuffleFlashcards() { fcDeck.sort(() => Math.random() - 0.5); fcIndex = 0; fcFlipped = false; renderFlashcard(); }
@@ -2467,8 +2604,18 @@
       { id:"gat_pol_1", cls:"GAT", sub:"Polity", ch:1, title:"Indian Constitution, FR & Parliament", topicKey:"gk_polity_hist", theory:"42nd Amend (1976): Socialist, Secular, Integrity. Art 17 Untouchability, Art 32 Writs, Art 110 Money Bill, Art 324 ECI.", formulas:["Art 32: 5 Writs | Art 110: Money Bill","Art 108: Joint Sitting (LS Speaker)","Art 352, 356, 360: Emergency"], qas:[{q:"Voting age 21→18 amendment?", a:"61st Amendment (1989)"}] },
       { id:"gat_his_1", cls:"GAT", sub:"History", ch:1, title:"Ancient to Modern Freedom Struggle", topicKey:"gk_polity_hist", theory:"IVC Lothal (Dockyard). Panipat: 1526, 1556, 1761. 1857 Meerut, 1885 INC, 1905 Bengal, 1919 Jallianwala, 1929 Lahore, 1942 Quit India.", formulas:["Satyameva Jayate: Mundaka Upanishad","Poona Pact: 1932 (Gandhi-Ambedkar)","Quit India: 8 Aug 1942"], qas:[{q:"Forward Bloc (1939) founder?", a:"Subhas Chandra Bose"}] },
       { id:"gat_geo_1", cls:"GAT", sub:"Geography", ch:1, title:"Geography & Indian Defence Forces", topicKey:"gk_geo_def", theory:"IST 82°30'E (+5:30). Tropic of Cancer 8 states. Godavari Dakshin Ganga. NDA Pune, IMA Dehradun, INA Ezhimala, AFA Dundigal.", formulas:["Longest Border: Bangladesh (4096 km)","Rift Rivers: Narmada & Tapi","Air Force Motto: Nabha Sprisham Deeptam"], qas:[{q:"Garuda & Varuna exercise partner?", a:"France"}] },
-      { id:"gat_eng_1", cls:"GAT", sub:"English", ch:1, title:"NDA English Grammar, Vocab & PQRS", topicKey:"eng_grammar", theory:"99 Grammar Rules, 1000+ Synonyms/Antonyms, Idioms & PQRS ordering tricks.", formulas:["Neither...nor → Nearest | Along with → First","No sooner...than | Lest...should","Despite (No 'of')"], qas:[{q:"Burn the midnight oil?", a:"Work late into the night"}] }
+      { id:"gat_eng_1", cls:"GAT", sub:"English", ch:1, title:"NDA English Grammar, Vocab & PQRS", topicKey:"eng_grammar", theory:"English Grammar Rules, Synonyms/Antonyms, Idioms & PQRS ordering tricks.", formulas:["Neither...nor → Nearest | Along with → First","No sooner...than | Lest...should","Despite (No 'of')"], qas:[{q:"Burn the midnight oil?", a:"Work late into the night"}] }
     ];
+
+    function syncSmartBookCounts() {
+      const total = smartBookChapters.length;
+      if (document.getElementById('sbTotalChTitle')) document.getElementById('sbTotalChTitle').textContent = total;
+      if (document.getElementById('cnt_all')) document.getElementById('cnt_all').textContent = total;
+      ['Maths','Physics','Chemistry','Biology','Polity','History','Geography','English'].forEach(s => {
+        const el = document.getElementById('cnt_' + s);
+        if (el) el.textContent = smartBookChapters.filter(c => c.sub === s).length;
+      });
+    }
 
     let currentSmartBookChId = appData.lastSmartBookId || '11_m_1', sbPracCurrent = null, sbPracAnswered = false;
     function selectSmartBookBox(clsVal, subVal, btn) {
@@ -2477,6 +2624,7 @@
       if (btn) btn.classList.add('active-box'); renderSmartBookList();
     }
     function renderSmartBookList() {
+      syncSmartBookCounts();
       const grid = document.getElementById('sbChapterGrid'); if (!grid) return;
       const clsF = document.getElementById('sbClassFilter').value, subF = document.getElementById('sbSubjectFilter').value, stF = document.getElementById('sbStatusFilter').value;
       const q = (document.getElementById('sbSearchInput').value || '').trim().toLowerCase();
@@ -2533,13 +2681,19 @@
       const sub = document.getElementById('formulaVaultSubjectSelect').value;
       const chs = smartBookChapters.filter(c => c.sub === sub);
       document.getElementById('formulaVaultTitle').textContent = `⚡ ${sub} Formula Vault`;
+      document.getElementById('formulaVaultMeta').textContent = `${chs.length} module(s) in ${sub}`;
       document.getElementById('formulaVaultBody').innerHTML = chs.map(c => `<div class="sb-qa-card"><b>${escapeHTML(c.title)}</b>${c.formulas.map(f => `<div style="font-size:13px; margin-top:4px;">• ${escapeHTML(f)}</div>`).join('')}</div>`).join('') || '<div class="empty-state">Use Smart Book for formulas.</div>';
     }
     function closeFormulaVaultModal() { document.getElementById('formulaVaultModal').classList.remove('open'); }
-    function printFormulaVaultPDF() { window.print(); }
+    function printFormulaVaultPDF() {
+      const sub = document.getElementById('formulaVaultSubjectSelect').value;
+      const chs = smartBookChapters.filter(c => c.sub === sub);
+      document.getElementById('printableSheet').innerHTML = `<h1>${escapeHTML(sub)} Formula Vault</h1>` + chs.map(c => `<div class="print-block"><b>${escapeHTML(c.title)}</b>\n${c.formulas.map(f => '• ' + escapeHTML(f)).join('\n')}</div>`).join('');
+      window.print();
+    }
 
     // ================= MISTAKE NOTEBOOK =================
-    const SUB_LABELS = { maths_calculus:"Maths: Calculus", maths_algebra:"Maths: Algebra", maths_trig_vec:"Maths: Trig & Vectors", maths_prob_pnc:"Maths: Prob & PnC", sci_physics:"Physics", sci_chem_bio:"Chem & Bio", gk_polity_hist:"Polity & History", gk_geo_def:"Geo & Defence", eng_vocab:"English Vocab", eng_grammar:"English 99 Rules" };
+    const SUB_LABELS = { maths_calculus:"Maths: Calculus", maths_algebra:"Maths: Algebra", maths_trig_vec:"Maths: Trig & Vectors", maths_prob_pnc:"Maths: Prob & PnC", sci_physics:"Physics", sci_chem_bio:"Chem & Bio", gk_polity_hist:"Polity & History", gk_geo_def:"Geo & Defence", eng_vocab:"English Vocab", eng_grammar:"English Rules" };
     function recordTopicAttempt(sub, ok, item) {
       const k = sub || 'gk_polity_hist';
       if (!appData.topicStats[k]) appData.topicStats[k] = { attempted: 0, correct: 0 };
@@ -2563,7 +2717,11 @@
     function openMistakeModal() {
       document.getElementById('mistakeModal').classList.add('open');
       const m = appData.mistakeNotebook || [];
-      if (!m.length) { document.getElementById('mistakeModalBody').innerHTML = '<div class="empty-state">Abhi koi galat question saved nahi hai!</div>'; return; }
+      if (!m.length) {
+        document.getElementById('mistakeModalMeta').textContent = '0 Mistakes';
+        document.getElementById('mistakeModalBody').innerHTML = '<div class="empty-state">Abhi koi galat question saved nahi hai!</div>';
+        return;
+      }
       activeReviewIdx = 0; renderMistakeCard();
     }
     function closeMistakeModal() { document.getElementById('mistakeModal').classList.remove('open'); }
@@ -2575,10 +2733,21 @@
     }
     function startWeakAreaMock() { switchTab('mock', document.querySelector('.tab-btn[data-tab="mock"]')); startMockTest('weak'); }
 
-    // ================= DASHBOARD CHARTS & RANK =================
+    // ================= DASHBOARD CHARTS, STREAK & RANK =================
     function recordDailyProgress(xp = 0) {
-      const t = new Date().toISOString().slice(0, 10);
-      if (appData.lastActiveDate !== t) { appData.lastActiveDate = t; appData.dailyScoreToday = 0; }
+      const today = new Date().toISOString().slice(0, 10);
+      if (appData.lastActiveDate !== today) {
+        if (appData.lastActiveDate) {
+          const prev = new Date(appData.lastActiveDate + 'T00:00:00');
+          const cur = new Date(today + 'T00:00:00');
+          const diffDays = Math.round((cur - prev) / 86400000);
+          appData.streakDays = diffDays === 1 ? (appData.streakDays || 1) + 1 : 1;
+        } else {
+          appData.streakDays = 1;
+        }
+        appData.lastActiveDate = today;
+        appData.dailyScoreToday = 0;
+      }
       appData.dailyScoreToday += xp;
       const dIdx = (new Date().getDay() + 6) % 7;
       appData.weeklyActivity[dIdx] = Math.min(100, Math.max(25, 30 + Math.round(appData.dailyScoreToday / 2)));
@@ -2605,6 +2774,14 @@
       document.getElementById('achieveRankTitle').textContent = cur.name;
       document.getElementById('topNotifBadge').textContent = String(getDueMistakes().length + appData.tasks.filter(t => !t.done).length);
 
+      const lastCh = smartBookChapters.find(c => c.id === (appData.lastSmartBookId || '11_m_1')) || smartBookChapters[0];
+      document.getElementById('continueBookSub').textContent = lastCh.sub;
+      document.getElementById('continueChTitle').textContent = lastCh.title;
+      document.getElementById('continueChMeta').textContent = `${lastCh.cls === 'GAT' ? 'NDA GAT' : 'Class ' + lastCh.cls} ${lastCh.sub} | Chapter ${lastCh.ch}`;
+      const isRead = (appData.smartBookRead || []).includes(lastCh.id);
+      document.getElementById('continueProgFill').style.width = isRead ? '100%' : '35%';
+      document.getElementById('continueProgPct').textContent = isRead ? '100%' : '35%';
+
       const items = appData.tasks.slice(0, 3), done = items.filter(t => t.done).length;
       document.getElementById('missionProgFill').style.width = (items.length ? Math.round(done / items.length * 100) : 0) + '%';
       document.getElementById('missionProgText').textContent = `${done} / ${items.length}`;
@@ -2618,11 +2795,11 @@
       }
     }
 
-    // ================= 999+ ENGINE, PYQ FULL PAPERS, SCRATCHPAD & BOSS BLITZ =================
+    // ================= SMART ENGINE, PYQ PAPERS, SCRATCHPAD & BOSS BLITZ =================
     function randInt(a, b) { return Math.floor(Math.random() * (b - a + 1)) + a; }
     function pickRandom(a) { return a[Math.floor(Math.random() * a.length)]; }
     function shuffleArray(a) { const c = [...a]; for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; } return c; }
-    function buildMcqFromAnswer(q, ans, dist, exp, cat, sub, tag = "⚡ 999+ Engine") {
+    function buildMcqFromAnswer(q, ans, dist, exp, cat, sub, tag = "⚡ Smart Engine") {
       const u = []; dist.forEach(d => { if (String(d) !== String(ans) && !u.includes(String(d)) && u.length < 3) u.push(String(d)); });
       while (u.length < 3) u.push(String(randInt(10, 99)));
       const opts = shuffleArray([String(ans), ...u]);
@@ -2663,14 +2840,16 @@
       return fn();
     }
     function generateUnifiedQuestion(subKey = 'mixed', mode = 'infinite') {
-      if (mode === 'pyq_only' || (mode === 'infinite' && Math.random() < 0.25)) {
+      const customPool = (appData.customQuestions || []).filter(q => q && q.q && Array.isArray(q.opts) && (subKey === 'mixed' || q.sub === subKey || q.cat === subKey));
+      if (mode === 'pyq_only' || (mode === 'infinite' && Math.random() < 0.3)) {
         const pyqs = PYQ_CURATED_BANK.filter(x => subKey === 'mixed' || x.sub === subKey || x.cat === subKey);
-        if (pyqs.length) return pickRandom(pyqs);
+        const combined = [...pyqs, ...customPool];
+        if (combined.length) return pickRandom(combined);
       }
       return generateProceduralQuestion(subKey);
     }
 
-    // Mock Test & PYQ Full Paper Simulator
+    // Mock Test & PYQ Paper Simulator
     let currentMockQuestions = [], currentMockIndex = 0, userMockAnswers = [], reviewFlags = [], currentMockSub = 'full', mockElapsedSec = 0, mockTimerInterval = null;
 
     function startPyqFullPaper() {
@@ -2690,15 +2869,25 @@
         }
       }
       launchMockUI();
-      showToast(`Started NDA ${yr} Official Simulator (${len} Qs)!`, "success");
+      showToast(`Started NDA ${yr} Simulator (${len} Qs)!`, "success");
     }
 
     function startMockTest(sub) {
       currentMockSub = sub;
       const mode = document.getElementById('mockModeSelect').value, count = parseInt(document.getElementById('mockCountSelect').value, 10) || 15;
       currentMockQuestions = [];
-      const map = { maths:'maths_calculus', science:'sci_physics', gk:'gk_polity_hist', english:'eng_vocab', full:'mixed', weak:'mixed' };
-      for (let i = 0; i < count; i++) currentMockQuestions.push(getUniqueQuestion(() => generateUnifiedQuestion(map[sub] || 'mixed', mode)));
+      if (sub === 'weak') {
+        const mistakes = (appData.mistakeNotebook || []).slice(0, count);
+        mistakes.forEach(m => currentMockQuestions.push({ ...m, tag: '📓 Mistake Revision' }));
+        const weakSubs = getWeakTopics().map(t => t.sub);
+        while (currentMockQuestions.length < count) {
+          const targetSub = weakSubs.length ? pickRandom(weakSubs) : 'mixed';
+          currentMockQuestions.push(getUniqueQuestion(() => generateUnifiedQuestion(targetSub, mode)));
+        }
+      } else {
+        const map = { maths:'maths_calculus', science:'sci_physics', gk:'gk_polity_hist', english:'eng_vocab', full:'mixed' };
+        for (let i = 0; i < count; i++) currentMockQuestions.push(getUniqueQuestion(() => generateUnifiedQuestion(map[sub] || 'mixed', mode)));
+      }
       launchMockUI();
     }
 
@@ -2800,7 +2989,8 @@
     }
     function clearScratchpad() { const c = document.getElementById('scratchpadCanvas'); c.getContext('2d').clearRect(0, 0, c.width, c.height); }
     function runQuickCalc() {
-      const expr = (document.getElementById('quickCalcIn').value || '').replace(/[^0-9+\-*/().%\s]/g, '');
+      const expr = (document.getElementById('quickCalcIn').value || '').replace(/[^0-9+\-*/().\s]/g, '');
+      if (!expr) { document.getElementById('quickCalcOut').textContent = ''; return; }
       try { const res = Function('"use strict";return (' + expr + ')')(); document.getElementById('quickCalcOut').textContent = Number.isFinite(res) ? String(Number(res.toFixed(4))) : 'Err'; }
       catch (e) { document.getElementById('quickCalcOut').textContent = 'Err'; }
     }
@@ -2885,7 +3075,7 @@
       appData.quizScore += Math.round(blitzPts / 3); syncData();
       document.getElementById('blitzActiveScreen').style.display = 'none';
       document.getElementById('blitzStartScreen').style.display = 'block';
-      document.getElementById('blitzStartScreen').innerHTML = `<h3>${reason}</h3><p style="margin:8px 0;">Final Blitz Score: <b>${blitzPts}</b> | Best: <b>${appData.blitzBestScore}</b></p><button class="btn btn-orange" onclick="startBossBlitz()">🔁 Play Again</button>`;
+      document.getElementById('blitzStartScreen').innerHTML = `<h3>${escapeHTML(reason)}</h3><p style="margin:8px 0;">Final Blitz Score: <b>${blitzPts}</b> | Best: <b>${appData.blitzBestScore}</b></p><button class="btn btn-orange" onclick="startBossBlitz()">🔁 Play Again</button>`;
     }
 
     let quizLevel = 'easy', currentAns = 0, speedAnswered = false;
@@ -2906,29 +3096,66 @@
       syncData();
     }
 
-    // ================= POMODORO, NOTES, PLANNER, PDF & BACKUP =================
-    let pomoSelectedMins = 25, pomoTotalSeconds = 1500, pomoEndTimestamp = null, pomoInterval = null, alarmLoopTimer = null, audioCtx = null, wakeLockSentinel = null, wakeLockEnabled = true;
-    function toggleWakeLockSetting() { wakeLockEnabled = !wakeLockEnabled; document.getElementById('wakeLockBtn').textContent = wakeLockEnabled ? '🔒 Awake: ON' : '🔓 Awake: OFF'; }
+    // ================= POMODORO, WAKE-LOCK, NOTES, PLANNER, PDF & BACKUP =================
+    let pomoSelectedMins = (appData.pomoState && appData.pomoState.selectedMins) || 25;
+    let pomoTotalSeconds = (appData.pomoState && appData.pomoState.totalSeconds) || 1500;
+    let pomoEndTimestamp = (appData.pomoState && appData.pomoState.endTimestamp) || null;
+    let pomoInterval = null, wakeLockSentinel = null, wakeLockEnabled = true;
+
+    async function acquireWakeLock() {
+      if (!wakeLockEnabled || !('wakeLock' in navigator)) return;
+      try { wakeLockSentinel = await navigator.wakeLock.request('screen'); } catch (e) {}
+    }
+    function releaseWakeLock() {
+      if (wakeLockSentinel) { try { wakeLockSentinel.release(); } catch (e) {} wakeLockSentinel = null; }
+    }
+    function toggleWakeLockSetting() {
+      wakeLockEnabled = !wakeLockEnabled;
+      document.getElementById('wakeLockBtn').textContent = wakeLockEnabled ? '🔒 Awake: ON' : '🔓 Awake: OFF';
+      if (wakeLockEnabled && pomoInterval) acquireWakeLock();
+      else if (!wakeLockEnabled) releaseWakeLock();
+    }
     function renderPomoDisplay(sec) { const s = Math.max(0, Math.floor(sec)); document.getElementById('pomoDisplay').textContent = `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`; }
-    function setPomo(m) { pausePomo(false); pomoSelectedMins = m; pomoTotalSeconds = m * 60; renderPomoDisplay(pomoTotalSeconds); document.getElementById('pomoStatus').textContent = `⚡ ${m}m`; }
+    function savePomoState() { appData.pomoState = { selectedMins: pomoSelectedMins, totalSeconds: pomoTotalSeconds, endTimestamp: pomoEndTimestamp }; syncData(); }
+    function setPomo(m) { pausePomo(false); pomoSelectedMins = m; pomoTotalSeconds = m * 60; pomoEndTimestamp = null; renderPomoDisplay(pomoTotalSeconds); document.getElementById('pomoStatus').textContent = `⚡ ${m}m`; savePomoState(); }
     function startPomo() {
       if (pomoInterval) return;
-      pomoEndTimestamp = Date.now() + pomoTotalSeconds * 1000;
+      if (!pomoEndTimestamp || pomoEndTimestamp <= Date.now()) pomoEndTimestamp = Date.now() + pomoTotalSeconds * 1000;
       document.getElementById('pomoStatus').textContent = '🔥 Focusing';
+      acquireWakeLock();
+      savePomoState();
       pomoInterval = setInterval(() => {
         const rem = Math.ceil((pomoEndTimestamp - Date.now()) / 1000);
-        if (rem <= 0) { clearInterval(pomoInterval); pomoInterval = null; renderPomoDisplay(0); appData.studyMins += pomoSelectedMins; appData.quizScore += 15; syncData(); playAlarmSound(false); launchConfetti(); }
-        else { pomoTotalSeconds = rem; renderPomoDisplay(rem); }
+        if (rem <= 0) {
+          clearInterval(pomoInterval); pomoInterval = null; pomoEndTimestamp = null; pomoTotalSeconds = pomoSelectedMins * 60;
+          releaseWakeLock(); renderPomoDisplay(0); appData.studyMins += pomoSelectedMins; appData.quizScore += 15;
+          savePomoState(); playAlarmSound(false); launchConfetti();
+        } else {
+          pomoTotalSeconds = rem; renderPomoDisplay(rem);
+        }
       }, 250);
     }
-    function pausePomo(upd = true) { if (pomoInterval) { clearInterval(pomoInterval); pomoInterval = null; } if (upd) document.getElementById('pomoStatus').textContent = '⏸ Paused'; }
-    function resetPomo() { pausePomo(false); stopAlarmSound(); pomoTotalSeconds = pomoSelectedMins * 60; renderPomoDisplay(pomoTotalSeconds); document.getElementById('pomoStatus').textContent = '⚡ Ready'; }
+    function pausePomo(upd = true) {
+      if (pomoInterval) { clearInterval(pomoInterval); pomoInterval = null; }
+      pomoEndTimestamp = null; releaseWakeLock();
+      if (upd) { document.getElementById('pomoStatus').textContent = '⏸ Paused'; savePomoState(); }
+    }
+    function resetPomo() { pausePomo(false); stopAlarmSound(); pomoTotalSeconds = pomoSelectedMins * 60; renderPomoDisplay(pomoTotalSeconds); document.getElementById('pomoStatus').textContent = '⚡ Ready'; savePomoState(); }
+    function restorePomoOnBoot() {
+      if (pomoEndTimestamp && pomoEndTimestamp > Date.now()) {
+        pomoTotalSeconds = Math.ceil((pomoEndTimestamp - Date.now()) / 1000);
+        renderPomoDisplay(pomoTotalSeconds);
+        startPomo();
+      } else {
+        pomoEndTimestamp = null;
+        renderPomoDisplay(pomoTotalSeconds);
+      }
+    }
     function playAlarmSound(isTest = false) {
       document.getElementById('alarmBanner').style.display = 'flex'; playSfx('levelup');
       if (isTest) setTimeout(() => document.getElementById('alarmBanner').style.display = 'none', 2000);
     }
     function stopAlarmSound() { document.getElementById('alarmBanner').style.display = 'none'; }
-    function setFocusAmbience(mode) { ['off','rain','brown','ocean'].forEach(m => document.getElementById('ambBtn_'+m).classList.toggle('active-chip', m === mode)); showToast(`Ambience: ${mode}`, 'info'); }
     function requestNotifPermission() { if ('Notification' in window) Notification.requestPermission(); }
 
     function startVoiceNote() {
@@ -2942,18 +3169,42 @@
     function toggleTask(i) { appData.tasks[i].done = !appData.tasks[i].done; if (appData.tasks[i].done) { appData.quizScore += 5; playSfx('correct'); } syncData(); renderTasks(); }
     function renderTasks() { const c = document.getElementById('tasksContainer'); if (c) c.innerHTML = appData.tasks.map((t,i) => `<div class="todo-item ${t.done?'done':''}"><span style="cursor:pointer; flex:1;" onclick="toggleTask(${i})">${t.done?'✅':'⬜'} ${escapeHTML(t.text)}</span><button class="chip-btn" onclick="appData.tasks.splice(${i},1); syncData(); renderTasks();">🗑</button></div>`).join('') || '<div class="empty-state">No tasks!</div>'; }
 
+    function getPdfContentByKey(key) {
+      if (key === 'nda_7day_cracker') return { title: '7-Day NDA Exam Cracker Capsule', lines: [CRACKER_DATA['7day'].html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()] };
+      if (key === 'nda_99_rules') return { title: 'NDA English Grammar Rules', lines: NDA_99_RULES.map(r => `Rule ${r.id}. ${r.title}: ${r.rule} | Ex: ${r.ex} (${r.hi})`) };
+      if (key === 'nda_pathfinder_math') return { title: 'NDA Maths Notes', lines: smartBookChapters.filter(c=>c.sub==='Maths').map(c => `${c.title}: ${c.formulas.join(' | ')}`) };
+      if (key === 'nda_gat_world') return { title: 'NDA GAT Book', lines: smartBookChapters.filter(c=>c.sub!=='Maths').map(c => `[${c.sub}] ${c.title}: ${c.formulas.join(' | ')}`) };
+      if (key === 'nda_ca_digest') return { title: 'NDA Current Affairs', lines: getAllCaItems().map(x => `${x.title} — ${x.angle}`) };
+      return { title: 'My Notes', lines: appData.notes.map(n => n.text) };
+    }
     function printNativePDF(key) {
-      let title = 'ANSH.STUDY GRAND MASTER', lines = [];
-      if (key === 'nda_7day_cracker') { title = '7-Day NDA Exam Cracker Capsule'; lines = [CRACKER_DATA['7day'].html.replace(/<[^>]+>/g, ' ')]; }
-      else if (key === 'nda_99_rules') { title = '99 NDA English Rules'; lines = NDA_99_RULES.map(r => `Rule ${r.id}. ${r.title}: ${r.rule} (${r.hi})`); }
-      else if (key === 'nda_pathfinder_math') { title = 'NDA Maths Notes'; lines = smartBookChapters.filter(c=>c.sub==='Maths').map(c => `${c.title}: ${c.formulas.join(' | ')}`); }
-      else if (key === 'nda_gat_world') { title = 'NDA GAT Book'; lines = smartBookChapters.filter(c=>c.sub!=='Maths').map(c => `[${c.sub}] ${c.title}: ${c.formulas.join(' | ')}`); }
-      else if (key === 'nda_ca_digest') { title = 'NDA Current Affairs'; lines = getAllCaItems().map(x => `${x.title} — ${x.angle}`); }
-      else { title = 'My Notes'; lines = appData.notes.map(n => n.text); }
+      const { title, lines } = getPdfContentByKey(key);
       document.getElementById('printableSheet').innerHTML = `<h1>${escapeHTML(title)}</h1>${lines.map(l => `<div class="print-block">${escapeHTML(l)}</div>`).join('')}`;
       window.print();
     }
-    function generateRealPDF(key) { printNativePDF(key); }
+    function generateRealPDF(key) {
+      const { title, lines } = getPdfContentByKey(key);
+      if (window.jspdf && window.jspdf.jsPDF) {
+        try {
+          const doc = new window.jspdf.jsPDF({ unit: 'pt', format: 'a4' });
+          doc.setFontSize(16);
+          doc.text(title, 40, 48);
+          doc.setFontSize(10.5);
+          let y = 76;
+          lines.forEach(line => {
+            const clean = line.replace(/[^\x20-\x7E\n]/g, ' ');
+            const wrapped = doc.splitTextToSize(clean, 515);
+            if (y + wrapped.length * 14 > 780) { doc.addPage(); y = 48; }
+            doc.text(wrapped, 40, y);
+            y += wrapped.length * 14 + 8;
+          });
+          doc.save(`${key}.pdf`);
+          showToast(`Downloaded ${key}.pdf!`, 'success');
+          return;
+        } catch (e) {}
+      }
+      printNativePDF(key);
+    }
 
     function exportAllData() {
       const b = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' }), u = URL.createObjectURL(b), a = document.createElement('a');
@@ -2981,7 +3232,8 @@
     applySavedThemePrefs();
     syncVoiceControlsUI();
     if ('speechSynthesis' in window) { window.speechSynthesis.onvoiceschanged = populateVoiceList; setTimeout(populateVoiceList, 300); }
-    renderTasks(); renderNotes(); renderSmartBookList(); loadNextSubjectQuizQuestion(); generateQuestion(); syncData(); initVocabTabIfNeeded();
+    renderTasks(); renderNotes(); renderSmartBookList(); loadNextSubjectQuizQuestion(); generateQuestion(); syncData(); initVocabTabIfNeeded(); restorePomoOnBoot();
   </script>
 </body>
 </html>
+```
