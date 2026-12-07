@@ -655,6 +655,22 @@
     }
     body.light .wat-stage { background: rgba(241,245,249,0.95); }
 
+  
+    /* === MASTER PRO PLUS CSS === */
+    .ambience-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; }
+    .intel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin-top: 8px; }
+    .intel-pill {
+      padding: 10px 12px; border-radius: 12px; background: rgba(56,189,248,0.08);
+      border: 1px solid rgba(56,189,248,0.24); font-size: 12.5px; line-height: 1.5;
+    }
+    .uni-res-item {
+      padding: 10px 12px; border-radius: 12px; margin-bottom: 8px; cursor: pointer;
+      background: rgba(15,23,42,0.55); border: 1px solid var(--border);
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    body.light .uni-res-item { background: rgba(241,245,249,0.95); }
+    .uni-res-item:hover { border-color: var(--primary); transform: translateY(-1px); }
+
   </style>
 </head>
 <body>
@@ -808,6 +824,19 @@
     </div>
   </div>
 
+    <!-- Universal Instant Finder Modal -->
+  <div id="uniSearchModal" class="modal-backdrop">
+    <div class="modal-box" style="max-width:680px;">
+      <div class="row" style="justify-content:space-between; margin-bottom:10px;">
+        <h3 style="font-size:18px;">🔍 Universal NDA Finder (Chapters • Rules • Vocab • News)</h3>
+        <button class="chip-btn" onclick="closeUniversalSearchModal()">✕ Close</button>
+      </div>
+      <input type="text" id="uniSearchInput" class="input-box" placeholder="Koi bhi topic, formula, word, rule ya news search karein..." oninput="runUniversalSearch()">
+      <div id="uniSearchMeta" style="font-size:12px; color:var(--muted); margin-bottom:8px;">Type at least 2 characters to search across 1,400+ NDA entries.</div>
+      <div id="uniSearchResults" style="max-height:58vh; overflow-y:auto;"></div>
+    </div>
+  </div>
+
   <input type="file" id="importFileInput" accept=".json" style="display:none;" onchange="handleImportBackup(event)">
   <input type="file" id="importQPackInput" accept=".json" style="display:none;" onchange="handleImportQuestionPack(event)">
   <div id="printableSheet"></div>
@@ -841,6 +870,7 @@
       <span class="combo-pill" id="comboMultiplierPill">🔥 1x XP</span>
       <button class="chest-btn" id="dailyChestBtn" onclick="claimDailyChest()" title="Daily Mystery XP Chest">🎁 Chest</button>
       <button class="icon-circle-btn" id="sfxToggleBtn" onclick="toggleSfx()" title="Sound Effects On/Off">🔊</button>
+      <button class="icon-circle-btn" onclick="openUniversalSearchModal()" title="Universal Search (All Books, Rules, Vocab & News)">🔍</button>
       <button class="icon-circle-btn" onclick="openCurrentAffairsTab()" title="NDA Daily Current Affairs">📰</button>
       <button class="icon-circle-btn" onclick="switchTab('pdf', null)" title="Offline PDFs &amp; Notes">📄</button>
       <button class="icon-circle-btn" onclick="openDailyVocabModal('daily')" title="Daily Flashcards &amp; 99 NDA Rules">🃏</button>
@@ -1024,11 +1054,20 @@
           <button class="btn btn-danger" style="flex:1;" onclick="resetPomo()">🔄 Reset</button>
         </div>
         <div class="ambience-row">
-          <span style="font-size:12px; color:var(--muted); font-weight:700; align-self:center;">🎧 Focus Sound:</span>
+          <span style="font-size:12px; color:var(--muted); font-weight:700; align-self:center;">🎧 Focus Soundscapes:</span>
           <button class="chip-btn active-chip" id="ambBtn_off" onclick="setFocusAmbience('off')">🔇 Off</button>
           <button class="chip-btn" id="ambBtn_rain" onclick="setFocusAmbience('rain')">🌧️ Rain</button>
           <button class="chip-btn" id="ambBtn_brown" onclick="setFocusAmbience('brown')">📻 Deep Brown</button>
-          <button class="chip-btn" id="ambBtn_ocean" onclick="setFocusAmbience('ocean')">🌊 Ocean</button>
+          <button class="chip-btn" id="ambBtn_ocean" onclick="setFocusAmbience('ocean')">🌊 Ocean Waves</button>
+          <button class="chip-btn" id="ambBtn_forest" onclick="setFocusAmbience('forest')">🌲 Forest Breeze</button>
+          <button class="chip-btn" id="ambBtn_fireplace" onclick="setFocusAmbience('fireplace')">🔥 Fireplace</button>
+          <button class="chip-btn" id="ambBtn_alpha" onclick="setFocusAmbience('alpha')">🧠 40Hz Gamma</button>
+          <button class="chip-btn" id="ambBtn_theta" onclick="setFocusAmbience('theta')">🧘 10Hz Alpha</button>
+          <button class="chip-btn" id="ambBtn_library" onclick="setFocusAmbience('library')">📚 Night Library</button>
+          <div style="display:flex; align-items:center; gap:6px; margin-left:auto;">
+            <span style="font-size:11px; color:var(--muted);">Vol:</span>
+            <input type="range" id="ambVolSlider" min="0.04" max="0.6" step="0.02" value="0.22" style="width:85px; accent-color:var(--primary);" oninput="updateAmbienceVolume(this.value)">
+          </div>
         </div>
       </div>
 
@@ -1069,6 +1108,7 @@
           <button class="quick-tile" onclick="switchTab('pdf', document.querySelector('.tab-btn[data-tab=pdf]'))"><span class="qt-icon">📄</span>PDFs</button>
           <button class="quick-tile" onclick="openMistakeModal()"><span class="qt-icon">📓</span>Mistakes (<span id="mistakeTotalCount">0</span>)</button>
           <button class="quick-tile" onclick="openSsbModal()"><span class="qt-icon">🎖️</span>SSB Mini-Lab</button>
+          <button class="quick-tile" onclick="openUniversalSearchModal()"><span class="qt-icon">🔍</span>All Finder</button>
         </div>
       </div>
 
@@ -1109,9 +1149,33 @@
         <div class="card-title">
           <span>📖 Complete NDA Smart Book (104 Detailed Chapters)</span>
           <div class="row" style="gap:6px;">
+            <button class="chip-btn active-chip" onclick="toggleBookPodcastBar()">🎧 Book Podcast</button>
             <button class="chip-btn active-chip" onclick="openFormulaVaultModal()">⚡ Formula Vault</button>
             <button class="chip-btn" onclick="openDailyVocabModal('rules')">📜 99 Eng Rules</button>
             <span class="badge badge-inf" id="sbProgressBadge">Read: 0 / 104</span>
+          </div>
+        </div>
+
+        <div id="bookPodcastBar" class="podcast-bar">
+          <div style="flex:1; min-width:180px;">
+            <div style="font-size:12.5px; font-weight:800; color:var(--primary);" id="bookPodcastNowPlaying">🎧 Smart Book Audio Podcast Ready</div>
+            <div style="font-size:11px; color:var(--muted);" id="bookPodcastQueueInfo">Listen to full chapters &amp; formulas hands-free</div>
+          </div>
+          <div class="row" style="gap:6px;">
+            <select id="bookPodcastSubSelect" class="input-box" style="margin-bottom:0; padding:6px 10px; font-size:12px; width:auto;" onchange="buildBookPodcastQueue()">
+              <option value="all">📚 All 104 Chapters</option>
+              <option value="Maths">📐 Maths (27)</option>
+              <option value="Physics">⚡ Physics (28)</option>
+              <option value="Chemistry">🧪 Chemistry (19)</option>
+              <option value="Biology">🧬 Biology (6)</option>
+              <option value="Polity">🏛️ Polity (4)</option>
+              <option value="History">📜 History (4)</option>
+              <option value="Geography">🌍 Geography (4)</option>
+              <option value="English">📚 English (12)</option>
+            </select>
+            <button class="btn btn-primary btn-sm" id="bookPodcastPlayBtn" onclick="toggleBookPodcastPlayback()">▶ Play</button>
+            <button class="chip-btn" onclick="stepBookPodcast(1)">⏭ Next</button>
+            <button class="chip-btn" onclick="stopBookPodcast()">⏹</button>
           </div>
         </div>
 
@@ -1195,6 +1259,14 @@
         <div class="sb-section-box">
           <div class="sb-section-title">✍️ Chapter-Wise Solved NDA Questions &amp; Tricks</div>
           <div id="sbDetailQAs"></div>
+        </div>
+
+        <div class="sb-section-box" style="border-color: rgba(16,185,129,0.35);">
+          <div class="sb-section-title">
+            <span>🎖️ NDA Subject Weightage, Traps &amp; Mastery Guide</span>
+            <button class="chip-btn active-chip" onclick="startFullChapterPodcast()">🎧 Play Full Chapter Podcast</button>
+          </div>
+          <div id="sbDetailIntelBox" class="intel-grid"></div>
         </div>
 
         <div class="sb-section-box" style="border-color: var(--border-glow);">
@@ -1366,6 +1438,7 @@
             <span>📰 NDA Daily News &amp; Archive Vault (EN + हिंदी)</span>
             <div class="row" style="gap:6px;">
               <span class="badge badge-inf" id="caSyncBadge">📦 Vault Ready</span>
+              <button class="chip-btn active-chip" onclick="toggleCaPodcastBar()">🎧 News Podcast</button>
               <button class="chip-btn active-chip" id="caHindiToggleBtn" onclick="toggleCaHindi()">🌐 हिंदी: ON</button>
               <button class="chip-btn active-chip" id="caRefreshBtn" onclick="fetchLiveNdaNews(true)">🔄 Refresh Live</button>
             </div>
@@ -1390,6 +1463,18 @@
 
         <div style="font-size:11.5px; font-weight:800; color:var(--primary); margin-bottom:5px;">📅 Daily News Notes Timeline (Select Date):</div>
         <div class="ca-date-strip" id="caDateStrip"></div>
+
+        <div id="caPodcastBar" class="podcast-bar">
+          <div style="flex:1; min-width:180px;">
+            <div style="font-size:12.5px; font-weight:800; color:var(--primary);" id="caPodcastNowPlaying">🎧 NDA Daily News Bulletin Ready</div>
+            <div style="font-size:11px; color:var(--muted);" id="caPodcastQueueInfo">Hands-free EN + हिंदी News Audio</div>
+          </div>
+          <div class="row" style="gap:6px;">
+            <button class="btn btn-primary btn-sm" id="caPodcastPlayBtn" onclick="toggleCaPodcastPlayback()">▶ Play News</button>
+            <button class="chip-btn" onclick="stepCaPodcast(1)">⏭ Next</button>
+            <button class="chip-btn" onclick="stopCaPodcast()">⏹</button>
+          </div>
+        </div>
 
         <!-- Inline CA Quiz Area -->
         <div id="caQuizArea" style="display:none; background: rgba(2,6,23,0.35); border: 1px solid var(--border-glow); border-radius: 14px; padding: 14px; margin-bottom: 14px;">
@@ -2964,7 +3049,14 @@
       syncData();
     }
     function stopGlobalVoice() {
+      speechSessionId++;
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      if (typeof podcastPlaying !== 'undefined') podcastPlaying = false;
+      if (typeof bookPodcastPlaying !== 'undefined') bookPodcastPlaying = false;
+      if (typeof caPodcastPlaying !== 'undefined') caPodcastPlaying = false;
+      const b1 = document.getElementById('podcastPlayBtn'); if (b1) b1.textContent = '▶ Play';
+      const b2 = document.getElementById('bookPodcastPlayBtn'); if (b2) b2.textContent = '▶ Play';
+      const b3 = document.getElementById('caPodcastPlayBtn'); if (b3) b3.textContent = '▶ Play News';
       const btn = document.getElementById('sbSpeakBtn');
       if (btn) { btn.textContent = '🔊 Listen Summary'; btn.classList.remove('active-chip'); }
     }
@@ -2979,49 +3071,103 @@
       testGlobalVoice();
     }
 
-    // Focus Ambience Soundscape Generator (Web Audio API)
-    let ambienceCtx = null, ambienceNode = null, ambienceGain = null;
+    // Focus Ambience Soundscape Generator (9 Procedural Web Audio Soundscapes)
+    let ambienceCtx = null, ambienceNodes = [], ambienceGain = null, ambienceCrackleTimer = null, ambienceVol = 0.22;
+    const AMBIENCE_MODES = ['off', 'rain', 'brown', 'ocean', 'forest', 'fireplace', 'alpha', 'theta', 'library'];
+    function stopAmbienceNodes() {
+      if (ambienceCrackleTimer) { clearInterval(ambienceCrackleTimer); ambienceCrackleTimer = null; }
+      ambienceNodes.forEach(n => { try { if (n.stop) n.stop(); n.disconnect(); } catch (e) {} });
+      ambienceNodes = [];
+    }
+    function updateAmbienceVolume(val) {
+      ambienceVol = Number(val) || 0.22;
+      if (ambienceGain && ambienceCtx) ambienceGain.gain.setTargetAtTime(ambienceVol, ambienceCtx.currentTime, 0.05);
+    }
     function setFocusAmbience(mode) {
-      ['off', 'rain', 'brown', 'ocean'].forEach(m => {
+      AMBIENCE_MODES.forEach(m => {
         const b = document.getElementById('ambBtn_' + m);
         if (b) b.classList.toggle('active-chip', m === mode);
       });
-      if (ambienceNode) { try { ambienceNode.stop(); ambienceNode.disconnect(); } catch (e) {} ambienceNode = null; }
+      stopAmbienceNodes();
       if (mode === 'off') { showToast("Focus sound off.", "info"); return; }
       try {
         const Ctx = window.AudioContext || window.webkitAudioContext;
         if (!Ctx) return;
         if (!ambienceCtx) ambienceCtx = new Ctx();
         if (ambienceCtx.state === 'suspended') ambienceCtx.resume();
-        const bufSize = ambienceCtx.sampleRate * 2;
-        const buf = ambienceCtx.createBuffer(1, bufSize, ambienceCtx.sampleRate);
-        const out = buf.getChannelData(0);
-        let lastOut = 0.0;
-        for (let i = 0; i < bufSize; i++) {
-          const white = Math.random() * 2 - 1;
-          if (mode === 'brown') {
-            out[i] = (lastOut + (0.02 * white)) / 1.02;
-            lastOut = out[i];
-            out[i] *= 2.8;
-          } else if (mode === 'ocean') {
-            const wave = 0.55 + 0.45 * Math.sin((i / ambienceCtx.sampleRate) * Math.PI * 0.35);
-            out[i] = ((lastOut + (0.03 * white)) / 1.03) * wave * 2.4;
-            lastOut = (lastOut + (0.03 * white)) / 1.03;
-          } else {
-            out[i] = white * 0.14;
+        const master = ambienceCtx.createGain();
+        master.gain.value = ambienceVol;
+        master.connect(ambienceCtx.destination);
+        ambienceGain = master;
+
+        if (mode === 'alpha' || mode === 'theta') {
+          const baseFreq = mode === 'alpha' ? 200 : 180;
+          const beatFreq = mode === 'alpha' ? 40 : 10;
+          const o1 = ambienceCtx.createOscillator(), o2 = ambienceCtx.createOscillator();
+          const g = ambienceCtx.createGain(); g.gain.value = 0.18;
+          o1.type = 'sine'; o2.type = 'sine';
+          o1.frequency.value = baseFreq; o2.frequency.value = baseFreq + beatFreq;
+          o1.connect(g); o2.connect(g); g.connect(master);
+          o1.start(); o2.start();
+          ambienceNodes.push(o1, o2, g);
+        } else {
+          const bufSize = ambienceCtx.sampleRate * 3;
+          const buf = ambienceCtx.createBuffer(1, bufSize, ambienceCtx.sampleRate);
+          const out = buf.getChannelData(0);
+          let lastOut = 0.0, b0 = 0, b1 = 0, b2 = 0;
+          for (let i = 0; i < bufSize; i++) {
+            const white = Math.random() * 2 - 1;
+            if (mode === 'brown' || mode === 'ocean' || mode === 'fireplace') {
+              out[i] = (lastOut + (0.02 * white)) / 1.02;
+              lastOut = out[i];
+              out[i] *= 3.2;
+            } else {
+              // Pink-ish noise for rain, forest, library
+              b0 = 0.99765 * b0 + white * 0.0990460;
+              b1 = 0.96300 * b1 + white * 0.2965164;
+              b2 = 0.57000 * b2 + white * 1.0526913;
+              out[i] = (b0 + b1 + b2 + white * 0.1848) * 0.18;
+            }
           }
+          const src = ambienceCtx.createBufferSource();
+          src.buffer = buf; src.loop = true;
+          const filter = ambienceCtx.createBiquadFilter();
+          if (mode === 'rain') { filter.type = 'bandpass'; filter.frequency.value = 1150; filter.Q.value = 0.7; }
+          else if (mode === 'ocean') {
+            filter.type = 'lowpass'; filter.frequency.value = 460;
+            const lfo = ambienceCtx.createOscillator(), lfoGain = ambienceCtx.createGain();
+            lfo.frequency.value = 0.12; lfoGain.gain.value = 260;
+            lfo.connect(lfoGain); lfoGain.connect(filter.frequency);
+            lfo.start(); ambienceNodes.push(lfo, lfoGain);
+          } else if (mode === 'forest') {
+            filter.type = 'bandpass'; filter.frequency.value = 620; filter.Q.value = 0.9;
+            const lfo = ambienceCtx.createOscillator(), lfoGain = ambienceCtx.createGain();
+            lfo.frequency.value = 0.18; lfoGain.gain.value = 200;
+            lfo.connect(lfoGain); lfoGain.connect(filter.frequency);
+            lfo.start(); ambienceNodes.push(lfo, lfoGain);
+          } else if (mode === 'fireplace') {
+            filter.type = 'lowpass'; filter.frequency.value = 280;
+            ambienceCrackleTimer = setInterval(() => {
+              if (!ambienceCtx || !ambienceGain) return;
+              if (Math.random() > 0.45) {
+                const pop = ambienceCtx.createOscillator(), pg = ambienceCtx.createGain();
+                pop.type = 'triangle'; pop.frequency.value = 600 + Math.random() * 1400;
+                pg.gain.setValueAtTime(0.08, ambienceCtx.currentTime);
+                pg.gain.exponentialRampToValueAtTime(0.001, ambienceCtx.currentTime + 0.04);
+                pop.connect(pg); pg.connect(ambienceGain);
+                pop.start(); pop.stop(ambienceCtx.currentTime + 0.045);
+              }
+            }, 220);
+          } else if (mode === 'library') {
+            filter.type = 'lowpass'; filter.frequency.value = 700;
+          } else {
+            filter.type = 'lowpass'; filter.frequency.value = 320;
+          }
+          src.connect(filter); filter.connect(master);
+          src.start();
+          ambienceNodes.push(src, filter);
         }
-        const src = ambienceCtx.createBufferSource();
-        src.buffer = buf; src.loop = true;
-        const filter = ambienceCtx.createBiquadFilter();
-        filter.type = mode === 'rain' ? 'bandpass' : 'lowpass';
-        filter.frequency.value = mode === 'rain' ? 1100 : (mode === 'ocean' ? 420 : 320);
-        const gain = ambienceCtx.createGain();
-        gain.gain.value = 0.22;
-        src.connect(filter); filter.connect(gain); gain.connect(ambienceCtx.destination);
-        src.start();
-        ambienceNode = src; ambienceGain = gain;
-        showToast(`Playing ${mode} focus soundscape.`, "success");
+        showToast(`🎧 Playing ${mode.toUpperCase()} focus soundscape`, "success");
       } catch (e) {}
     }
 
@@ -3030,7 +3176,22 @@
         .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, ' ')
         .replace(/\bSyn:\s*/gi, 'Synonym: ')
         .replace(/\bAnt:\s*/gi, 'Antonym: ')
-        .replace(/[•|➔⇒➜★☆]+/g, ', ')
+        .replace(/∫/g, ' integral of ')
+        .replace(/√/g, ' square root of ')
+        .replace(/π/g, ' pi ')
+        .replace(/θ/g, ' theta ')
+        .replace(/α/g, ' alpha ')
+        .replace(/β/g, ' beta ')
+        .replace(/Δ/g, ' delta ')
+        .replace(/∞/g, ' infinity ')
+        .replace(/²/g, ' squared ')
+        .replace(/³/g, ' cubed ')
+        .replace(/≠/g, ' not equal to ')
+        .replace(/≤/g, ' less than or equal to ')
+        .replace(/≥/g, ' greater than or equal to ')
+        .replace(/[⇒→➔➜]/g, ' implies ')
+        .replace(/°/g, ' degrees ')
+        .replace(/[•|★☆]+/g, ', ')
         .replace(/\s+/g, ' ')
         .trim();
     }
@@ -3077,46 +3238,70 @@
           : "Touch the sky with glory. Welcome to ANSH Study Master Pro!");
       speakText(msg);
     }
+    let speechSessionId = 0;
+    function splitSpeechChunks(text, maxLen = 175) {
+      const sentences = text.split(/(?<=[.!?।;:])\s+/).map(s => s.trim()).filter(Boolean);
+      const chunks = [];
+      for (const s of sentences) {
+        if (s.length <= maxLen) { chunks.push(s); continue; }
+        const words = s.split(/\s+/);
+        let cur = '';
+        for (const w of words) {
+          if ((cur + ' ' + w).trim().length > maxLen) {
+            if (cur) chunks.push(cur.trim());
+            cur = w;
+          } else { cur = (cur + ' ' + w).trim(); }
+        }
+        if (cur) chunks.push(cur.trim());
+      }
+      return chunks.length ? chunks : [text];
+    }
     function speakText(text, onDoneCb) {
       if (!('speechSynthesis' in window)) { showToast("Pronunciation not supported in this browser.", "warn"); return; }
       try {
+        speechSessionId++;
+        const myId = speechSessionId;
         window.speechSynthesis.cancel();
         const cleaned = cleanSpeechText(text);
-        if (!cleaned) return;
+        if (!cleaned) { if (typeof onDoneCb === 'function') onDoneCb(); return; }
         const vp = appData.voicePrefs || DEFAULT_STATE.voicePrefs;
         const voices = availableVoices.length ? availableVoices : (window.speechSynthesis.getVoices() || []);
-        const rate = Number(vp.rate) || 0.92;
+        const rate = Number(vp.rate) || 0.94;
         const pitch = Number(vp.pitch) || (vp.gender === 'male' ? 0.88 : (vp.gender === 'female' ? 1.12 : 1.0));
+        const enVoice = pickClearestVoice(voices, { ...vp, lang: vp.lang === 'hi-IN' ? 'en-IN' : (vp.lang || 'en-IN') });
+        const hiVoice = pickClearestVoice(voices, { ...vp, lang: 'hi-IN', voiceURI: '' });
+        const defaultVoice = pickClearestVoice(voices, vp);
 
+        let rawSegments = [];
         if (appData.bilingualVoiceSplit && /[\u0900-\u097F]/.test(cleaned) && /[A-Za-z]/.test(cleaned)) {
-          const segments = cleaned.split(/([\u0900-\u097F][\u0900-\u097F0-9\s,.;:!?()-]*)/g).map(s => s.trim()).filter(Boolean);
-          const enVoice = pickClearestVoice(voices, { ...vp, lang: vp.lang === 'hi-IN' ? 'en-IN' : (vp.lang || 'en-IN') });
-          const hiVoice = pickClearestVoice(voices, { ...vp, lang: 'hi-IN', voiceURI: '' });
-          let idx = 0;
-          const speakNext = () => {
-            if (idx >= segments.length) { if (typeof onDoneCb === 'function') onDoneCb(); return; }
-            const seg = segments[idx++];
-            const u = new SpeechSynthesisUtterance(seg);
-            const isHi = /[\u0900-\u097F]/.test(seg);
+          rawSegments = cleaned.split(/([\u0900-\u097F][\u0900-\u097F0-9\s,.;:!?()-]*)/g).map(s => s.trim()).filter(Boolean);
+        } else {
+          rawSegments = [cleaned];
+        }
+        const finalChunks = [];
+        rawSegments.forEach(seg => splitSpeechChunks(seg, 175).forEach(c => finalChunks.push(c)));
+
+        let idx = 0;
+        const speakNext = () => {
+          if (myId !== speechSessionId) return;
+          if (idx >= finalChunks.length) { if (typeof onDoneCb === 'function') onDoneCb(); return; }
+          const seg = finalChunks[idx++];
+          const u = new SpeechSynthesisUtterance(seg);
+          const isHi = /[\u0900-\u097F]/.test(seg);
+          if (appData.bilingualVoiceSplit) {
             if (isHi && hiVoice) u.voice = hiVoice;
             else if (!isHi && enVoice) u.voice = enVoice;
             u.lang = isHi ? 'hi-IN' : ((u.voice && u.voice.lang) ? u.voice.lang : (vp.lang || 'en-IN'));
-            u.rate = rate; u.pitch = pitch;
-            u.onend = speakNext; u.onerror = speakNext;
-            window.speechSynthesis.speak(u);
-          };
-          speakNext();
-          return;
-        }
-
-        const u = new SpeechSynthesisUtterance(cleaned);
-        const chosen = pickClearestVoice(voices, vp);
-        if (chosen) u.voice = chosen;
-        u.lang = (u.voice && u.voice.lang) ? u.voice.lang : (vp.lang || 'en-IN');
-        u.rate = rate;
-        u.pitch = pitch;
-        if (typeof onDoneCb === 'function') { u.onend = onDoneCb; u.onerror = onDoneCb; }
-        window.speechSynthesis.speak(u);
+          } else {
+            if (defaultVoice) u.voice = defaultVoice;
+            u.lang = (u.voice && u.voice.lang) ? u.voice.lang : (vp.lang || 'en-IN');
+          }
+          u.rate = rate; u.pitch = pitch;
+          u.onend = () => setTimeout(speakNext, 60);
+          u.onerror = () => setTimeout(speakNext, 60);
+          window.speechSynthesis.speak(u);
+        };
+        speakNext();
       } catch (e) {}
     }
     function speakCurrentVocab(source) {
@@ -4490,6 +4675,7 @@
       document.getElementById('sbDetailTheory').textContent = ch.theory;
       document.getElementById('sbDetailFormulas').innerHTML = ch.formulas.map((f, idx) => `<div class="sb-formula-item"><b>F${idx + 1}.</b> ${escapeHTML(f)}</div>`).join('');
       document.getElementById('sbDetailQAs').innerHTML = ch.qas.map(item => `<div class="sb-qa-card"><div class="sb-qa-q">${escapeHTML(item.q)}</div><div class="sb-qa-a"><b>Solution:</b> ${escapeHTML(item.a)}</div></div>`).join('');
+      renderSmartBookIntel(ch);
       document.getElementById('sbPersonalNoteInput').value = (appData.smartBookNotes || {})[ch.id] || '';
       updateSmartBookActionButtons();
       loadSmartBookChapterPractice();
@@ -4970,14 +5156,14 @@
 
     // ================= MOCK TEST ENGINE =================
     let currentMockQuestions = [], currentMockIndex = 0, userMockAnswers = [], currentMockSub = 'full', mockElapsedSec = 0, mockTimerInterval = null, mockPaceWarned = false;
-    function saveActiveMockSession() { if (!currentMockQuestions.length) return; try { sessionStorage.setItem(ACTIVE_MOCK_KEY, JSON.stringify({ questions: currentMockQuestions, index: currentMockIndex, answers: userMockAnswers, sub: currentMockSub, elapsed: mockElapsedSec })); } catch (e) {} }
+    function saveActiveMockSession() { if (!currentMockQuestions.length) return; try { sessionStorage.setItem(ACTIVE_MOCK_KEY, JSON.stringify({ questions: currentMockQuestions, index: currentMockIndex, answers: userMockAnswers, review: reviewFlags, sub: currentMockSub, elapsed: mockElapsedSec })); } catch (e) {} }
     function clearActiveMockSession() { try { sessionStorage.removeItem(ACTIVE_MOCK_KEY); } catch (e) {} }
     function restoreActiveMockSessionIfAny() {
       try {
         const raw = sessionStorage.getItem(ACTIVE_MOCK_KEY); if (!raw) return false;
         const sess = JSON.parse(raw); if (!Array.isArray(sess.questions) || !sess.questions.length) return false;
         currentMockQuestions = sess.questions; currentMockIndex = Math.min(sess.index || 0, sess.questions.length - 1);
-        userMockAnswers = Array.isArray(sess.answers) ? sess.answers : new Array(sess.questions.length).fill(null);
+        userMockAnswers = Array.isArray(sess.answers) ? sess.answers : new Array(sess.questions.length).fill(null); reviewFlags = Array.isArray(sess.review) ? sess.review : new Array(sess.questions.length).fill(false);
         currentMockSub = sess.sub || 'full'; mockElapsedSec = Number(sess.elapsed) || 0;
         document.getElementById('mockSetup').style.display = 'none'; document.getElementById('mockResultArea').style.display = 'none'; document.getElementById('mockActiveArea').style.display = 'block';
         startMockClock(); renderMockQuestion(); return true;
@@ -5774,6 +5960,240 @@
       document.getElementById('blitzPlayBox').style.display = 'none';
       document.getElementById('blitzStartBox').style.display = 'block';
       updateBlitzHud();
+    }
+
+    
+    // ================= MASTER PRO PLUS MODULES =================
+    const SMARTBOOK_SUBJECT_INTEL = {
+      Maths: {
+        weight: "300 Marks (120 Qs) — Sectional Cutoff: 75 Marks (25%).",
+        traps: "Negative marking (-0.83) se bachne ke liye option-elimination aur value-substitution (θ=0°, 45°, n=1, 2) use karein.",
+        focus: "Matrices, Determinants, Trig, Calculus, Vectors & 3D, Probability."
+      },
+      Physics: {
+        weight: "25–28 Qs in GAT (~100–112 Marks).",
+        traps: "SI Units, Sign Convention (Mirror/Lens), aur scalar vs vector quantities mein silly mistakes avoid karein.",
+        focus: "Optics, Electricity, Motion & Laws, Gravitation, Heat & Waves."
+      },
+      Chemistry: {
+        weight: "15–18 Qs in GAT (~60–72 Marks).",
+        traps: "Alloys (Brass vs Bronze), pH values, allotropes of carbon, aur oxidation states direct puche jaate hain.",
+        focus: "Acids-Bases-Salts, Metals & Alloys, Chemical Reactions, Everyday Chemistry."
+      },
+      Biology: {
+        weight: "10–12 Qs in GAT (~40–48 Marks).",
+        traps: "Vitamins & deficiency diseases, Cell organelles (Mitochondria vs Ribosome), aur Plant tissues (Xylem/Phloem).",
+        focus: "Human Systems, Vitamins & Diseases, Cell Biology, Plant Kingdom."
+      },
+      Polity: {
+        weight: "8–12 Qs in GAT (~32–48 Marks).",
+        traps: "Fundamental Rights vs DPSP, Money Bill (Art 110) vs Finance Bill, aur Emergency Articles (352, 356, 360).",
+        focus: "Articles, Amendments, Parliament, President, Judiciary & Panchayati Raj."
+      },
+      History: {
+        weight: "12–16 Qs in GAT (~48–64 Marks).",
+        traps: "Chronology of Freedom Movement (1905–1947), Governor-Generals, aur Indus/Vedic/Mughal milestones.",
+        focus: "Modern Indian History, 1857 Revolt, INC Sessions, Bhakti & Sufi Movements."
+      },
+      Geography: {
+        weight: "15–20 Qs in GAT (~60–80 Marks).",
+        traps: "Tributaries of Ganga/Godavari/Indus, Himalayan Passes, Ocean Currents, aur Winds/Monsoon.",
+        focus: "Indian Drainage & Soils, Climate, World Straits, Defence Commands & Exercises."
+      },
+      English: {
+        weight: "200 Marks (50 Qs in GAT) — Highest scoring section!",
+        traps: "Subject-Verb agreement, Neither/Nor, Conditional clauses, Prepositions, aur Idioms/Synonyms.",
+        focus: "Spotting Errors, Synonyms & Antonyms, Idioms & Phrases, Ordering of Words (PQRS)."
+      }
+    };
+    function renderSmartBookIntel(ch) {
+      const box = document.getElementById('sbDetailIntelBox');
+      if (!box || !ch) return;
+      const info = SMARTBOOK_SUBJECT_INTEL[ch.sub] || SMARTBOOK_SUBJECT_INTEL.Maths;
+      box.innerHTML =
+        `<div class="intel-pill"><b>📊 NDA Weightage:</b><br>${escapeHTML(info.weight)}</div>` +
+        `<div class="intel-pill"><b>⚠️ Exam Hall Trap:</b><br>${escapeHTML(info.traps)}</div>` +
+        `<div class="intel-pill"><b>🎯 High-Yield Focus:</b><br>${escapeHTML(info.focus)}</div>`;
+    }
+
+    // === BOOK AUDIO PODCAST (SUBJECT & FULL CHAPTER) ===
+    let bookPodcastQueue = [], bookPodcastIdx = 0, bookPodcastPlaying = false;
+    function toggleBookPodcastBar() {
+      const bar = document.getElementById('bookPodcastBar');
+      if (!bar) return;
+      const show = !bar.classList.contains('active');
+      bar.classList.toggle('active', show);
+      if (show && !bookPodcastQueue.length) buildBookPodcastQueue();
+      if (!show) stopBookPodcast();
+    }
+    function buildBookPodcastQueue() {
+      const sub = document.getElementById('bookPodcastSubSelect')?.value || 'all';
+      const list = sub === 'all' ? smartBookChapters : smartBookChapters.filter(c => c.sub === sub);
+      bookPodcastQueue = list.map(c => ({
+        label: `[${c.sub}] Ch ${c.ch}: ${c.title}`,
+        text: `${c.sub}, Chapter ${c.ch}: ${c.title}. ${c.theory} Key formulas: ${c.formulas.join('. ')}`
+      }));
+      bookPodcastIdx = 0;
+      const info = document.getElementById('bookPodcastQueueInfo');
+      if (info) info.textContent = `${bookPodcastQueue.length} chapters queued • Clear Chunked Audio`;
+    }
+    function toggleBookPodcastPlayback() {
+      if (bookPodcastPlaying) { stopBookPodcast(); return; }
+      if (!bookPodcastQueue.length) buildBookPodcastQueue();
+      bookPodcastPlaying = true;
+      const btn = document.getElementById('bookPodcastPlayBtn'); if (btn) btn.textContent = '⏸ Pause';
+      runBookPodcastLoop();
+    }
+    function runBookPodcastLoop() {
+      if (!bookPodcastPlaying || !bookPodcastQueue.length) return;
+      if (bookPodcastIdx >= bookPodcastQueue.length) bookPodcastIdx = 0;
+      const item = bookPodcastQueue[bookPodcastIdx];
+      const np = document.getElementById('bookPodcastNowPlaying');
+      if (np) np.textContent = `🎧 (${bookPodcastIdx + 1}/${bookPodcastQueue.length}) ${item.label}`;
+      speakText(item.text, () => {
+        if (bookPodcastPlaying) { bookPodcastIdx++; setTimeout(runBookPodcastLoop, 500); }
+      });
+    }
+    function stepBookPodcast(delta) {
+      if (!bookPodcastQueue.length) buildBookPodcastQueue();
+      bookPodcastIdx = (bookPodcastIdx + delta + bookPodcastQueue.length) % bookPodcastQueue.length;
+      if (bookPodcastPlaying) runBookPodcastLoop();
+      else {
+        const np = document.getElementById('bookPodcastNowPlaying');
+        if (np) np.textContent = `🎧 (${bookPodcastIdx + 1}/${bookPodcastQueue.length}) ${bookPodcastQueue[bookPodcastIdx].label}`;
+      }
+    }
+    function stopBookPodcast() {
+      bookPodcastPlaying = false;
+      speechSessionId++;
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      const btn = document.getElementById('bookPodcastPlayBtn'); if (btn) btn.textContent = '▶ Play';
+    }
+    function startFullChapterPodcast() {
+      const ch = smartBookChapters.find(c => c.id === currentSmartBookChId);
+      if (!ch) return;
+      const bar = document.getElementById('bookPodcastBar');
+      if (bar) bar.classList.add('active');
+      bookPodcastQueue = [
+        { label: `Theory: ${ch.title}`, text: `Chapter ${ch.ch}, ${ch.title}. Theory: ${ch.theory}` },
+        ...ch.formulas.map((f, i) => ({ label: `Formula ${i + 1}: ${ch.title}`, text: `Formula ${i + 1}: ${f}` })),
+        ...ch.qas.map((qa, i) => ({ label: `Solved Q${i + 1}: ${ch.title}`, text: `${qa.q}. Solution: ${qa.a}` }))
+      ];
+      bookPodcastIdx = 0; bookPodcastPlaying = true;
+      const btn = document.getElementById('bookPodcastPlayBtn'); if (btn) btn.textContent = '⏸ Pause';
+      showToast(`🎧 Playing full audio podcast for ${ch.title}`, "success");
+      runBookPodcastLoop();
+    }
+
+    // === NEWS AUDIO PODCAST (CURRENT AFFAIRS BULLETIN) ===
+    let caPodcastQueue = [], caPodcastIdx = 0, caPodcastPlaying = false;
+    function toggleCaPodcastBar() {
+      const bar = document.getElementById('caPodcastBar');
+      if (!bar) return;
+      const show = !bar.classList.contains('active');
+      bar.classList.toggle('active', show);
+      if (show) buildCaPodcastQueue();
+      else stopCaPodcast();
+    }
+    function buildCaPodcastQueue() {
+      const items = (typeof getAllCaItems === 'function') ? getAllCaItems() : (CURATED_NDA_CA_BANK || []);
+      const showHi = appData.caShowHindi !== false;
+      caPodcastQueue = items.map(it => ({
+        label: `[${(it.cat || 'NDA').toUpperCase()}] ${it.title}`,
+        text: `${it.title}. ${it.ndaAngle || it.summary || ''}` + (showHi && it.hiTitle ? `. हिंदी में: ${it.hiTitle}. ${it.hiSummary || ''}` : '')
+      }));
+      caPodcastIdx = 0;
+      const info = document.getElementById('caPodcastQueueInfo');
+      if (info) info.textContent = `${caPodcastQueue.length} news bulletins ready • EN + हिंदी`;
+    }
+    function toggleCaPodcastPlayback() {
+      if (caPodcastPlaying) { stopCaPodcast(); return; }
+      buildCaPodcastQueue();
+      if (!caPodcastQueue.length) { showToast("Is date mein koi news nahi hai.", "warn"); return; }
+      caPodcastPlaying = true;
+      const btn = document.getElementById('caPodcastPlayBtn'); if (btn) btn.textContent = '⏸ Pause';
+      runCaPodcastLoop();
+    }
+    function runCaPodcastLoop() {
+      if (!caPodcastPlaying || !caPodcastQueue.length) return;
+      if (caPodcastIdx >= caPodcastQueue.length) caPodcastIdx = 0;
+      const item = caPodcastQueue[caPodcastIdx];
+      const np = document.getElementById('caPodcastNowPlaying');
+      if (np) np.textContent = `🎧 (${caPodcastIdx + 1}/${caPodcastQueue.length}) ${item.label}`;
+      speakText(item.text, () => {
+        if (caPodcastPlaying) { caPodcastIdx++; setTimeout(runCaPodcastLoop, 550); }
+      });
+    }
+    function stepCaPodcast(delta) {
+      if (!caPodcastQueue.length) buildCaPodcastQueue();
+      if (!caPodcastQueue.length) return;
+      caPodcastIdx = (caPodcastIdx + delta + caPodcastQueue.length) % caPodcastQueue.length;
+      if (caPodcastPlaying) runCaPodcastLoop();
+      else {
+        const np = document.getElementById('caPodcastNowPlaying');
+        if (np) np.textContent = `🎧 (${caPodcastIdx + 1}/${caPodcastQueue.length}) ${caPodcastQueue[caPodcastIdx].label}`;
+      }
+    }
+    function stopCaPodcast() {
+      caPodcastPlaying = false;
+      speechSessionId++;
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      const btn = document.getElementById('caPodcastPlayBtn'); if (btn) btn.textContent = '▶ Play News';
+    }
+
+    // === UNIVERSAL INSTANT NDA FINDER ===
+    function openUniversalSearchModal() {
+      document.getElementById('uniSearchModal').classList.add('open');
+      setTimeout(() => document.getElementById('uniSearchInput')?.focus(), 80);
+    }
+    function closeUniversalSearchModal() {
+      document.getElementById('uniSearchModal').classList.remove('open');
+    }
+    function runUniversalSearch() {
+      const q = (document.getElementById('uniSearchInput')?.value || '').trim().toLowerCase();
+      const resBox = document.getElementById('uniSearchResults');
+      const meta = document.getElementById('uniSearchMeta');
+      if (!resBox || !meta) return;
+      if (q.length < 2) {
+        meta.textContent = "Type at least 2 characters to search across 1,400+ NDA entries.";
+        resBox.innerHTML = '';
+        return;
+      }
+      const hits = [];
+      smartBookChapters.forEach(c => {
+        if ((c.title + ' ' + c.sub + ' ' + c.theory + ' ' + c.formulas.join(' ')).toLowerCase().includes(q)) {
+          hits.push({ type: '📖 Smart Book', title: `[${c.sub}] Ch ${c.ch}: ${c.title}`, sub: c.formulas[0] || c.theory.slice(0, 90), act: () => { closeUniversalSearchModal(); switchTab('smartbook', document.querySelector('.tab-btn[data-tab="smartbook"]')); openSmartBookChapter(c.id); } });
+        }
+      });
+      (NDA_99_RULES || []).forEach(r => {
+        if ((r.title + ' ' + r.rule + ' ' + (r.hi || '')).toLowerCase().includes(q)) {
+          hits.push({ type: '📜 99 Eng Rule', title: `Rule ${r.id}: ${r.title}`, sub: r.rule, act: () => { closeUniversalSearchModal(); openDailyVocabModal('rules'); } });
+        }
+      });
+      (VOCAB_999 || []).forEach(v => {
+        if (hits.length < 40 && (v.word + ' ' + v.hi + ' ' + v.syn).toLowerCase().includes(q)) {
+          hits.push({ type: '🌟 Vocab', title: `${v.word} (${v.hi})`, sub: `Syn: ${v.syn} | Ant: ${v.ant}`, act: () => { closeUniversalSearchModal(); openDailyVocabModal('bank'); } });
+        }
+      });
+      ((typeof getAllCaItems === 'function') ? getAllCaItems() : CURATED_NDA_CA_BANK).forEach(n => {
+        if ((n.title + ' ' + (n.summary || '') + ' ' + (n.hiTitle || '')).toLowerCase().includes(q)) {
+          hits.push({ type: '📰 News', title: n.title, sub: n.ndaAngle || n.summary || '', act: () => { closeUniversalSearchModal(); openCurrentAffairsTab(); } });
+        }
+      });
+      const shown = hits.slice(0, 30);
+      meta.textContent = `Found ${hits.length} match(es)` + (hits.length > 30 ? ' (showing top 30)' : '');
+      resBox.innerHTML = '';
+      if (!shown.length) {
+        resBox.innerHTML = '<div style="color:var(--muted); text-align:center; padding:18px;">Koi exact match nahi mila. Koi aur keyword try karein.</div>';
+        return;
+      }
+      shown.forEach(h => {
+        const div = document.createElement('div');
+        div.className = 'uni-res-item';
+        div.innerHTML = `<div class="row" style="justify-content:space-between; margin-bottom:4px;"><b style="font-size:13.5px; color:var(--primary);">${escapeHTML(h.title)}</b><span class="badge badge-inf">${escapeHTML(h.type)}</span></div><div style="font-size:12px; color:var(--muted);">${escapeHTML(String(h.sub).slice(0, 140))}</div>`;
+        div.onclick = h.act;
+        resBox.appendChild(div);
+      });
     }
 
     // ================= INITIALIZATION =================
