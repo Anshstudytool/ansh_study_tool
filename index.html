@@ -1,11 +1,11 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="hi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#050816">
   <meta name="description" content="ANSH.STUDY — NDA study dashboard, Smart Books, practice, mock tests, notes and study tools.">
-  <title>ANSH.STUDY — AI Ultra Pro (Smart Tricks + Bacche Jaise Samjhao)</title>
+  <title>ANSH.STUDY MASTER PRO - Complete NDA Knowledge &amp; Strategy Hub</title>
   <script async src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
     :root {
@@ -673,139 +673,44 @@
     .uni-res-item:hover { border-color: var(--primary); transform: translateY(-1px); }
 
 
-    /* === AI ULTRA PRO: SHORT TRICKS & BACCHE JAISE SAMJHAO === */
-    .ai-fab {
-      position: fixed; right: 18px; bottom: 82px; z-index: 950;
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 11px 16px; border-radius: 999px; border: 1px solid rgba(56,189,248,0.55);
-      background: linear-gradient(135deg, #0ea5e9, #6366f1 55%, #ec4899);
-      color: #ffffff; font-weight: 800; font-size: 13.5px; cursor: pointer;
-      box-shadow: 0 10px 28px rgba(99,102,241,0.45), 0 0 18px rgba(56,189,248,0.35);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    /* === KNOWLEDGE PRO: MASTERY BARS, REFERENCE VAULT & STRATEGY CALC === */
+    .mastery-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px; margin-bottom: 12px;
     }
-    .ai-fab:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 14px 34px rgba(99,102,241,0.6); }
-    .ai-fab-pulse {
-      width: 9px; height: 9px; border-radius: 50%; background: #4ade80;
-      box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
-      animation: aiPulse 1.8s infinite;
+    .mastery-card {
+      padding: 8px 10px; border-radius: 10px; cursor: pointer;
+      background: rgba(15,23,42,0.52); border: 1px solid var(--border);
+      transition: border-color 0.18s, transform 0.15s;
     }
-    @keyframes aiPulse {
-      0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
-      70% { box-shadow: 0 0 0 9px rgba(74, 222, 128, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+    body.light .mastery-card { background: rgba(241,245,249,0.95); }
+    .mastery-card:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .mastery-bar-bg {
+      height: 6px; border-radius: 999px; background: rgba(148,163,184,0.22);
+      overflow: hidden; margin-top: 5px;
     }
-    .ai-explain-btn {
-      display: inline-flex; align-items: center; gap: 4px;
-      padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
-      cursor: pointer; border: 1px solid rgba(56,189,248,0.45);
-      background: linear-gradient(135deg, rgba(14,165,233,0.18), rgba(139,92,246,0.22));
-      color: #7dd3fc; transition: transform 0.15s, background 0.2s;
+    .mastery-bar-fill {
+      height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #10b981);
+      transition: width 0.3s ease;
     }
-    body.light .ai-explain-btn { color: #0369a1; background: rgba(14,165,233,0.12); border-color: rgba(14,165,233,0.4); }
-    .ai-explain-btn:hover { transform: translateY(-1px); background: linear-gradient(135deg, rgba(14,165,233,0.32), rgba(139,92,246,0.34)); }
-    .trick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 8px; }
-    .trick-card {
-      padding: 12px 14px; border-radius: 14px; cursor: pointer;
-      background: linear-gradient(145deg, rgba(30,41,59,0.72), rgba(15,23,42,0.86));
-      border: 1px solid rgba(168,85,247,0.36);
-      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    .ref-table-wrap { overflow-x: auto; max-height: 360px; overflow-y: auto; border-radius: 10px; border: 1px solid var(--border); }
+    .ref-table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+    .ref-table th, .ref-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    .ref-table th { background: rgba(56,189,248,0.12); color: var(--primary); font-weight: 800; position: sticky; top: 0; }
+    body.light .ref-table th { background: rgba(224,242,254,0.98); }
+    .strat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+    .strat-box {
+      padding: 12px; border-radius: 12px; background: rgba(15,23,42,0.52);
+      border: 1px solid var(--border); font-size: 13px; line-height: 1.55;
     }
-    body.light .trick-card {
-      background: linear-gradient(145deg, rgba(255,255,255,0.96), rgba(241,245,249,0.96));
-      border-color: rgba(139,92,246,0.35);
-    }
-    .trick-card:hover { transform: translateY(-2px); border-color: #38bdf8; box-shadow: 0 8px 20px rgba(56,189,248,0.18); }
-    .trick-card-tag {
-      display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: 0.4px;
-      padding: 2px 8px; border-radius: 999px; margin-bottom: 6px;
-      background: rgba(245,158,11,0.18); color: #fbbf24; border: 1px solid rgba(245,158,11,0.35);
-    }
-    body.light .trick-card-tag { color: #b45309; background: rgba(245,158,11,0.14); }
-    .ai-block {
-      padding: 11px 13px; border-radius: 12px; margin-bottom: 10px;
-      border: 1px solid var(--border); background: rgba(15,23,42,0.58);
-      font-size: 13.5px; line-height: 1.6;
-    }
-    body.light .ai-block { background: rgba(248,250,252,0.95); }
-    .ai-block-kid { border-left: 4px solid #38bdf8; background: rgba(14,165,233,0.10); }
-    .ai-block-trick { border-left: 4px solid #f59e0b; background: rgba(245,158,11,0.10); }
-    .ai-block-steps { border-left: 4px solid #10b981; background: rgba(16,185,129,0.10); }
-    .ai-block-trap { border-left: 4px solid #f43f5e; background: rgba(244,63,94,0.10); }
-    .ai-mode-pill {
-      padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
-      cursor: pointer; border: 1px solid var(--border); background: transparent; color: var(--muted);
-    }
-    .ai-mode-pill.active {
-      background: linear-gradient(135deg, #0ea5e9, #8b5cf6); color: #fff; border-color: transparent;
-    }
-    @media (max-width: 640px) {
-      .ai-fab { right: 12px; bottom: 72px; padding: 9px 13px; font-size: 12.5px; }
-      .trick-grid { grid-template-columns: 1fr; }
-    }
+    body.light .strat-box { background: rgba(248,250,252,0.95); }
 
   </style>
 </head>
 <body>
 
   <canvas id="confettiCanvas"></canvas>
-
-
-  <!-- Floating AI Guru Button -->
-  <button id="aiGuruFab" class="ai-fab" onclick="openAiGuruHome()" title="Ask AI Guru / Short Tricks / Mistake Doctor">
-    <span class="ai-fab-pulse"></span>
-    <span>🤖 AI Guru</span>
-  </button>
-
-  <!-- AI Guru: Bacche Jaise Samjhao + Short Tricks + Mistake Doctor Modal -->
-  <div id="aiMentorModal" class="modal-backdrop">
-    <div class="modal-box" style="max-width:720px;">
-      <div class="row" style="justify-content:space-between; margin-bottom:10px; gap:8px;">
-        <div>
-          <h3 id="aiModalTitle" style="font-size:18px; line-height:1.3;">🤖 AI Guru — Bacche Jaise Samjhao</h3>
-          <div id="aiModalSubtitle" style="font-size:12px; color:var(--muted);">Tap-to-Explain + 5-Second NDA Short Tricks</div>
-        </div>
-        <div class="row" style="gap:6px;">
-          <button class="chip-btn" id="aiSpeakBtn" onclick="speakAiExplanation()">🔊 Suno</button>
-          <button class="chip-btn" onclick="closeAiMentorModal()">✕ Close</button>
-        </div>
-      </div>
-
-      <div class="row" style="justify-content:space-between; margin-bottom:10px; gap:6px; flex-wrap:wrap;">
-        <div class="row" style="gap:6px;">
-          <button class="ai-mode-pill active" id="aiTabExplainBtn" onclick="switchAiGuruTab('explain')">🧸 Samjhao</button>
-          <button class="ai-mode-pill" id="aiTabSearchBtn" onclick="switchAiGuruTab('search')">🔍 Ask Doubt</button>
-          <button class="ai-mode-pill" id="aiTabDoctorBtn" onclick="switchAiGuruTab('doctor')">🩺 Mistake Doctor</button>
-          <button class="ai-mode-pill" id="aiTabFlashBtn" onclick="switchAiGuruTab('flash')">⚡ Trick Flash</button>
-        </div>
-        <div class="row" style="gap:4px;">
-          <button class="ai-mode-pill active" id="aiDepthKidBtn" onclick="setAiExplainDepth('kid')">🧸 Bacche Mode</button>
-          <button class="ai-mode-pill" id="aiDepthProBtn" onclick="setAiExplainDepth('pro')">⚡ Pro 5s Mode</button>
-        </div>
-      </div>
-
-      <div id="aiPanelExplain" style="max-height:64vh; overflow-y:auto; padding-right:4px;"></div>
-
-      <div id="aiPanelSearch" style="display:none; max-height:64vh; overflow-y:auto; padding-right:4px;">
-        <div class="row" style="gap:6px; margin-bottom:10px;">
-          <input type="text" id="aiDoubtInput" class="input-box" style="flex:1; margin-bottom:0;" placeholder="Koi bhi topic, formula, rule ya word likho (e.g. trigonometry, Newton, abandon, article 32)..." onkeypress="if(event.key==='Enter') runAiDoubtSearch()">
-          <button class="btn btn-primary btn-sm" onclick="runAiDoubtSearch()">🚀 Samjhao</button>
-        </div>
-        <div class="row" style="gap:6px; margin-bottom:10px; flex-wrap:wrap;">
-          <button class="chip-btn" onclick="quickAskAi('Quadratic Roots')">Quadratic Trick</button>
-          <button class="chip-btn" onclick="quickAskAi('Trigonometry ASTC')">Trig ASTC</button>
-          <button class="chip-btn" onclick="quickAskAi('Newton Laws')">Newton Laws</button>
-          <button class="chip-btn" onclick="quickAskAi('Vitamins')">Vitamins Trick</button>
-          <button class="chip-btn" onclick="quickAskAi('Schedules')">Polity Schedules</button>
-          <button class="chip-btn" onclick="quickAskAi('ILATE')">Integration ILATE</button>
-        </div>
-        <div id="aiDoubtResults"></div>
-      </div>
-
-      <div id="aiPanelDoctor" style="display:none; max-height:64vh; overflow-y:auto; padding-right:4px;"></div>
-
-      <div id="aiPanelFlash" style="display:none; max-height:64vh; overflow-y:auto; padding-right:4px;"></div>
-    </div>
-  </div>
 
   <!-- Exam Cracker Modal -->
   <div id="crackerModal" class="modal-backdrop">
@@ -1348,6 +1253,7 @@
         </div>
 
         <input type="text" id="sbSearchInput" class="input-box" placeholder="🔍 Chapter naam, formula ya topic search karein (e.g., Polity, Integration, Cell, Rivers, Grammar)..." oninput="renderSmartBookList()">
+        <div id="sbSubjectMasteryGrid" class="mastery-grid"></div>
         <div id="sbMatchCount" style="font-size:12px; color:var(--muted); margin-bottom:6px; font-weight:600;"></div>
         <div id="sbChapterGrid" class="sb-grid"></div>
       </div>
@@ -1376,24 +1282,13 @@
         <div class="sb-section-box">
           <div class="sb-section-title">
             <span>📘 Detailed Theory, Concepts &amp; NDA Exam Traps</span>
-            <div class="row" style="gap:6px;"><button class="ai-explain-btn" onclick="explainSmartBookTheory()">🤖 Bacche Jaise Samjhao</button><button class="chip-btn" id="sbSpeakBtn" onclick="speakSmartBookSummary()">🔊 Listen Summary</button><button class="chip-btn active-chip" onclick="startPodcastForChapter()">🎧 Auto-Read Formulas</button></div>
+            <div class="row" style="gap:6px;"><button class="chip-btn" id="sbSpeakBtn" onclick="speakSmartBookSummary()">🔊 Listen Summary</button><button class="chip-btn active-chip" onclick="startPodcastForChapter()">🎧 Auto-Read Formulas</button></div>
           </div>
           <div id="sbDetailTheory" class="sb-theory-text"></div>
         </div>
 
-        <div class="sb-section-box" style="border-color: rgba(168,85,247,0.42); background: linear-gradient(145deg, rgba(88,28,135,0.14), rgba(14,165,233,0.08));">
-          <div class="sb-section-title">
-            <span>⚡ AI Short Tricks &amp; Desi Memory Hacks (Tap to Learn)</span>
-            <button class="ai-explain-btn" onclick="openAiTrickFlashForSubject()">⚡ Rapid Trick Flash</button>
-          </div>
-          <div id="sbDetailTricks" class="trick-grid"></div>
-        </div>
-
         <div class="sb-section-box">
-          <div class="sb-section-title">
-            <span>📐 Key Formulas &amp; High-Yield Facts</span>
-            <span style="font-size:11.5px; color:var(--muted);">Har formula pe 🤖 Samjhao tap karein</span>
-          </div>
+          <div class="sb-section-title">📐 Key Formulas &amp; High-Yield Facts</div>
           <div id="sbDetailFormulas"></div>
         </div>
 
@@ -1483,7 +1378,6 @@
               <span id="dvDailyStatusBadge" class="badge badge-pyq">NEW WORD</span>
               <button class="chip-btn" id="dvDailyStarBtn" onclick="event.stopPropagation(); toggleVocabFavorite('daily')">☆ Star</button>
               <button class="chip-btn" onclick="event.stopPropagation(); speakCurrentVocab('daily')">🔊 Speak</button>
-              <button class="ai-explain-btn" onclick="event.stopPropagation(); explainCurrentVocab('daily')">🤖 Word Trick</button>
             </div>
             <div id="dvDailyWordText" style="font-size:25px; font-weight:900; letter-spacing:0.6px;">ABUNDANT</div>
             <div id="dvDailyRevealText" style="font-size:14.5px; margin-top:10px; color:var(--muted); line-height:1.6; width:100%;">👆 Tap card to see Word, Synonym &amp; Antonym Hindi + Example</div>
@@ -1516,7 +1410,6 @@
               <span id="dvBankBadge" class="badge badge-purple">#1 • BILINGUAL BANK</span>
               <button class="chip-btn" id="dvBankStarBtn" onclick="event.stopPropagation(); toggleVocabFavorite('bank')">☆ Star</button>
               <button class="chip-btn" onclick="event.stopPropagation(); speakCurrentVocab('bank')">🔊 Speak</button>
-              <button class="ai-explain-btn" onclick="event.stopPropagation(); explainCurrentVocab('bank')">🤖 Word Trick</button>
             </div>
             <div id="dvBankWordText" style="font-size:24px; font-weight:900;">ABANDON</div>
             <div id="dvBankRevealText" style="font-size:14.5px; margin-top:10px; color:var(--muted); line-height:1.6; width:100%;">👆 Tap card to reveal Hindi of Word, Synonym, Antonym &amp; Example</div>
@@ -1560,7 +1453,6 @@
             <div class="row" style="justify-content:center; gap:8px; margin-bottom:10px;">
               <span id="fcChapterBadge" class="badge badge-purple">Subject • Chapter</span>
               <button class="chip-btn" onclick="event.stopPropagation(); speakConceptCard()">🔊 Speak</button>
-              <button class="ai-explain-btn" onclick="event.stopPropagation(); explainCurrentConceptCard()">🤖 Samjhao</button>
             </div>
             <div id="fcMainText" style="font-size:16px; font-weight:700; line-height:1.6;">Tap to reveal Hindi concept</div>
             <div id="fcHintText" style="font-size:12px; color:var(--muted); margin-top:10px;">👆 Tap card to read Hindi Explanation</div>
@@ -1743,7 +1635,6 @@
           <div class="row" style="margin-bottom:8px; gap:6px;">
             <button class="chip-btn" id="mockReviewBtn" onclick="toggleMarkReview()">🚩 Mark Review</button>
             <button class="chip-btn" onclick="speakMockQuestion()">🔊 Read Q</button>
-            <button class="ai-explain-btn" onclick="explainActiveMockHint()">🤖 AI Hint (No Spoiler)</button>
             <button class="chip-btn" onclick="toggleScratchpad()">✏️ Rough Pad &amp; Calc</button>
           </div>
           <div id="scratchpadBox" class="scratchpad-box">
@@ -1850,7 +1741,6 @@
           <div style="background: rgba(2,6,23,0.35); padding: 16px; border-radius: 14px; border: 1px solid var(--border);">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px; flex-wrap:wrap;">
               <span id="subQuizTag" class="badge badge-inf">⚡ 999+ Engine</span>
-              <button class="ai-explain-btn" onclick="explainSubjectQuizHint()">🤖 AI Hint</button>
               <button class="chip-btn" onclick="loadNextSubjectQuizQuestion()">Next Fresh Q ➔</button>
             </div>
             <h3 id="subQuizQuestion" style="font-size: 16px; line-height: 1.55; margin-bottom: 14px; white-space: pre-line;">Loading...</h3>
@@ -2030,6 +1920,48 @@
           <button class="btn btn-green" style="flex:1;" onclick="saveNote()">💾 Save Note</button>
         </div>
         <div id="notesContainer"></div>
+      </div>
+
+
+      <div class="card">
+        <div class="card-title">
+          <span>📚 NDA Quick Reference &amp; Cheat-Sheet Vault</span>
+          <span class="badge badge-inf">Offline Ready</span>
+        </div>
+        <div class="row" style="gap:6px; margin-bottom:10px; flex-wrap:wrap;">
+          <button class="chip-btn active-chip" id="refTabRanks" onclick="switchRefVaultTab('ranks')">🎖️ Armed Forces Ranks</button>
+          <button class="chip-btn" id="refTabUnits" onclick="switchRefVaultTab('units')">⚡ SI Units &amp; Constants</button>
+          <button class="chip-btn" id="refTabChem" onclick="switchRefVaultTab('chem')">🧪 Formulas &amp; Alloys</button>
+          <button class="chip-btn" id="refTabPolity" onclick="switchRefVaultTab('polity')">🏛️ Polity Articles &amp; Schedules</button>
+        </div>
+        <input type="text" id="refVaultSearch" class="input-box" placeholder="🔍 Reference table mein search karein (e.g. Admiral, Joule, Brass, Article 32)..." oninput="renderRefVaultTable()">
+        <div id="refVaultTableContainer" class="ref-table-wrap"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>🎯 NDA Safe-Attempt &amp; Negative Marking Strategy Calculator</span>
+          <span class="badge badge-pyq">-1/3 Calibrated</span>
+        </div>
+        <div class="row" style="gap:10px; margin-bottom:10px; flex-wrap:wrap;">
+          <div style="flex:1; min-width:150px;">
+            <label style="font-size:12px; color:var(--muted); display:block; margin-bottom:4px;">Maths Attempts (/120):</label>
+            <input type="number" id="stratMathAtt" class="input-box" style="margin-bottom:0;" value="70" min="0" max="120" oninput="calcNdaStrategy()">
+          </div>
+          <div style="flex:1; min-width:150px;">
+            <label style="font-size:12px; color:var(--muted); display:block; margin-bottom:4px;">Maths Accuracy (%):</label>
+            <input type="number" id="stratMathAcc" class="input-box" style="margin-bottom:0;" value="75" min="0" max="100" oninput="calcNdaStrategy()">
+          </div>
+          <div style="flex:1; min-width:150px;">
+            <label style="font-size:12px; color:var(--muted); display:block; margin-bottom:4px;">GAT Attempts (/150):</label>
+            <input type="number" id="stratGatAtt" class="input-box" style="margin-bottom:0;" value="105" min="0" max="150" oninput="calcNdaStrategy()">
+          </div>
+          <div style="flex:1; min-width:150px;">
+            <label style="font-size:12px; color:var(--muted); display:block; margin-bottom:4px;">GAT Accuracy (%):</label>
+            <input type="number" id="stratGatAcc" class="input-box" style="margin-bottom:0;" value="78" min="0" max="100" oninput="calcNdaStrategy()">
+          </div>
+        </div>
+        <div id="stratOutputBox" class="strat-grid"></div>
       </div>
 
       <div class="card">
@@ -2491,7 +2423,15 @@
       { id: 'ca_cur_7', title: "Parliamentary Bills, Constitutional Amendments & Election Commission Reforms", titleHi: "संसद के प्रमुख विधेयक, संविधान संशोधन और निर्वाचन आयोग (Art 324) सुधार", summary: "Key updates on Lok Sabha & Rajya Sabha legislative procedures, Money Bills (Art 110), Women's Reservation (106th Amend), and ECI initiatives.", summaryHi: "लोकसभा व राज्यसभा की विधायी प्रक्रिया, धन विधेयक (अनुच्छेद 110), नारी शक्ति वंदन (106वां संशोधन) व चुनाव सुधार।", cat: "national", angle: "NDA GAT Polity: Art 110 Money Bill, Art 108 Joint Sitting, Art 324 ECI & Amendments", angleHi: "NDA राजव्यवस्था: धन विधेयक (110), संयुक्त बैठक (108), निर्वाचन आयोग (324) व संशोधन", date: "Curated NDA Capsule", source: "Sansad / PIB Polity", score: 91, url: "https://pib.gov.in" },
       { id: 'ca_cur_8', title: "RBI Monetary Policy, UPI Global Expansion & India's GDP Growth Outlook", titleHi: "RBI की मौद्रिक नीति, UPI का अंतर्राष्ट्रीय विस्तार और भारत की GDP वृद्धि", summary: "UPI expands to multiple international partner nations while RBI manages repo rate, inflation targeting, and sovereign green bonds.", summaryHi: "UPI कई देशों में शुरू हो चुका है और RBI रेपो रेट व मुद्रास्फीति नियंत्रण के माध्यम से अर्थव्यवस्था को स्थिर रखता है।", cat: "national", angle: "NDA GAT Economy & GK: RBI Functions, Monetary Policy Committee & Digital India", angleHi: "NDA अर्थव्यवस्था GK: RBI के कार्य, रेपो/रिवर्स रेपो रेट और डिजिटल इंडिया", date: "Curated NDA Capsule", source: "RBI / Economy Watch", score: 87, url: "https://www.rbi.org.in" },
       { id: 'ca_cur_9', title: "General Science Focus: Quantum Mission, Green Hydrogen & Biotechnology Advances", titleHi: "सामान्य विज्ञान (GS): राष्ट्रीय क्वांटम मिशन, ग्रीन हाइड्रोजन और बायोटेक्नोलॉजी प्रगति", summary: "India's National Quantum Mission, Green Hydrogen electrolysis, semiconductor fabs, and mRNA/vaccine R&D drive scientific self-reliance.", summaryHi: "राष्ट्रीय क्वांटम मिशन, ग्रीन हाइड्रोजन ईंधन, सेमीकंडक्टर और जैव-प्रौद्योगिकी भारत को विज्ञान में आत्मनिर्भर बना रहे हैं।", cat: "scitech", angle: "NDA GAT GS (Physics/Chem/Bio): Hydrogen Isotopes, Semiconductors & Vaccines", angleHi: "NDA सामान्य विज्ञान (GS): हाइड्रोजन ऊर्जा, अर्धचालक (Semiconductors) व टीके", date: "Curated NDA Capsule", source: "DST / Science Monitor", score: 89, url: "https://dst.gov.in" },
-      { id: 'ca_cur_10', title: "National Sports & Gallantry Honours: Param Vir Chakra, Khel Ratna & UNESCO Heritage", titleHi: "राष्ट्रीय खेल व वीरता पुरस्कार: परमवीर चक्र, खेल रत्न और UNESCO विश्व धरोहर", summary: "Review of Major Dhyan Chand Khel Ratna, Arjuna Awards, Bharat Ratna, Padma Awards, Wartime/Peacetime Gallantry Awards & Indian UNESCO sites.", summaryHi: "मेजर ध्यानचंद खेल रत्न, भारत रत्न, पद्म पुरस्कार, वीरता चक्र और भारत के UNESCO विश्व धरोहर स्थलों का संकलन।", cat: "awards", angle: "NDA GAT GK & Awards: Wartime (PVC) vs Peacetime (Ashoka Chakra) & UNESCO Sites", angleHi: "NDA GK व पुरस्कार: युद्धकालीन (PVC) बनाम शांतिकालीन (अशोक चक्र) सम्मान व UNESCO स्थल", date: "Curated NDA Capsule", source: "Sports & Honours", score: 88, url: "https://pib.gov.in" }
+      { id: 'ca_cur_10', title: "National Sports & Gallantry Honours: Param Vir Chakra, Khel Ratna & UNESCO Heritage", titleHi: "राष्ट्रीय खेल व वीरता पुरस्कार: परमवीर चक्र, खेल रत्न और UNESCO विश्व धरोहर", summary: "Review of Major Dhyan Chand Khel Ratna, Arjuna Awards, Bharat Ratna, Padma Awards, Wartime/Peacetime Gallantry Awards & Indian UNESCO sites.", summaryHi: "मेजर ध्यानचंद खेल रत्न, भारत रत्न, पद्म पुरस्कार, वीरता चक्र और भारत के UNESCO विश्व धरोहर स्थलों का संकलन।", cat: "awards", angle: "NDA GAT GK & Awards: Wartime (PVC) vs Peacetime (Ashoka Chakra) & UNESCO Sites", angleHi: "NDA GK व पुरस्कार: युद्धकालीन (PVC) बनाम शांतिकालीन (अशोक चक्र) सम्मान व UNESCO स्थल", date: "Curated NDA Capsule", source: "Sports & Honours", score: 88, url: "https://pib.gov.in" },
+      { id: 'ca_cur_11', title: "Indian Navy Inducts Stealth Frigates & Kalvari-Class Submarines (Project 75)", titleHi: "भारतीय नौसेना में स्टील्थ फ्रिगेट और कलवरी श्रेणी की पनडुब्बियों (प्रोजेक्ट 75) का समावेश", summary: "Project 17A Nilgiri-class stealth frigates and Scorpene-class submarines strengthen blue-water naval deterrence in the Indian Ocean Region.", summaryHi: "प्रोजेक्ट 17A नीलगिरी श्रेणी के स्टील्थ फ्रिगेट और कलवरी पनडुब्बियां हिंद महासागर में भारत की समुद्री सुरक्षा मजबूत कर रही हैं।", cat: "defence", angle: "NDA GAT Defence: Naval Commands (Mumbai, Visakhapatnam, Kochi) & Project 75 Submarines", angleHi: "NDA रक्षा GK: नौसेना कमान (मुंबई, विशाखापत्तनम, कोच्चि) व प्रोजेक्ट 75 पनडुब्बियां", date: "Curated NDA Capsule", source: "Indian Navy / MoD", score: 95, url: "https://www.indiannavy.nic.in" },
+      { id: 'ca_cur_12', title: "Border Roads Organisation (BRO) Strategic Tunnels: Sela Tunnel & Shinkun La", titleHi: "BRO की रणनीतिक सुरंगें: सेला टनल (अरुणाचल) और शिंकुन ला परियोजना", summary: "BRO's all-weather Sela Tunnel in Arunachal Pradesh and Atal Tunnel in Himachal Pradesh ensure rapid troop and artillery movement to forward areas.", summaryHi: "अरुणाचल में सेला टनल और हिमाचल में अटल टनल सीमावर्ती क्षेत्रों में सेना की हर मौसम में तेज आवाजाही सुनिश्चित करती हैं।", cat: "defence", angle: "NDA GAT Geography & Defence: Himalayan Passes (Sela, Zoji La, Rohtang, Nathu La, Lipulekh)", angleHi: "NDA भूगोल व रक्षा: प्रमुख हिमालयी दर्रे (सेला, जोजिला, रोहतांग, नाथुला, लिपुलेख)", date: "Curated NDA Capsule", source: "BRO / PIB", score: 93, url: "https://pib.gov.in" },
+      { id: 'ca_cur_13', title: "Ramsar Wetlands & Tiger Reserves Network Expands Across India", titleHi: "भारत में रामसर आर्द्रभूमि (Wetlands) और टाइगर रिजर्व नेटवर्क का विस्तार", summary: "India holds the largest network of Ramsar sites in Asia, alongside Project Tiger and Biosphere Reserves conserving biodiversity.", summaryHi: "भारत में एशिया का सबसे बड़ा रामसर साइट नेटवर्क है; प्रोजेक्ट टाइगर और बायोस्फीयर रिजर्व जैव विविधता संरक्षण करते हैं।", cat: "national", angle: "NDA GAT Geography & Environment: Ramsar Convention (1971), National Parks & Biosphere Reserves", angleHi: "NDA भूगोल व पर्यावरण: रामसर संधि (1971), राष्ट्रीय उद्यान व बायोस्फीयर रिजर्व", date: "Curated NDA Capsule", source: "MoEFCC / PIB", score: 90, url: "https://pib.gov.in" },
+      { id: 'ca_cur_14', title: "Aditya-L1 Solar Observatory & Chandrayaan-3 South Pole Scientific Findings", titleHi: "आदित्य-L1 सौर वेधशाला और चंद्रयान-3 के दक्षिणी ध्रुव से प्राप्त वैज्ञानिक निष्कर्ष", summary: "Aditya-L1 studies coronal mass ejections at Lagrange Point L1 (1.5 million km), while Chandrayaan-3's Pragyan confirmed sulphur near the lunar south pole.", summaryHi: "आदित्य-L1 लैग्रेंज पॉइंट L1 पर सूर्य का अध्ययन कर रहा है और चंद्रयान-3 ने चंद्रमा के दक्षिणी ध्रुव पर सल्फर की पुष्टि की।", cat: "scitech", angle: "NDA GAT Sci-Tech: Lagrange Points, Chandrayaan-3 (Shiv Shakti Point) & Propulsion", angleHi: "NDA विज्ञान: लैग्रेंज पॉइंट L1, चंद्रयान-3 (शिव शक्ति पॉइंट) व अंतरिक्ष विज्ञान", date: "Curated NDA Capsule", source: "ISRO", score: 94, url: "https://www.isro.gov.in" },
+      { id: 'ca_cur_15', title: "Chief of Defence Staff (CDS) & Integrated Theatre Commands Roadmap", titleHi: "चीफ ऑफ डिफेंस स्टाफ (CDS) और इंटीग्रेटेड थिएटर कमांड का रोडमैप", summary: "Department of Military Affairs (DMA) under CDS coordinates jointness across Army, Navy, and Air Force for integrated multi-domain warfare.", summaryHi: "CDS के अधीन सैन्य मामलों का विभाग (DMA) थल, जल और वायु सेना के बीच संयुक्त थिएटर कमांड समन्वय कर रहा है।", cat: "defence", angle: "NDA GAT & SSB: 4-Star General Ranks, DMA, Theatre Commands & Tri-Service Integration", angleHi: "NDA व SSB विशेष: 4-स्टार रैंक, DMA और त्रि-सेवा एकीकरण", date: "Curated NDA Capsule", source: "Ministry of Defence", score: 96, url: "https://mod.gov.in" },
+      { id: 'ca_cur_16', title: "Finance Commission, GST Council (Art 279A) & Cooperative Federalism", titleHi: "वित्त आयोग (Art 280), GST परिषद (Art 279A) और सहकारी संघवाद", summary: "The 16th Finance Commission recommends vertical and horizontal tax devolution between the Union and States under Article 280.", summaryHi: "16वां वित्त आयोग अनुच्छेद 280 के तहत केंद्र और राज्यों के बीच कर वितरण की सिफारिश करता है।", cat: "national", angle: "NDA GAT Polity: Art 280 Finance Commission, Art 279A GST Council (101st Amendment)", angleHi: "NDA राजव्यवस्था: अनुच्छेद 280 (वित्त आयोग) व 279A (GST परिषद - 101वां संशोधन)", date: "Curated NDA Capsule", source: "Finance Ministry / PIB", score: 89, url: "https://pib.gov.in" },
+      { id: 'ca_cur_17', title: "UN Peacekeeping Missions & India's Role in Global Maritime Chokepoints", titleHi: "UN शांति मिशन और वैश्विक समुद्री चोकपॉइंट्स में भारत की भूमिका", summary: "India remains among the top contributors to UN Peacekeeping Forces and conducts anti-piracy patrols in the Gulf of Aden and Red Sea.", summaryHi: "भारत UN शांति सेना में प्रमुख योगदानकर्ता है और अदन की खाड़ी व लाल सागर में समुद्री डकैती रोधी गश्त करता है।", cat: "international", angle: "NDA GAT Geo/IR: Strait of Hormuz, Bab-el-Mandeb, Malacca Strait & UN Organs", angleHi: "NDA अंतर्राष्ट्रीय: होर्मुज, बाब-अल-मंडेब, मलक्का जलडमरूमध्य व UN अंग", date: "Curated NDA Capsule", source: "MEA / UN", score: 91, url: "https://www.mea.gov.in" },
+      { id: 'ca_cur_18', title: "National Education Policy (NEP) & PM-SHRI / Skill India Youth Initiatives", titleHi: "राष्ट्रीय शिक्षा नीति (NEP) और युवा कौशल विकास पहल", summary: "5+3+3+4 curricular structure, multidisciplinary higher education, and NCC/Sainik School expansion nurture leadership among youth.", summaryHi: "5+3+3+4 शिक्षा प्रणाली और सैनिक स्कूल/NCC विस्तार युवाओं में अनुशासन व नेतृत्व विकसित कर रहे हैं।", cat: "awards", angle: "SSB GD/Interview Topic: Role of NEP, NCC & Youth in Nation Building", angleHi: "SSB विशेष: राष्ट्र निर्माण में NEP, NCC और युवाओं की भूमिका", date: "Curated NDA Capsule", source: "Ministry of Education", score: 86, url: "https://pib.gov.in" }
     ];
 
     const CA_NOISE_RX = /\b(bollywood|box office|bigg boss|tv serial|horoscope|astrology|gossip|celebrity|divorce|trailer|actress|actor|fashion week|recipe|astro)\b/i;
@@ -2900,7 +2840,6 @@
             ${hiBlock}
             <div class="ca-angle-box">🎯 <b>${escapeHTML(angleDisplay)}</b></div>
             <div class="row" style="gap:6px; margin-top:8px;">
-              <button class="ai-explain-btn" onclick="explainCaItem('${it.id}')">🤖 Simple Samjhao</button>
               <button class="chip-btn" onclick="speakCaItem('${it.id}')">🔊 Listen</button>
               <button class="chip-btn ${isSaved ? 'active-chip' : ''}" onclick="toggleCaBookmark('${it.id}')">${isSaved ? '⭐ Saved Vault' : '☆ Save Vault'}</button>
               <button class="chip-btn" onclick="saveCaToNotes('${it.id}')">📝 Add to Notes</button>
@@ -3608,7 +3547,6 @@
           <div class="row" style="justify-content:space-between; cursor:pointer; gap:8px;" onclick="toggleRuleDetail(${r.id})">
             <div style="font-size:14px; font-weight:800; color:var(--primary); flex:1;">Rule ${r.id}: ${escapeHTML(r.title)}</div>
             <div class="row" style="gap:5px;">
-              <button class="ai-explain-btn" onclick="event.stopPropagation(); explainRuleById(${r.id})">🤖 Easy Trick</button>
               <button class="chip-btn" style="padding:3px 8px; font-size:11.5px;" onclick="event.stopPropagation(); speakRuleById(${r.id})">🔊</button>
               <span class="chip-btn" style="padding:3px 8px; font-size:11.5px;">Details ▾</span>
             </div>
@@ -4726,6 +4664,39 @@
           { q: "Q3. Cloze test mein blank ke turant baad 'to' ya 'from' ho to kya check karein?", a: "Fixed Preposition collocation (e.g. abstain from, senior to)." },
           { q: "Q4. Comprehension mein 'Title of the passage' kaise chunte hain?", a: "Jo option poore passage ke central idea ko cover kare (na too narrow, na too broad)." }
         ] }
+,
+      { id: "gat_def_1", cls: "GAT", sub: "Geography", ch: 5, title: "Indian Armed Forces: Ranks, Commands & Training Academies", topicKey: "geography",
+        theory: "NDA GAT aur SSB Interview dono mein Indian Armed Forces ke Ranks, Commands aur Academies par regular questions aate hain.\n• Supreme Commander: President of India. Operational Head of Tri-Services coordination: Chief of Defence Staff (CDS, 4-Star).\n• Army Commands (7): Northern (Udhampur), Western (Chandimandir), South-Western (Jaipur), Southern (Pune), Central (Lucknow), Eastern (Kolkata), ARTRAC (Shimla).\n• Navy Commands (3): Western (Mumbai), Eastern (Visakhapatnam), Southern (Kochi — Training Command).\n• Air Force Commands (7): Western (New Delhi), South-Western (Gandhinagar), Central (Prayagraj), Eastern (Shillong), Southern (Thiruvananthapuram), Maintenance (Nagpur), Training (Bengaluru).\n• Key Academies: NDA (Khadakwasla, Pune), IMA (Dehradun), OTA (Chennai & Gaya), INA (Ezhimala, Kerala), AFA (Dundigal, Hyderabad).",
+        formulas: ["Army Equivalent Ranks: Lt → Capt → Maj → Lt Col → Col → Brig → Maj Gen → Lt Gen → Gen", "Navy Equivalent Ranks: Sub Lt → Lt → Lt Cdr → Cdr → Capt → Cmde → Rear Adm → Vice Adm → Adm", "IAF Equivalent Ranks: Flying Offr → Flt Lt → Sqn Ldr → Wg Cdr → Gp Capt → Air Cmde → AVM → Air Marshal → ACM", "5-Star Honorary Ranks: Field Marshal (Sam Manekshaw, K.M. Cariappa), Marshal of IAF (Arjan Singh)"],
+        qas: [
+          { q: "Q1. Army ke 'Colonel' ke equivalent Navy aur Air Force mein kaun-sa rank hota hai?", a: "Navy: Captain | Air Force: Group Captain." },
+          { q: "Q2. Indian Naval Academy (INA) aur Central Air Command ka headquarters kahan hai?", a: "INA = Ezhimala (Kerala); Central Air Command = Prayagraj (UP)." },
+          { q: "Q3. Army Training Command (ARTRAC) ka headquarters kahan sthit hai?", a: "Shimla (Himachal Pradesh)." }
+        ] },
+      { id: "gat_def_2", cls: "GAT", sub: "Geography", ch: 6, title: "Missiles (IGMDP), Aircraft, Submarines & Military Exercises", topicKey: "geography",
+        theory: "DRDO ke IGMDP (Integrated Guided Missile Development Programme — Dr. APJ Abdul Kalam) aur Bharat ke indigenous defence platforms NDA ke liye most important hain.\n• PATNA Mnemonic (IGMDP): Prithvi (Surface-to-Surface), Agni (Ballistic IRBM/ICBM), Trishul (Short-range SAM), Nag (Anti-Tank Fire-and-Forget), Akash (Medium-range SAM).\n• BrahMos: Supersonic Cruise Missile (Mach 2.8–3.0), India + Russia joint venture (Brahmaputra + Moskva).\n• Fighter Jets & Helicopters: LCA Tejas (HAL), Rafale (Dassault, France), Sukhoi Su-30MKI (Russia), LCH Prachand & ALH Dhruv (HAL).\n• Naval Assets: INS Vikrant (1st Indigenous Aircraft Carrier), INS Vikramaditya, INS Arihant (Nuclear Ballistic Submarine SSBN), Kalvari-class (Scorpene).",
+        formulas: ["Exercises (USA): Yudh Abhyas, Vajra Prahar, Malabar (QUAD), Cope India", "Exercises (France): Shakti (Army), Varuna (Navy), Garuda (Air Force)", "Exercises (Russia / UK / Japan): Indra (Russia), Ajeya Warrior & Konkan (UK), Dharma Guardian & JIMEX (Japan)", "Pinaka = Multi-Barrel Rocket Launcher | S-400 Triumf = Air Defence System (Russia)"],
+        qas: [
+          { q: "Q1. 'Nag' kis prakar ki missile hai?", a: "Third-generation Fire-and-Forget Anti-Tank Guided Missile (ATGM); helicopter version: Helina/Dhruvastra." },
+          { q: "Q2. 'Garuda Shakti' aur 'Shakti' exercises kin deshon ke saath hoti hain?", a: "Garuda Shakti = Indonesia; Shakti (aur Varuna/Garuda) = France." },
+          { q: "Q3. Bharat ka pehla Indigenous Aircraft Carrier kaun-sa hai?", a: "INS Vikrant (built at Cochin Shipyard Limited)." }
+        ] },
+      { id: "gat_gk_1", cls: "GAT", sub: "Polity", ch: 5, title: "Important Constitutional Amendments, Schedules & Writs", topicKey: "polity",
+        theory: "Indian Constitution ke Amendments aur 12 Schedules par har NDA paper mein 2–3 direct MCQs aate hain.\n• Key Amendments: 1st (1951, 9th Schedule), 7th (1956, States Reorganisation), 42nd (1976, 'Mini Constitution' — Socialist, Secular, Integrity + Fundamental Duties Art 51A), 44th (1978, Right to Property moved from FR to Art 300A; Art 20 & 21 non-suspendable), 52nd (1985, Anti-Defection 10th Schedule), 61st (1989, Voting age 21→18), 73rd & 74th (1992, Panchayati Raj 11th & Municipalities 12th Schedule), 86th (2002, Art 21A Right to Education), 101st (GST), 106th (Nari Shakti Vandan Women's Reservation).\n• 5 Writs (Art 32 SC / Art 226 HC): Habeas Corpus (To have the body), Mandamus (We command), Prohibition (Stay order to lower court), Certiorari (Quash order / certify records), Quo Warranto (By what authority).",
+        formulas: ["12 Schedules Trick (TEARS OF OLD PM): 1.Territory 2.Emoluments 3.Affirmation 4.Rajya Sabha 5.Scheduled Areas 6.Other Tribal(ATM²) 7.Federal Lists 8.Official Languages(22) 9.Land Reforms 10.Defection 11.Panchayat 12.Municipality", "Money Bill = Art 110 (Only Lok Sabha, Rajya Sabha max 14 days) | Joint Sitting = Art 108", "Emergency Provisions: National (Art 352), President's Rule (Art 356), Financial (Art 360)"],
+        qas: [
+          { q: "Q1. Kis Amendment se Voting Age 21 se 18 saal ki gayi?", a: "61st Constitutional Amendment Act, 1989." },
+          { q: "Q2. 6th Schedule mein kaun-se 4 North-East states aate hain?", a: "Assam, Meghalaya, Tripura, Mizoram (Manipur is NOT included)." },
+          { q: "Q3. Kisi illegal detention ke khilaf kaun-si Writ jaari hoti hai?", a: "Habeas Corpus ('To have the body of')." }
+        ] },
+      { id: "gat_gk_2", cls: "GAT", sub: "History", ch: 5, title: "Important Indian Battles, Treaties, Revolts & Books/Authors", topicKey: "history",
+        theory: "Modern & Medieval History ke Battles, Treaties aur Freedom Struggle Books par NDA GAT mein direct match-the-following questions aate hain.\n• Decisive Battles: 1st Tarain (1191, Prithviraj won), 2nd Tarain (1192, Ghori won), 1st Panipat (1526, Babur vs Ibrahim Lodi), Khanwa (1527, Babur vs Rana Sanga), Haldighati (1576, Akbar vs Maharana Pratap), Plassey (1757, Clive vs Siraj-ud-Daulah), 3rd Panipat (1761, Abdali vs Marathas), Buxar (1764, Hector Munro vs Triple Alliance → Treaty of Allahabad 1765).\n• Socio-Religious Reforms: Brahmo Samaj (Raja Ram Mohan Roy, 1828), Arya Samaj (Dayanand Saraswati, 1875 — 'Back to the Vedas'), Ramakrishna Mission (Vivekananda, 1897), Satyashodhak Samaj (Jyotiba Phule, 1873).\n• Iconic Books & Newspapers: Kesari & Maratha (Tilak), Young India & Harijan (Gandhi), Hind Swaraj (Gandhi), Discovery of India (Nehru), Poverty and Un-British Rule in India (Dadabhai Naoroji), Anandamath (Bankim Chandra Chattopadhyay — Vande Mataram).",
+        formulas: ["Gandhian Satyagraha Order: Champaran (1917) → Ahmedabad Mill (1918) → Kheda (1918) → Rowlatt/Jallianwala (1919) → Non-Cooperation (1920)", "INC Key Presidents: 1885 W.C. Bonnerjee | 1907 Surat Split (Rash Behari Ghosh) | 1916 Lucknow (A.C. Mazumdar) | 1924 Belgaum (Gandhi) | 1925 Kanpur (Sarojini Naidu) | 1929 Lahore (Nehru) | 1938 Haripura (S.C. Bose)"],
+        qas: [
+          { q: "Q1. 'Poverty and Un-British Rule in India' (Drain of Wealth theory) kisne likhi?", a: "Dadabhai Naoroji (Grand Old Man of India)." },
+          { q: "Q2. 1764 ke Battle of Buxar ke baad kaun-si Treaty sign hui?", a: "Treaty of Allahabad (1765) — British ko Diwani rights (Bengal, Bihar, Orissa) mile." },
+          { q: "Q3. Satyashodhak Samaj ki sthapana 1873 mein kisne ki?", a: "Jyotirao (Jyotiba) Phule (book: Gulamgiri)." }
+        ] }
     ];
 
     let currentSmartBookChId = appData.lastSmartBookId || '11_m_1';
@@ -4756,6 +4727,7 @@
     }
 
     function renderSmartBookList() {
+      renderSubjectMasteryGrid();
       syncSmartBookBoxesWithFilter();
       const grid = document.getElementById('sbChapterGrid');
       if (!grid) return;
@@ -4826,9 +4798,8 @@
 
       document.getElementById('sbDetailTitle').textContent = `${ch.ch}. ${ch.title}`;
       document.getElementById('sbDetailTheory').textContent = ch.theory;
-      renderSmartBookTricks(ch);
-      document.getElementById('sbDetailFormulas').innerHTML = ch.formulas.map((f, idx) => `<div class="sb-formula-item" style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;"><div style="flex:1; min-width:200px;"><b>F${idx + 1}.</b> ${escapeHTML(f)}</div><button class="ai-explain-btn" onclick="explainSmartBookFormula(${idx})">🤖 Samjhao</button></div>`).join('');
-      document.getElementById('sbDetailQAs').innerHTML = ch.qas.map((item, idx) => `<div class="sb-qa-card"><div class="row" style="justify-content:space-between; align-items:flex-start; gap:8px;"><div class="sb-qa-q" style="flex:1;">${escapeHTML(item.q)}</div><button class="ai-explain-btn" onclick="explainSmartBookQA(${idx})">🤖 Step-by-Step</button></div><div class="sb-qa-a"><b>Solution:</b> ${escapeHTML(item.a)}</div></div>`).join('');
+      document.getElementById('sbDetailFormulas').innerHTML = ch.formulas.map((f, idx) => `<div class="sb-formula-item"><b>F${idx + 1}.</b> ${escapeHTML(f)}</div>`).join('');
+      document.getElementById('sbDetailQAs').innerHTML = ch.qas.map(item => `<div class="sb-qa-card"><div class="sb-qa-q">${escapeHTML(item.q)}</div><div class="sb-qa-a"><b>Solution:</b> ${escapeHTML(item.a)}</div></div>`).join('');
       renderSmartBookIntel(ch);
       document.getElementById('sbPersonalNoteInput').value = (appData.smartBookNotes || {})[ch.id] || '';
       updateSmartBookActionButtons();
@@ -5417,7 +5388,7 @@
         reviewHtml += `<div style="margin-bottom:10px; padding:10px; background:rgba(15,23,42,0.55); border-radius:8px; border-left:3px solid ${color};">
           <div><b>Q${idx + 1}:</b> ${escapeHTML(qObj.q)}</div>
           <div style="color:${color}; margin-top:3px;">Your Ans: ${escapeHTML(chosenLabel)} | Correct: ${escapeHTML(ansLabel)}</div>
-          <div style="color:var(--muted); font-size:12px; margin-top:2px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;"><span>💡 ${escapeHTML(qObj.exp)}</span><button class="ai-explain-btn" onclick="explainLastMockReview(${idx})">🤖 Bacche Jaise Samjhao</button></div>
+          <div style="color:var(--muted); font-size:12px; margin-top:2px;">💡 ${escapeHTML(qObj.exp)}</div>
         </div>`;
       });
       const total = currentMockQuestions.length, accuracy = total > 0 ? Math.round((correct / total) * 100) : 0;
@@ -5431,7 +5402,6 @@
         `<span class="badge badge-inf" style="margin:4px 0;">${readiness}</span><br>` +
         `Correct: <span style="color:var(--accent);">${correct}</span> | Wrong: <span style="color:var(--danger);">${wrong}</span> | Skipped: ${skipped} | Accuracy: <b>${accuracy}%</b><br>` +
         `Time: <b>${Math.floor(mockElapsedSec / 60)}m ${mockElapsedSec % 60}s</b> • Earned: <b>+${earnedXp} XP</b>`;
-      window.lastMockReviewItems = currentMockQuestions.map((q, i) => ({ qObj: q, chosen: userMockAnswers[i] }));
       document.getElementById('mockReviewList').innerHTML = reviewHtml;
       currentMockQuestions = [];
     }
@@ -5477,10 +5447,10 @@
       document.getElementById(`subOptBtn_${correctIdx}`).classList.add('opt-correct');
       if (chosenIdx === correctIdx) {
         subQuizCorrect += 1; appData.quizStreak += 1; comboCount += 1; updateComboUI(); const pts = 10 * getComboMultiplier(); appData.quizScore += pts; playSfx('correct'); if (comboCount % 5 === 0) launchConfetti(); recordTopicAttempt(currentSubQuizItem.sub, true, currentSubQuizItem); recordDailyProgress(10);
-        fb.style.background = 'rgba(16, 185, 129, 0.18)'; fb.style.color = '#34d399'; fb.innerHTML = `🎉 <b>Sahi Jawab! (+10 XP)</b><br>${escapeHTML(currentSubQuizItem.exp)}<div style="margin-top:6px;"><button class="ai-explain-btn" onclick="explainSubjectQuizFull()">🤖 Bacche Jaise Samjhao</button></div>`;
+        fb.style.background = 'rgba(16, 185, 129, 0.18)'; fb.style.color = '#34d399'; fb.innerHTML = `🎉 <b>Sahi Jawab! (+10 XP)</b><br>${escapeHTML(currentSubQuizItem.exp)}`;
       } else {
         document.getElementById(`subOptBtn_${chosenIdx}`).classList.add('opt-wrong'); appData.quizStreak = 0; comboCount = 0; updateComboUI(); playSfx('wrong'); recordTopicAttempt(currentSubQuizItem.sub, false, currentSubQuizItem);
-        fb.style.background = 'rgba(244, 63, 94, 0.18)'; fb.style.color = '#fb7185'; fb.innerHTML = `❌ <b>Galat!</b> Sahi: <b>(${String.fromCharCode(65 + correctIdx)}) ${escapeHTML(currentSubQuizItem.opts[correctIdx])}</b>.<br>${escapeHTML(currentSubQuizItem.exp)}<div style="margin-top:6px;"><button class="ai-explain-btn" onclick="explainSubjectQuizFull()">🤖 Bacche Jaise Samjhao</button></div>`;
+        fb.style.background = 'rgba(244, 63, 94, 0.18)'; fb.style.color = '#fb7185'; fb.innerHTML = `❌ <b>Galat!</b> Sahi: <b>(${String.fromCharCode(65 + correctIdx)}) ${escapeHTML(currentSubQuizItem.opts[correctIdx])}</b>.<br>${escapeHTML(currentSubQuizItem.exp)}`;
       }
       document.getElementById('subQuizStats').innerText = `Solved: ${subQuizSolved} | Accuracy: ${Math.round((subQuizCorrect / subQuizSolved) * 100)}%`; syncData();
     }
@@ -5732,14 +5702,16 @@
         title: "📐 NDA Maths Cracker + Quadratic Solver",
         solver: "quad",
         sections: [
-          { h: "Super-Fast NDA Shortcuts", items: ["Sum of roots = -b/a, Product = c/a; Discriminant D = b² - 4ac", "sin²θ + cos²θ = 1; 1 + tan²θ = sec²θ; sin(2θ) = 2tanθ/(1+tan²θ)", "∫₀^(π/2) sinⁿx / (sinⁿx + cosⁿx) dx = π/4 (King Property!)", "|adj(A)| = |A|^(n-1); A(adj A) = |A|I; (AB)⁻¹ = B⁻¹A⁻¹"] }
+          { h: "Super-Fast NDA Shortcuts", items: ["Sum of roots = -b/a, Product = c/a; Discriminant D = b² - 4ac", "sin²θ + cos²θ = 1; 1 + tan²θ = sec²θ; sin(2θ) = 2tanθ/(1+tan²θ)", "∫₀^(π/2) sinⁿx / (sinⁿx + cosⁿx) dx = π/4 (King Property!)", "|adj(A)| = |A|^(n-1); A(adj A) = |A|I; (AB)⁻¹ = B⁻¹A⁻¹"] },
+          { h: "Coordinate, 3D & Probability High-Yield", items: ["Distance of (x₁,y₁) from ax+by+c=0 is |ax₁+by₁+c|/√(a²+b²)", "Direction Cosines: l² + m² + n² = 1; sin²α + sin²β + sin²γ = 2", "Conic Eccentricity: Circle e=0, Ellipse 0<e<1, Parabola e=1, Hyperbola e>1", "Mode = 3·Median - 2·Mean | Variance ×k² on scaling by k"] }
         ]
       },
       'physics': {
         title: "🚀 NDA Physics Cracker + Projectile Lab",
         solver: "physics",
         sections: [
-          { h: "Must-Remember Formula Sheet", items: ["Projectile: T = 2u sinθ / g, H = u²sin²θ / (2g), R = u²sin(2θ) / g", "Max Range at θ = 45°; Same range for θ and (90° - θ)", "Mirror Formula: 1/f = 1/v + 1/u; Lens Formula: 1/f = 1/v - 1/u", "Escape Velocity from Earth = 11.2 km/s; g_moon = g/6"] }
+          { h: "Must-Remember Formula Sheet", items: ["Projectile: T = 2u sinθ / g, H = u²sin²θ / (2g), R = u²sin(2θ) / g", "Max Range at θ = 45°; Same range for θ and (90° - θ)", "Mirror Formula: 1/f = 1/v + 1/u; Lens Formula: 1/f = 1/v - 1/u", "Escape Velocity from Earth = 11.2 km/s; g_moon = g/6"] },
+          { h: "SI Units & Constants (Direct NDA MCQs)", items: ["Force: Newton | Work/Energy: Joule | Power: Watt | Pressure: Pascal", "Charge: Coulomb | Resistance: Ohm | Magnetic Flux: Weber | Flux Density: Tesla", "Frequency: Hertz | Lens Power: Dioptre (100/f cm) | Luminous Intensity: Candela", "Speed of Light c = 3×10⁸ m/s | 1 Light Year = 9.46×10¹⁵ m | 1 Parsec = 3.26 ly"] }
         ]
       },
       'chembio': {
@@ -5752,7 +5724,8 @@
       'gk': {
         title: "🏛️ Polity, History & Geography Cracker",
         sections: [
-          { h: "Indian Polity & Defence", items: ["Art 14 (Equality), Art 17 (Untouchability), Art 21 (Life), Art 32 (Heart & Soul)", "Money Bill: Art 110 (Lok Sabha Speaker certifies) | Finance Commission: Art 280", "Joint Military Exercises: Yudh Abhyas (USA), Shakti/Varuna/Garuda (France), Indra (Russia)"] }
+          { h: "Indian Polity & Constitution", items: ["Art 14 (Equality), Art 17 (Untouchability), Art 21 (Life), Art 32 (Heart & Soul)", "Money Bill: Art 110 (Lok Sabha Speaker certifies) | Finance Commission: Art 280", "Emergency: Art 352 (National), Art 356 (President's Rule), Art 360 (Financial)", "Schedules (TEARS OF OLD PM): 6th = ATM² (Assam, Tripura, Meghalaya, Mizoram)"] },
+          { h: "Armed Forces & Exercises", items: ["Joint Military Exercises: Yudh Abhyas (USA), Shakti/Varuna/Garuda (France), Indra (Russia)", "7 Army Commands, 3 Navy Commands (Mumbai, Vizag, Kochi), 7 IAF Commands", "IGMDP Missiles (PATNA): Prithvi, Agni, Trishul, Nag, Akash | INS Vikrant (IAC-1)"] }
         ]
       },
       'english': {
@@ -5822,12 +5795,41 @@
       { word: "DEFEAT", ex: "Every defeat teaches lessons that fuel future success." },
       { word: "RISK", ex: "Calculated risk-taking leads to breakthrough achievements." },
       { word: "PRESSURE", ex: "Staying calm under pressure sharpens decision making." },
-      { word: "COUNTRY", ex: "Serving the country with honour is the highest privilege." }
+      { word: "COUNTRY", ex: "Serving the country with honour is the highest privilege." },
+      { word: "INITIATIVE", ex: "Taking timely initiative resolves problems before they escalate." },
+      { word: "CONFIDENCE", ex: "Thorough preparation builds unshakeable self-confidence." },
+      { word: "SACRIFICE", ex: "Personal comfort is secondary when duty demands sacrifice." },
+      { word: "DETERMINATION", ex: "Firm determination turns obstacles into stepping stones." },
+      { word: "LOYALTY", ex: "Mutual loyalty binds soldiers together in tough missions." },
+      { word: "ALERTNESS", ex: "Constant alertness prevents surprises during patrol." },
+      { word: "COOPERATION", ex: "Smooth cooperation ensures success in joint operations." },
+      { word: "FAILURE", ex: "Analyzing failure objectively guarantees stronger comeback." },
+      { word: "FRIEND", ex: "A true friend offers honest feedback and steady support." },
+      { word: "TIME", ex: "Managing time wisely maximizes daily productivity." },
+      { word: "FEAR", ex: "Facing fear directly diminishes its power over the mind." },
+      { word: "DUTY", ex: "Performing duty sincerely brings inner satisfaction." },
+      { word: "ADAPT", ex: "Soldiers quickly adapt to harsh terrain and weather." },
+      { word: "OBSTACLE", ex: "Every obstacle tests creativity and grit." },
+      { word: "VICTORY", ex: "Sustained effort and unity lead to decisive victory." },
+      { word: "SYMPATHY", ex: "Practical sympathy motivates action to help those in need." },
+      { word: "SPEED", ex: "Speed paired with accuracy wins competitive exams." },
+      { word: "TRUTH", ex: "Speaking the truth upholds integrity in uniform." },
+      { word: "ANGER", ex: "Channeling anger into focused energy prevents hasty errors." },
+      { word: "GOAL", ex: "A clear goal keeps daily effort aligned and purposeful." }
     ];
     const SRT_LIST = [
       { q: "While travelling in a train for your SSB interview, you notice smoke coming out of the adjacent coach. What will you do?", a: "Pull the emergency chain safely, alert the TTE/guard, help evacuate passengers calmly, use the coach fire extinguisher if safe, and ensure everyone is accounted for." },
       { q: "Your team captain falls ill one hour before an inter-college football final. As vice-captain, what will you do?", a: "Ensure he gets prompt medical aid, step up as acting captain, reorganize the team strategy, motivate players, and lead the match with full energy." },
-      { q: "You find a wallet with ₹5,000 cash and an ID card near the NDA exam centre 15 minutes before reporting time. What will you do?", a: "Hand it over immediately to the exam centre security/police desk with a receipt or contact the owner via ID, and report to the exam hall on time." }
+      { q: "You find a wallet with ₹5,000 cash and an ID card near the NDA exam centre 15 minutes before reporting time. What will you do?", a: "Hand it over immediately to the exam centre security/police desk with a receipt or contact the owner via ID, and report to the exam hall on time." },
+      { q: "During a group trek in the hills, one of your friends twists his ankle 4 km away from the base camp and it is getting dark. What will you do?", a: "Give first aid (immobilize ankle with bandage/splint), calm the group, craft an improvised stretcher/support with teammates, inform base camp by phone/signal, and escort him safely together." },
+      { q: "You notice your hostel roommate cheating in an internal test just before NDA exams. What will you do?", a: "Do not create a scene in class; talk to him privately afterwards, explain how integrity and real practice matter for NDA/SSB, and offer to help him revise weak topics." },
+      { q: "A sudden flood cuts off road access to your village while an elderly neighbour needs urgent insulin medicine. What will you do?", a: "Coordinate with local youth/volunteers, contact disaster helpline/PHC by phone, use a safe alternate elevated route or boat with life jackets if needed, and deliver the medicine." },
+      { q: "You are appointed leader of a college cultural fest, and two key coordinators refuse to work together due to a personal ego clash. What will you do?", a: "Meet both individually, listen to their concerns, divide clear non-overlapping responsibilities aligned with their strengths, and unite them around the event's shared success." },
+      { q: "While cycling home late evening, you see an injured motorcyclist on a quiet road and no one else is around. What will you do?", a: "Ensure road safety (turn on hazard/torch), check consciousness, call 108/112 ambulance, stop bleeding with clean cloth, and wait until medical help or police arrives." },
+      { q: "Your parents want you to join a local coaching institute, but you believe self-study with structured mock tests suits you better. What will you do?", a: "Respectfully present a concrete 90-day study & mock test schedule with measurable score targets, take a 1-month trial, and prove progress through results." },
+      { q: "Two days before your SSB, you catch a mild viral fever. What will you do?", a: "Consult a doctor immediately, take prescribed medication, rest and hydrate well, pack light warm clothes, and attend SSB with calm determination." },
+      { q: "During a group discussion in SSB, one candidate keeps interrupting everyone and dominates the floor. What will you do?", a: "Stay calm, wait for a brief pause, acknowledge his point concisely, bring quieter members into the discussion, and steer the group back to a structured conclusion." },
+      { q: "You accidentally damage a library reference book needed by other students tomorrow. What will you do?", a: "Inform the librarian honestly right away, pay for repair/replacement as per rules, and share scanned/photocopied notes of the needed pages with classmates." }
     ];
     let watIdx = 0, watTimer = null, watSec = 15, srtIdx = 0;
     function openSsbModal() {
@@ -5977,7 +5979,27 @@
       { q: "[NDA PYQ] If the roots of x² - px + q = 0 are consecutive integers, then p² - 4q equals:", opts: ["0", "1", "2", "4"], ans: 1, exp: "|α - β| = 1 ⇒ √(p² - 4q) = 1 ⇒ p² - 4q = 1.", cat: "maths", sub: "maths_algebra", tag: "📜 NDA PYQ" },
       { q: "[NDA PYQ] Synonym of 'METICULOUS' asked in NDA English:", opts: ["Careless", "Fastidious / Thorough", "Reckless", "Hasty"], ans: 1, exp: "Meticulous means showing great attention to detail (thorough).", cat: "gat", sub: "eng_vocab", tag: "📜 NDA PYQ" },
       { q: "[NDA PYQ] Escape velocity on the surface of the Earth is approximately:", opts: ["7.9 km/s", "9.8 km/s", "11.2 km/s", "15.4 km/s"], ans: 2, exp: "v_e = √(2gR) ≈ 11.2 km/s.", cat: "gat", sub: "sci_physics", tag: "📜 NDA PYQ" },
-      { q: "[NDA PYQ] Who presided over the 1929 Lahore Session of INC where 'Purna Swaraj' was declared?", opts: ["Mahatma Gandhi", "Jawaharlal Nehru", "Subhas Chandra Bose", "Sardar Patel"], ans: 1, exp: "Jawaharlal Nehru presided over the historic 1929 Lahore Session.", cat: "gat", sub: "gk_polity_hist", tag: "📜 NDA PYQ" }
+      { q: "[NDA PYQ] Who presided over the 1929 Lahore Session of INC where 'Purna Swaraj' was declared?", opts: ["Mahatma Gandhi", "Jawaharlal Nehru", "Subhas Chandra Bose", "Sardar Patel"], ans: 1, exp: "Jawaharlal Nehru presided over the historic 1929 Lahore Session.", cat: "gat", sub: "gk_polity_hist", tag: "📜 NDA PYQ" },
+      { q: "[NDA PYQ] What is the value of i¹⁰ + i²⁰ + i³⁰ + i⁴⁰?", opts: ["0", "1", "-1", "2"], ans: 0, exp: "i¹⁰ = -1, i²⁰ = 1, i³⁰ = -1, i⁴⁰ = 1. Sum = -1 + 1 - 1 + 1 = 0.", cat: "maths", sub: "maths_algebra", tag: "📜 NDA PYQ" },
+      { q: "[NDA PYQ] The number of diagonals in a regular decagon (10-sided polygon) is:", opts: ["25", "35", "45", "55"], ans: 1, exp: "Diagonals = n(n-3)/2 = 10×7/2 = 35.", cat: "maths", sub: "maths_prob_pnc", tag: "📜 NDA PYQ" },
+      { q: "[NDA PYQ] What is the maximum value of 3 sin x + 4 cos x + 5?", opts: ["8", "10", "12", "7"], ans: 1, exp: "Max of 3sin x + 4cos x = √(3² + 4²) = 5. Total max = 5 + 5 = 10.", cat: "maths", sub: "maths_trig_vec", tag: "📜 NDA PYQ" },
+      { q: "[NDA PYQ] If sin⁻¹x + sin⁻¹y = π/2, then cos⁻¹x + cos⁻¹y equals:", opts: ["π/4", "π/2", "π", "0"], ans: 1, exp: "Since sin⁻¹θ + cos⁻¹θ = π/2, (π/2 - cos⁻¹x) + (π/2 - cos⁻¹y) = π/2 ⇒ cos⁻¹x + cos⁻¹y = π/2.", cat: "maths", sub: "maths_trig_vec", tag: "📜 NDA PYQ" },
+      { q: "[NDA PYQ] The eccentricity of the hyperbola x²/9 - y²/16 = 1 is:", opts: ["5/4", "5/3", "4/3", "3/5"], ans: 1, exp: "e = √(1 + b²/a²) = √(1 + 16/9) = √(25/9) = 5/3.", cat: "maths", sub: "maths_algebra", tag: "📜 NDA PYQ" },
+      { q: "[NDA PYQ] If Mean = 20 and Median = 22, then Mode using empirical formula is:", opts: ["24", "26", "28", "18"], ans: 1, exp: "Mode = 3·Median - 2·Mean = 3(22) - 2(20) = 66 - 40 = 26.", cat: "maths", sub: "maths_prob_pnc", tag: "📜 NDA PYQ" },
+      { q: "[NDA PYQ] Which mirror is used as a rear-view mirror in vehicles?", opts: ["Concave mirror", "Plane mirror", "Convex mirror", "Parabolic mirror"], ans: 2, exp: "Convex mirror always forms a virtual, erect, and diminished image with a wider field of view.", cat: "gat", sub: "sci_physics", tag: "📜 NDA PYQ" },
+      { q: "[NDA PYQ] Two resistors of 4 Ω and 12 Ω are connected in parallel. Their equivalent resistance is:", opts: ["16 Ω", "8 Ω", "3 Ω", "48 Ω"], ans: 2, exp: "R_eq = (4 × 12) / (4 + 12) = 48 / 16 = 3 Ω.", cat: "gat", sub: "sci_physics", tag: "📜 NDA PYQ" },
+      { q: "[NDA PYQ] Which atmospheric layer contains the Ozone layer that absorbs UV rays?", opts: ["Troposphere", "Stratosphere", "Mesosphere", "Thermosphere"], ans: 1, exp: "Stratosphere (15–50 km) houses the Ozone layer and is ideal for jet aircraft.", cat: "gat", sub: "gk_geo_def", tag: "📜 NDA PYQ" },
+      { q: "[NDA PYQ] Brass is an alloy of:", opts: ["Copper and Tin", "Copper and Zinc", "Lead and Tin", "Iron and Chromium"], ans: 1, exp: "Brass = Copper (Cu) + Zinc (Zn); Bronze = Copper (Cu) + Tin (Sn).", cat: "gat", sub: "sci_chem_bio", tag: "📜 NDA PYQ" },
+      { q: "[NDA PYQ] Which Vitamin is essential for blood clotting?", opts: ["Vitamin A", "Vitamin C", "Vitamin D", "Vitamin K"], ans: 3, exp: "Vitamin K (Phylloquinone) helps synthesize prothrombin required for blood clotting.", cat: "gat", sub: "sci_chem_bio", tag: "📜 NDA PYQ" },
+      { q: "[NDA PYQ] The 42nd Constitutional Amendment Act (1976) added which three words to the Preamble?", opts: ["Democratic, Republic, Liberty", "Socialist, Secular, Integrity", "Justice, Equality, Fraternity", "Sovereign, Secular, Federal"], ans: 1, exp: "42nd Amendment (Mini Constitution) added Socialist, Secular, and Integrity.", cat: "gat", sub: "gk_polity_hist", tag: "📜 NDA PYQ" },
+      { q: "[NDA PYQ] Which Indian river crosses the Tropic of Cancer twice?", opts: ["Narmada", "Mahi", "Tapti", "Chambal"], ans: 1, exp: "Mahi river originates in MP, flows into Rajasthan, and enters Gujarat, cutting Tropic of Cancer twice.", cat: "gat", sub: "gk_geo_def", tag: "📜 NDA PYQ" },
+      { q: "[NDA PYQ] Where is the headquarters of the Central Air Command of the Indian Air Force located?", opts: ["New Delhi", "Bengaluru", "Prayagraj", "Nagpur"], ans: 2, exp: "IAF Central Air Command HQ is at Prayagraj (UP); Training Command is at Bengaluru.", cat: "gat", sub: "gk_geo_def", tag: "📜 NDA PYQ" },
+      { q: "[NDA PYQ] Who founded the 'Satyashodhak Samaj' in 1873?", opts: ["Swami Vivekananda", "Jyotiba Phule", "Dayanand Saraswati", "Raja Ram Mohan Roy"], ans: 1, exp: "Jyotirao Phule founded Satyashodhak Samaj in Pune in 1873.", cat: "gat", sub: "gk_polity_hist", tag: "📜 NDA PYQ" },
+      { q: "[NDA PYQ] Spotting Error: 'Neither of the two brothers ____ present at the ceremony.'", opts: ["were", "are", "was", "have been"], ans: 2, exp: "'Neither of' + plural noun always takes a singular verb ('was').", cat: "gat", sub: "eng_grammar", tag: "📜 NDA PYQ" },
+      { q: "[NDA PYQ] Antonym of 'EPHEMERAL' asked in NDA English:", opts: ["Transient", "Perpetual / Eternal", "Fleeting", "Brief"], ans: 1, exp: "Ephemeral means short-lived/transient; its opposite is Perpetual/Eternal.", cat: "gat", sub: "eng_vocab", tag: "📜 NDA PYQ" },
+      { q: "[NDA PYQ] SI unit of Magnetic Flux is:", opts: ["Tesla", "Weber", "Henry", "Gauss"], ans: 1, exp: "Magnetic Flux = Weber (Wb); Magnetic Field Density = Tesla (Wb/m²); Inductance = Henry.", cat: "gat", sub: "sci_physics", tag: "📜 NDA PYQ" },
+      { q: "[NDA PYQ] Which cell organelle is known as the 'Suicidal Bag' of the cell?", opts: ["Mitochondria", "Golgi Apparatus", "Lysosome", "Ribosome"], ans: 2, exp: "Lysosomes contain hydrolytic digestive enzymes that can digest worn-out cell parts.", cat: "gat", sub: "sci_chem_bio", tag: "📜 NDA PYQ" },
+      { q: "[NDA PYQ] Under which Article can the President of India declare a Financial Emergency?", opts: ["Article 352", "Article 356", "Article 360", "Article 368"], ans: 2, exp: "Art 352 = National Emergency, Art 356 = President's Rule, Art 360 = Financial Emergency.", cat: "gat", sub: "gk_polity_hist", tag: "📜 NDA PYQ" }
     ];
     function startPyqFullPaper() {
       const yr = document.getElementById('pyqYearSelect').value;
@@ -6363,733 +6385,156 @@
     }
 
 
-    // ================= AI ULTRA PRO: SHORT TRICKS & BACCHE JAISE SAMJHAO ENGINE =================
-    let aiExplainDepth = 'kid';
-    let lastAiSpeechText = '';
-    let lastAiContext = null;
-    let trickFlashIdx = 0;
-    let trickFlashList = [];
-    window.lastMockReviewItems = [];
+    // ================= KNOWLEDGE PRO: MASTERY TRACKER, REFERENCE VAULT & STRATEGY CALC =================
+    function renderSubjectMasteryGrid() {
+      const box = document.getElementById('sbSubjectMasteryGrid');
+      if (!box) return;
+      const readSet = new Set(appData.smartBookRead || []);
+      const subjects = ['Maths', 'Physics', 'Chemistry', 'Biology', 'Polity', 'History', 'Geography', 'English'];
+      box.innerHTML = subjects.map(sub => {
+        const list = smartBookChapters.filter(c => c.sub === sub);
+        const done = list.filter(c => readSet.has(c.id)).length;
+        const pct = list.length ? Math.round((done / list.length) * 100) : 0;
+        return `
+          <div class="mastery-card" onclick="selectSmartBookBox('all', '${sub}', null)">
+            <div class="row" style="justify-content:space-between; font-size:12px; font-weight:800;">
+              <span>${escapeHTML(sub)}</span>
+              <span style="color:var(--primary);">${done}/${list.length} (${pct}%)</span>
+            </div>
+            <div class="mastery-bar-bg"><div class="mastery-bar-fill" style="width:${pct}%;"></div></div>
+          </div>`;
+      }).join('');
+    }
 
-    const AI_TRICK_BANK = {
-      maths_algebra: [
-        { title: "Sets Subset 2ⁿ Shortcut", tag: "⚡ 3-Sec Trick",
-          kid: "Socho tumhare paas n toys hain. Har toy ke liye 2 choice hain — bag mein rakho ya chhodo! Isliye total combinations 2×2×... = 2ⁿ hote hain.",
-          trick: "Total Subsets = 2ⁿ | Proper = 2ⁿ - 1 (khud ko hatao) | Non-empty Proper = 2ⁿ - 2 (khud + empty φ dono hatao).",
-          steps: "1) Elements count karo (n). 2) 2ⁿ nikalo. 3) Sawal dhyan se padho: 'Proper' bole to -1, 'Non-empty proper' bole to -2.",
-          trap: "NDA mein aksar 'Non-empty proper subsets' puchta hai aur bacche 2ⁿ - 1 tick kar dete hain!" },
-        { title: "Quadratic Sum & Product (α, β)", tag: "🎯 Root Hack",
-          kid: "ax² + bx + c = 0 ko ek tarazu samjho. Roots ka sum (-b/a) minus ke saath aata hai aur product (c/a) seedha plus ke saath!",
-          trick: "α + β = -b/a, αβ = c/a. Agar a + b + c = 0 dikh jaye, to ek root pakka x = 1 aur doosra c/a hoga!",
-          steps: "1) Pehle check karo a+b+c = 0 hai kya? 2) Nahi to α+β aur αβ likho. 3) Symmetrical expressions mein α²+β² = (α+β)² - 2αβ lagao.",
-          trap: "Minus sign bhoolna! Sum mein hamesha '-b/a' hota hai, '+b/a' nahi." },
-        { title: "Complex Number iⁿ & ω³ Cycle", tag: "🌀 4-Step Cycle",
-          kid: "i (iota) ek ghadi ki tarah hai jo har 4 kadam baad wapas 1 pe aa jati hai! Aur ω (omega) 3 kadam pe ghumta hai.",
-          trick: "iⁿ nikalne ke liye n ko 4 se divide karo, jo remainder bache wahi power rakho (i⁰=1, i¹=i, i²=-1, i³=-i). 4 lagatar i powers ka sum = 0!",
-          steps: "1) Power ke last 2 digits ko 4 se divide karo. 2) Remainder 0→1, 1→i, 2→-1, 3→-i. 3) 1 + ω + ω² = 0 aur ω³ = 1 yaad rakho.",
-          trap: "√(-4) × √(-9) ko √36 = +6 mat likhna! Pehle 2i × 3i = 6i² = -6 hota hai." },
-        { title: "AP / GP Smart Value Putting", tag: "🚀 NDA Secret",
-          kid: "Jab question mein general a, b, c AP ya GP mein diye hon, to unki jagah sabse chhote numbers (1, 2, 3 ya 1, 2, 4) daal do!",
-          trick: "AP ke liye a=1, b=2, c=3 aur GP ke liye a=1, b=2, c=4 rakh kar options check karo — 10 second mein answer!",
-          steps: "1) Condition dekho (AP/GP/HP). 2) Simple numbers put karo (zero division avoid karte hue). 3) Jo option match kare wahi sahi!",
-          trap: "Aisi values mat lena jisse kisi option ka denominator 0 ban jaye." }
-      ],
-      maths_trig: [
-        { title: "ASTC Quadrant Rule (Add Sugar To Coffee)", tag: "☕ Golden Rule",
-          kid: "4 kamre (Quadrants) hain. Pehle kamre mein Sab positive (All), doosre mein Sin (Sugar), teesre mein Tan (To), chauthe mein Cos (Coffee)!",
-          trick: "Q1: All+ | Q2: Sin/Cosec+ | Q3: Tan/Cot+ | Q4: Cos/Sec+. 90°/270° pe function badalta hai (sin↔cos), 180°/360° pe same rehta hai!",
-          steps: "1) Angle ko 90°×k ± θ mein todo. 2) Quadrant check karke + ya - lagao. 3) Odd multiple of 90° ho to function flip karo.",
-          trap: "Sign hamesha PURANE function ke quadrant se dekhte hain, naye wale se nahi!" },
-        { title: "Height & Distance 30°-45°-60° Ratio", tag: "📐 No-Formula Hack",
-          kid: "30°, 45°, 60° ke triangles mein sides ka ratio fix hota hai — bilkul ready-made pizza slices ki tarah!",
-          trick: "30° ke samne = 1, 60° ke samne = √3, 90° = 2. Aur 45°-45°-90° mein 1 : 1 : √2. Distance = h(cot α - cot β).",
-          steps: "1) Triangle draw karo. 2) 45° dekho to height = base turant barabar kar do. 3) 30° aur 60° ek saath aayein to d = (2h/√3) ya h(√3 - 1/√3) lagao.",
-          trap: "Angle of elevation aur depression alternate interior angles se hamesha equal hote hain." },
-        { title: "Max & Min Value of a·sinθ + b·cosθ", tag: "📊 2-Sec Formula",
-          kid: "sin aur cos dono ek saath rassi kheench rahe hain, to unki maximum taqat Pythagoras ki tarah √(a² + b²) hoti hai!",
-          trick: "a·sinθ + b·cosθ ki Max value = +√(a²+b²) aur Min value = -√(a²+b²). Agar +c bhi hai to bas +c jod do!",
-          steps: "1) a aur b pehchano. 2) √(a² + b²) nikalo. 3) Extra constant c ko end mein add/subtract karo.",
-          trap: "sin²θ + cosec²θ ki minimum value 2 hoti hai (AM ≥ GM se), 0 nahi!" }
-      ],
-      maths_calc: [
-        { title: "Limits L'Hôpital Rocket Trick", tag: "🚀 Exam Saver",
-          kid: "Jab 0/0 ya ∞/∞ bane to samjho fraction atak gaya hai. Upar wale ko alag differentiate karo aur neeche wale ko alag — rasta khul jayega!",
-          trick: "0/0 ya ∞/∞ form dikhte hi Numerator aur Denominator ka alag-alag derivative (f'(x)/g'(x)) lo aur limit put karo!",
-          steps: "1) Pehle x ki value put karke check karo 0/0 hai ya nahi. 2) Agar hai, to upar-neeche d/dx karo. 3) Jab tak 0/0 na hate, repeat karo.",
-          trap: "Quotient rule (u/v) mat lagana! L'Hôpital mein upar aur neeche ALAG differentiate karte hain." },
-        { title: "Integration By Parts — ILATE Order", tag: "🧩 Priority Hack",
-          kid: "Do functions multiply ho rahe hain to kaun pehle (u) banega? ILATE ki line mein jo pehle aaye wo VIP (First Function) hai!",
-          trick: "I (Inverse) > L (Log) > A (Algebraic) > T (Trig) > E (Exponential). Formula: ∫u·v dx = u∫v - ∫(u'∫v).",
-          steps: "1) ILATE se u aur v chuno. 2) Agar ∫eˣ[f(x)+f'(x)]dx dikhe to direct answer = eˣ·f(x) + C!",
-          trap: "ln(x) ka integration karne ke liye usko 1 × ln(x) maan ke ILATE lagate hain (ans: x ln x - x)." },
-        { title: "Definite Integral King Property", tag: "👑 King Rule",
-          kid: "Limit 0 se a tak ho aur x tang kare, to x ko (a - x) se badal do. Dono ko jodne par mushkil cheez kat jati hai!",
-          trick: "∫₀ᵃ f(x)dx = ∫₀ᵃ f(a-x)dx. Agar f(x)/(f(x)+f(a-x)) form ho, to bina solve kiye direct answer = (Upper - Lower) / 2!",
-          steps: "1) Limits check karo (a to b). 2) x → a+b-x rakh ke dekho. 3) Original + New = 2I karke (b-a)/2 answer nikalo.",
-          trap: "Odd function (-a se +a) ho to direct 0 hota hai — pehle f(-x) = -f(x) zaroor check karo!" }
-      ],
-      maths_coord: [
-        { title: "Conic Sections Eccentricity (e) Code", tag: "🎯 1-Line Recall",
-          kid: "e (eccentricity) batata hai shape kitna pichka hua hai: e=0 matlab ekdum gol Circle, e=1 matlab Parabola!",
-          trick: "e = 0 → Circle | 0 < e < 1 → Ellipse | e = 1 → Parabola | e > 1 → Hyperbola | e = √2 → Rectangular Hyperbola.",
-          steps: "1) General 2nd degree eq mein h² - ab check karo: <0 Ellipse, =0 Parabola, >0 Hyperbola. 2) Circle ke liye a=b aur h=0.",
-          trap: "Ellipse mein b² = a²(1 - e²) hota hai, jabki Hyperbola mein b² = a²(e² - 1)!" },
-        { title: "3D & Vectors Direction Cosines", tag: "🧭 Unit Vector Hack",
-          kid: "3D space mein kisi teer (vector) ki disha l, m, n batate hain. Inke squares ka sum hamesha 1 (100%) hota hai!",
-          trick: "l² + m² + n² = 1 (cos²α + cos²β + cos²γ = 1), aur sin²α + sin²β + sin²γ = 2!",
-          steps: "1) Direction Ratios (a,b,c) ko √(a²+b²+c²) se divide karke Direction Cosines (l,m,n) banao. 2) Perpendicular ke liye a·b = 0, Parallel ke liye a×b = 0.",
-          trap: "sin²α + sin²β + sin²γ = 2 hota hai, 1 nahi — NDA ka favourite trap hai!" }
-      ],
-      maths_stats: [
-        { title: "Mean-Median-Mode Empirical Formula", tag: "📊 NDA Classic",
-          kid: "Yaad rakhne ka code: '3 Medians mein se 2 Mean ghatao, Mode pao!'",
-          trick: "Mode = 3·Median - 2·Mean. Aur agar har number mein +k karein to Mean/Median/Mode +k badhte hain, par SD/Variance nahi badalta!",
-          steps: "1) Mean = Σx/n, Median = middle sorted value. 2) Scale change (×k) se SD ×|k| hota hai aur Variance ×k².",
-          trap: "Origin change (+k/-k) se Standard Deviation aur Variance ZERO change hote hain!" },
-        { title: "Probability P(A∪B) & Odds Hack", tag: "🎲 Fast Solver",
-          kid: "Agar kisi kaam ke hone ke chance p hain, to na hone ke (1 - p). 'Kam se kam ek' bole to 1 mein se 'koi nahi' ghata do!",
-          trick: "P(at least one) = 1 - P(none). Independent events: P(A∩B) = P(A)×P(B). Conditional: P(A|B) = P(A∩B)/P(B).",
-          steps: "1) 'At least one' dekhte hi 1 - P(all fail) lagao. 2) Mutually exclusive mein P(A∩B) = 0 hota hai.",
-          trap: "Mutually exclusive aur Independent ek nahi hote! Independent mein P(A∩B) = P(A)P(B) ≠ 0." }
-      ],
-      physics: [
-        { title: "Dimension & Percentage Error Power Trick", tag: "⚡ 3-Sec Math",
-          kid: "Formula mein jo power upar likhi hai, wo percentage error mein aage aakar multiply ho jati hai — chaahe neeche divide mein hi kyun na ho!",
-          trick: "Agar Z = Aᵖ Bᑫ / Cʳ hai, to % Error in Z = p(%A) + q(%B) + r(%C). Errors hamesha ADD hote hain, kabhi ghatate nahi!",
-          steps: "1) Powers ko aage lao. 2) Sabhi terms ke beech PLUS (+) lagao. 3) Multiply karke total % nikalo.",
-          trap: "Denominator wali power ko minus mat kar dena! Error hamesha judta hai." },
-        { title: "Optics: Mirror & Lens Sign Rule", tag: "🔭 No-Confusion",
-          kid: "Light hamesha Left se aati hai (aapki book ki tarah). Left ki har doori Minus (-), Right ki Plus (+), Upar ki Plus (+), Neeche ki Minus (-)!",
-          trick: "u hamesha (-). Concave mirror/lens ki f = (-), Convex ki f = (+). Real image = Inverted (ultaa), Virtual = Erect (seedha).",
-          steps: "1) Mirror: 1/f = 1/v + 1/u | Lens: 1/f = 1/v - 1/u. 2) Power P = 100/f(cm) Dioptre.",
-          trap: "Mirror formula mein '+' aur Lens formula mein '-' hota hai — ulta mat karna!" },
-        { title: "Electricity Series vs Parallel + Power", tag: "💡 Bulb Hack",
-          kid: "Series mein sab ek hi pipe se pani peete hain (Current I same), Parallel mein sabko same pressure milta hai (Voltage V same)!",
-          trick: "Series: R_eq = R₁+R₂ (I same, V∝R). Parallel: 1/R_eq = 1/R₁+1/R₂ (V same, I∝1/R). Power P = V²/R = I²R.",
-          steps: "1) Equal n resistors parallel mein: R/n. 2) Wire ko kheench kar n guna lamba karne par R → n²R ho jata hai!",
-          trap: "Wire stretch karne par R ∝ L² hota hai, sirf L nahi!" }
-      ],
-      chemistry: [
-        { title: "Redox — OIL RIG Mnemonic", tag: "🧪 Never Forget",
-          kid: "Samundar mein OIL RIG yaad rakho: Oxidation Is Loss (of electrons), Reduction Is Gain (of electrons)!",
-          trick: "OIL = Oxidation Is Loss (e⁻) / O₂ add / H₂ remove. RIG = Reduction Is Gain (e⁻) / H₂ add / O₂ remove. Oxidizing agent khud reduce hota hai!",
-          steps: "1) Oxidation number nikalo. 2) Number badha = Oxidation. 3) Number ghata = Reduction.",
-          trap: "Jiska Oxidation hota hai, wahi REDUCING AGENT hota hai (ulta naam!)." },
-        { title: "Alloys & Metallurgy Desi Code", tag: "⚙️ 100% NDA Ques",
-          kid: "Pital (Brass) = 'Pita Ji' (Ta = Taamba/Cu + Ji = Jasta/Zn). Kansa (Bronze) = Cu + Tin (Sn)!",
-          trick: "Brass = Cu+Zn | Bronze = Cu+Sn | Solder = Pb+Sn | Stainless Steel = Fe+Cr+Ni+C | German Silver = Cu+Zn+Ni (0% Silver!).",
-          steps: "1) German Silver mein Silver (Ag) 0% hota hai — ye trap har saal aata hai. 2) Amalgam mein hamesha Mercury (Hg) hota hai.",
-          trap: "German Silver option mein 'Ag (Silver)' dekh kar tick mat kar dena!" }
-      ],
-      biology: [
-        { title: "Vitamins & Diseases — 'Rath Ek Trophy'", tag: "💊 Super Mnemonic",
-          kid: "A, B, C, D, E, K ke scientific names ek line mein: 'Rath Ek Trophy' (Retinol, Thiamine, Ascorbic, Calciferol, Tocopherol, Phylloquinone)!",
-          trick: "A(Retinol→Night Blindness), B1(Thiamine→Beri-Beri), C(Ascorbic→Scurvy), D(Calciferol→Rickets), E(Tocopherol→Sterility), K(Phylloquinone→Clotting fail).",
-          steps: "1) Water-soluble = B & C (body mein store nahi hote). 2) Fat-soluble = K, E, D, A ('KEDA').",
-          trap: "Vitamin C garm karne par nast ho jata hai aur doodh mein Vitamin C nahi hota!" },
-        { title: "Cell Organelles Nicknames", tag: "🧬 Instant Marks",
-          kid: "Cell ko ek factory samjho: Nucleus = Boss, Mitochondria = Bijli Ghar, Ribosome = Protein Machine, Lysosome = Safai/Suicide Bag!",
-          trick: "Powerhouse = Mitochondria | Kitchen = Chloroplast | Suicide Bag = Lysosome | Traffic Police = Golgi Body | Protein Factory = Ribosome.",
-          steps: "1) Plant cell mein Cell Wall + Plastid extra hote hain. 2) Mitochondria aur Chloroplast ka apna khud ka DNA hota hai.",
-          trap: "Prokaryotes (Bacteria) mein Nucleus membrane aur Mitochondria nahi hote!" }
-      ],
-      polity: [
-        { title: "12 Schedules — 'TEARS OF OLD PM'", tag: "📜 12/12 Yaad!",
-          kid: "Samvidhan ki 12 Anusuchiyan yaad karne ka magic word: T-E-A-R-S O-F O-L-D P-M!",
-          trick: "1.T(Territory) 2.E(Emoluments/Salary) 3.A(Affirmation/Oath) 4.R(Rajya Sabha seats) 5.S(Scheduled Areas) 6.O(Other Tribal: Assam,Meghalaya,Tripura,Mizoram) 7.F(Federal Lists) 8.O(Official Languages-22) 9.L(Land Reforms) 10.D(Defection-52nd) 11.P(Panchayat-73rd) 12.M(Municipality-74th).",
-          steps: "1) Word ke har letter se Schedule number match karo. 2) 6th Schedule ke 4 states = ATM² (Assam, Tripura, Meghalaya, Mizoram).",
-          trap: "6th Schedule mein Manipur nahi hai! ATM² = Assam, Tripura, Meghalaya, Mizoram." },
-        { title: "Fundamental Rights & Writs (Art 14-32)", tag: "⚖️ Officer Level",
-          kid: "Art 32 ko Ambedkar ji ne 'Samvidhan ki Aatma' kaha — agar aapka haq chhina to seedha Supreme Court ja sakte ho!",
-          trick: "Art 14(Equality), 17(Untouchability End), 19(6 Freedoms), 21(Life & Liberty), 21A(Education 6-14 yrs), 32(SC Writs), 226(HC Writs).",
-          steps: "1) 5 Writs: Habeas Corpus (sharir pesh karo), Mandamus (kaam karo), Prohibition (ruko), Certiorari (paper bhejo), Quo Warranto (kis haq se?).",
-          trap: "Emergency mein bhi Article 20 aur 21 kabhi suspend nahi hote!" }
-      ],
-      history: [
-        { title: "Mughal Emperors — 'BHAJSA'", tag: "👑 Order Trick",
-          kid: "Mughal badshahon ka order yaad rakhne ke liye 'BHAJSA' (Bhaji-Sabzi) bol do!",
-          trick: "B(Babur 1526) → H(Humayun) → A(Akbar) → J(Jahangir) → S(Shah Jahan) → A(Aurangzeb 1707).",
-          steps: "1) Panipat Battles: 1526 (Babur), 1556 (Akbar), 1761 (Ahmad Shah Abdali vs Marathas).",
-          trap: "3rd Battle of Panipat (1761) Mughals ne nahi, Marathas vs Abdali ne ladi thi!" },
-        { title: "Gandhian Era Quick Timeline", tag: "🇮🇳 1915–1947",
-          kid: "Gandhi ji 1915 mein aaye, phir 'Cake Khaya' (Champaran 1917, Ahmedabad 1918, Kheda 1918)!",
-          trick: "1915 Return → 1917 Champaran (Indigo) → 1919 Jallianwala/Rowlatt → 1920 Non-Cooperation → 1930 Dandi March → 1942 Quit India ('Do or Die').",
-          steps: "1) Round Table Conferences: 1930, 1931 (Gandhi ji sirf 2nd mein gaye), 1932. 2) Poona Pact = 1932.",
-          trap: "Gandhi ji ne sirf EK baar INC President bane — 1924 Belgaum Session!" }
-      ],
-      geography: [
-        { title: "Atmosphere Layers — 'Trust Me In The Exam'", tag: "🌍 Top-to-Bottom",
-          kid: "Dharti se upar space tak 5 parde (layers) hain: Trust Me In The Exam!",
-          trick: "1.Troposphere (Mausam/Baarish) → 2.Stratosphere (Ozone + Aeroplane) → 3.Mesosphere (Sabse Thandi + Meteors) → 4.Thermosphere/Ionosphere (Radio waves) → 5.Exosphere.",
-          steps: "1) Neeche se upar order yaad rakho. 2) Ozone layer Stratosphere mein hoti hai.",
-          trap: "Aeroplane Troposphere ke upar Stratosphere mein udte hain kyunki wahan badal/toofan nahi hote!" },
-        { title: "Indian Rivers: East vs West Flowing", tag: "🌊 Map Hack",
-          kid: "Zyadatar badi nadiyan Bay of Bengal (East) mein girti hain, par kuch bagawat karke Arabian Sea (West) mein jati hain — 'NAMASTE'!",
-          trick: "West-flowing (Arabian Sea, Estuary banati hain): Narmada, Mahi, Sabarmati, Tapti, Luni. East-flowing (Delta): Ganga, Mahanadi, Godavari, Krishna, Kaveri.",
-          steps: "1) Narmada aur Tapti Rift Valley mein behti hain. 2) Mahi river Tropic of Cancer ko 2 baar kaat-ti hai!",
-          trap: "Narmada aur Tapti Delta nahi, ESTUARY banati hain!" }
-      ],
-      english: [
-        { title: "Prepositions IN / ON / AT Pyramid", tag: "🔺 Visual Hack",
-          kid: "Ek ulta triangle socho: Upar bada area (IN = saal, mahina, bada shehar), beech mein (ON = din, date, surface), neeche ekdum point (AT = exact time, chhoti jagah)!",
-          trick: "IN = Year/Month/Country (in 2026, in May) | ON = Day/Date (on Monday, on 15th Aug) | AT = Exact Time/Point (at 5 PM, at the door).",
-          steps: "1) Time ya Place ka size dekho. 2) Specific clock time = AT, Calendar Day = ON, Month/Year = IN.",
-          trap: "'Discuss', 'Enter', 'Comprise', 'Order' ke baad koi preposition nahi lagta (e.g. 'discuss about' GALAT hai)!" },
-        { title: "Golden Subject-Verb Trick (Either-Or / As well as)", tag: "✍️ Error Spotter",
-          kid: "Jab 2 log 'as well as' ya 'with' se jude hon to Pehle wale ki chalti hai; jab 'Either-Or / Neither-Nor' se jude hon to Paas wale (2nd) ki chalti hai!",
-          trick: "With / Along with / As well as → Verb matches 1st Subject. Neither-Nor / Either-Or / Not only-But also → Verb matches NEAREST Subject.",
-          steps: "1) Connector word pehchano. 2) 'Each/Every/Everyone/None of' ke baad verb hamesha SINGULAR aati hai.",
-          trap: "'One of the boys IS' hota hai, 'ARE' nahi!" }
-      ]
+    const REF_VAULT_DATA = {
+      ranks: {
+        headers: ['Level', 'Indian Army', 'Indian Navy', 'Indian Air Force'],
+        rows: [
+          ['O-1', 'Lieutenant', 'Sub Lieutenant', 'Flying Officer'],
+          ['O-2', 'Captain', 'Lieutenant', 'Flight Lieutenant'],
+          ['O-3', 'Major', 'Lieutenant Commander', 'Squadron Leader'],
+          ['O-4', 'Lieutenant Colonel', 'Commander', 'Wing Commander'],
+          ['O-5', 'Colonel', 'Captain', 'Group Captain'],
+          ['O-6', 'Brigadier', 'Commodore', 'Air Commodore'],
+          ['O-7', 'Major General', 'Rear Admiral', 'Air Vice Marshal'],
+          ['O-8', 'Lieutenant General', 'Vice Admiral', 'Air Marshal'],
+          ['O-9 (4-Star)', 'General (COAS)', 'Admiral (CNS)', 'Air Chief Marshal (CAS)'],
+          ['Commands', '7 Commands (Udhampur, Chandimandir, Jaipur, Pune, Lucknow, Kolkata, Shimla)', '3 Commands (Mumbai, Visakhapatnam, Kochi)', '7 Commands (Delhi, Gandhinagar, Prayagraj, Shillong, TVM, Nagpur, Bengaluru)']
+        ]
+      },
+      units: {
+        headers: ['Quantity', 'SI Unit', 'Symbol / Value / Note'],
+        rows: [
+          ['Force', 'Newton', 'N (kg·m/s²) | 1 N = 10⁵ dyne'],
+          ['Work / Energy / Heat', 'Joule', 'J (N·m) | 1 Cal = 4.184 J | 1 kWh = 3.6×10⁶ J'],
+          ['Power', 'Watt', 'W (J/s) | 1 Horsepower = 746 W'],
+          ['Pressure / Stress', 'Pascal', 'Pa (N/m²) | 1 atm = 1.013×10⁵ Pa'],
+          ['Electric Charge / Current', 'Coulomb / Ampere', 'C / A (1 A = 1 C/s)'],
+          ['Potential / Resistance', 'Volt / Ohm', 'V / Ω (V = I·R)'],
+          ['Magnetic Flux / Density', 'Weber / Tesla', 'Wb / T (1 T = 1 Wb/m² = 10⁴ Gauss)'],
+          ['Inductance / Capacitance', 'Henry / Farad', 'H / F'],
+          ['Lens Power / Radioactivity', 'Dioptre / Becquerel', 'D = 1/f(m) | Activity: Bq (1 Ci = 3.7×10¹⁰ Bq)'],
+          ['Astronomical Distance', 'Light Year / Parsec', '1 ly = 9.46×10¹⁵ m | 1 Parsec = 3.26 ly']
+        ]
+      },
+      chem: {
+        headers: ['Name / Alloy / Ore', 'Composition / Formula', 'Key NDA Exam Fact'],
+        rows: [
+          ['Brass (Pital)', 'Cu + Zn (70% + 30%)', 'Most frequently asked alloy in NDA'],
+          ['Bronze (Kansa)', 'Cu + Sn (Tin)', 'Used in statues, medals & bearings'],
+          ['Solder', 'Pb (Lead) + Sn (Tin)', 'Low melting point, used in electrical joints'],
+          ['Stainless Steel', 'Fe + Cr + Ni + C', 'Chromium prevents rusting'],
+          ['German Silver', 'Cu + Zn + Ni', 'Contains 0% Silver (Ag)!'],
+          ['Aqua Regia', '3 HCl + 1 HNO₃', 'Dissolves noble metals (Gold, Platinum)'],
+          ['Baking / Washing Soda', 'NaHCO₃ / Na₂CO₃·10H₂O', 'Baking = Sodium Bicarbonate'],
+          ['Plaster of Paris / Gypsum', 'CaSO₄·½H₂O / CaSO₄·2H₂O', 'POP sets hard on adding water'],
+          ['Bleaching Powder / Slaked Lime', 'CaOCl₂ / Ca(OH)₂', 'Quicklime = CaO'],
+          ['Bauxite / Haematite / Galena', 'Al₂O₃·2H₂O / Fe₂O₃ / PbS', 'Chief ores of Al, Fe, and Pb respectively']
+        ]
+      },
+      polity: {
+        headers: ['Article / Schedule / Amend', 'Subject', 'Must-Know Detail'],
+        rows: [
+          ['Art 14 – 18', 'Right to Equality', 'Art 17: Abolition of Untouchability | Art 18: Titles'],
+          ['Art 19 – 22', 'Right to Freedom', 'Art 21: Life & Liberty | Art 21A: Education (6–14 yrs)'],
+          ['Art 32 & 226', 'Constitutional Remedies', '5 Writs: Habeas Corpus, Mandamus, Prohibition, Certiorari, Quo Warranto'],
+          ['Art 51A', 'Fundamental Duties', '11 Duties (Part IVA) added by 42nd Amend (Swaran Singh Committee)'],
+          ['Art 108 & 110', 'Joint Sitting & Money Bill', 'Joint Sitting presided by Lok Sabha Speaker; Money Bill = Art 110'],
+          ['Art 280 & 324', 'Finance Comm. & ECI', 'Art 280 = Finance Commission | Art 324 = Election Commission'],
+          ['Art 352, 356, 360', 'Emergency Provisions', 'National, President’s Rule, Financial Emergency'],
+          ['42nd & 44th Amend', '1976 & 1978', '42nd = Mini Constitution; 44th = Art 20/21 non-suspendable'],
+          ['73rd & 74th Amend', 'Local Governance (1992)', '11th Schedule = Panchayats (29 items); 12th = Municipalities (18 items)'],
+          ['6th & 10th Schedule', 'Tribal Areas & Defection', '6th = Assam, Meghalaya, Tripura, Mizoram | 10th = Anti-Defection (52nd Amend)']
+        ]
+      }
     };
 
-    function setAiExplainDepth(mode) {
-      aiExplainDepth = mode === 'pro' ? 'pro' : 'kid';
-      const kBtn = document.getElementById('aiDepthKidBtn');
-      const pBtn = document.getElementById('aiDepthProBtn');
-      if (kBtn) kBtn.classList.toggle('active', aiExplainDepth === 'kid');
-      if (pBtn) pBtn.classList.toggle('active', aiExplainDepth === 'pro');
-      if (lastAiContext) renderAiExplanationCard(lastAiContext);
-    }
-
-    function switchAiGuruTab(tab) {
-      const panels = { explain: 'aiPanelExplain', search: 'aiPanelSearch', doctor: 'aiPanelDoctor', flash: 'aiPanelFlash' };
-      const btns = { explain: 'aiTabExplainBtn', search: 'aiTabSearchBtn', doctor: 'aiTabDoctorBtn', flash: 'aiTabFlashBtn' };
-      Object.keys(panels).forEach(k => {
-        const p = document.getElementById(panels[k]);
-        const b = document.getElementById(btns[k]);
-        if (p) p.style.display = (k === tab) ? 'block' : 'none';
-        if (b) b.classList.toggle('active', k === tab);
+    let currentRefVaultTab = 'ranks';
+    function switchRefVaultTab(tab) {
+      currentRefVaultTab = tab;
+      ['ranks', 'units', 'chem', 'polity'].forEach(k => {
+        const b = document.getElementById('refTab' + k.charAt(0).toUpperCase() + k.slice(1));
+        if (b) b.classList.toggle('active-chip', k === tab);
       });
-      if (tab === 'doctor') renderAiMistakeDoctor();
-      if (tab === 'flash') renderAiTrickFlash();
+      renderRefVaultTable();
     }
 
-    function openAiGuruHome() {
-      document.getElementById('aiMentorModal').classList.add('open');
-      if (!lastAiContext) {
-        document.getElementById('aiModalTitle').textContent = '🤖 AI Guru — Personal NDA Tutor';
-        document.getElementById('aiModalSubtitle').textContent = 'Koi bhi doubt pucho, Mistake Doctor chalao ya Trick Flash khelo!';
-        switchAiGuruTab('search');
-        setTimeout(() => { const inp = document.getElementById('aiDoubtInput'); if (inp) inp.focus(); }, 100);
-      } else {
-        switchAiGuruTab('explain');
-      }
-    }
-
-    function closeAiMentorModal() {
-      stopGlobalVoice();
-      document.getElementById('aiMentorModal').classList.remove('open');
-    }
-
-    function speakAiExplanation() {
-      if (!lastAiSpeechText) { showToast('Pehle koi topic ya trick kholein.', 'info'); return; }
-      if ('speechSynthesis' in window && window.speechSynthesis.speaking) {
-        stopGlobalVoice();
-        showToast('Audio stopped.', 'info');
+    function renderRefVaultTable() {
+      const box = document.getElementById('refVaultTableContainer');
+      if (!box) return;
+      const data = REF_VAULT_DATA[currentRefVaultTab] || REF_VAULT_DATA.ranks;
+      const q = (document.getElementById('refVaultSearch')?.value || '').trim().toLowerCase();
+      const rows = data.rows.filter(r => !q || r.join(' ').toLowerCase().includes(q));
+      if (!rows.length) {
+        box.innerHTML = '<div class="empty-state">Koi matching entry nahi mili.</div>';
         return;
       }
-      speakText(lastAiSpeechText);
-    }
-
-    function getTricksForChapter(ch) {
-      const base = (AI_TRICK_BANK[ch.topicKey] || []).slice(0, 3);
-      const autoTricks = [];
-      if (ch.formulas && ch.formulas.length) {
-        autoTricks.push({
-          title: `${ch.title} — Formula Master Hack`,
-          tag: '📐 Chapter Formula',
-          kid: `Is chapter (${ch.title}) ke formulas ko ratne ke bajaye ek story ki tarah jodo: har symbol ka matlab pehchano aur unit check karo.`,
-          trick: ch.formulas[0],
-          steps: `1) Question mein given values likho. 2) Formula "${ch.formulas[0]}" lagao. 3) Units aur signs (+/-) check karke option match karo.`,
-          trap: `Exam mein aksar values alag unit (cm vs m, km/h vs m/s) mein di hoti hain — pehle convert karna mat bhoolna!`
-        });
-      }
-      if (ch.qas && ch.qas.length) {
-        autoTricks.push({
-          title: `${ch.title} — PYQ Pattern Hack`,
-          tag: '🎯 Solved Pattern',
-          kid: `NDA mein ${ch.title} se jo sawal aate hain wo sidhe concept check karte hain — ghabrana nahi, pehle simple case sochna!`,
-          trick: ch.qas[0].a,
-          steps: `Sawal: ${ch.qas[0].q} → Seedha approach: ${ch.qas[0].a}`,
-          trap: `Jaldi-baazi mein negative marking (-1/3) mat khana; agar 2 options eliminate ho rahe hain tabhi guess lo.`
-        });
-      }
-      const combined = [...base, ...autoTricks];
-      return combined.slice(0, 4);
-    }
-
-    function renderSmartBookTricks(ch) {
-      const box = document.getElementById('sbDetailTricks');
-      if (!box) return;
-      const tricks = getTricksForChapter(ch);
-      window._currentChapterTricks = tricks;
-      box.innerHTML = tricks.map((t, idx) => `
-        <div class="trick-card" onclick="openTrickExplainer(${idx})">
-          <span class="trick-card-tag">${escapeHTML(t.tag)}</span>
-          <div style="font-size:14px; font-weight:800; color:var(--text); margin-bottom:4px;">${escapeHTML(t.title)}</div>
-          <div style="font-size:12.5px; color:var(--muted); line-height:1.45; margin-bottom:8px;">${escapeHTML(t.trick)}</div>
-          <div style="font-size:11.5px; font-weight:700; color:#38bdf8;">🤖 Tap karein: Bacche jaise samjhao →</div>
-        </div>
-      `).join('');
-    }
-
-    function renderAiExplanationCard(ctx) {
-      lastAiContext = ctx;
-      document.getElementById('aiModalTitle').textContent = ctx.title || '🤖 AI Guru — Bacche Jaise Samjhao';
-      document.getElementById('aiModalSubtitle').textContent = ctx.subtitle || 'Simple Hinglish Breakdown';
-      const panel = document.getElementById('aiPanelExplain');
-      const isKid = aiExplainDepth === 'kid';
-      const kidHtml = isKid
-        ? `<div class="ai-block ai-block-kid"><div style="font-weight:800; color:#38bdf8; margin-bottom:4px;">🧸 Bacche Jaise Samjhao (Simple Story)</div><div>${escapeHTML(ctx.kid)}</div></div>`
-        : '';
-      const trickHtml = `<div class="ai-block ai-block-trick"><div style="font-weight:800; color:#fbbf24; margin-bottom:4px;">⚡ 5-Second Short Trick</div><div>${escapeHTML(ctx.trick)}</div></div>`;
-      const stepsHtml = ctx.steps ? `<div class="ai-block ai-block-steps"><div style="font-weight:800; color:#34d399; margin-bottom:4px;">🔍 Step-by-Step Kaise Karein</div><div style="white-space:pre-line;">${escapeHTML(ctx.steps)}</div></div>` : '';
-      const trapHtml = ctx.trap ? `<div class="ai-block ai-block-trap"><div style="font-weight:800; color:#fb7185; margin-bottom:4px;">⚠️ Silly Mistake Warning (Yahan Mat Fasna!)</div><div>${escapeHTML(ctx.trap)}</div></div>` : '';
-
-      panel.innerHTML = `
-        ${kidHtml}
-        ${trickHtml}
-        ${stepsHtml}
-        ${trapHtml}
-        <div class="row" style="gap:8px; margin-top:8px;">
-          <button class="btn btn-primary btn-sm" style="flex:1;" onclick="speakAiExplanation()">🔊 Suno (AI Voice)</button>
-          <button class="btn btn-outline btn-sm" style="flex:1;" onclick="saveCurrentAiTrickToNotes()">📝 Save to Notes</button>
-        </div>
-      `;
-      lastAiSpeechText = `${ctx.title}. ${isKid ? ctx.kid + '. ' : ''}Short Trick: ${ctx.trick}. ${ctx.steps || ''}`;
-      document.getElementById('aiMentorModal').classList.add('open');
-      switchAiGuruTab('explain');
-    }
-
-    function saveCurrentAiTrickToNotes() {
-      if (!lastAiContext) return;
-      const text = `🤖 ${lastAiContext.title}\n⚡ Trick: ${lastAiContext.trick}\n🧸 Simple: ${lastAiContext.kid}`;
-      appData.notes.unshift({ text, date: new Date().toLocaleDateString() });
-      syncData();
-      renderNotes();
-      showToast('AI Trick aapke Notes mein save ho gayi!', 'success');
-    }
-
-    function openTrickExplainer(idx) {
-      const ch = smartBookChapters.find(c => c.id === currentSmartBookChId);
-      const t = (window._currentChapterTricks || [])[idx];
-      if (!t) return;
-      renderAiExplanationCard({
-        title: `⚡ ${t.title}`,
-        subtitle: ch ? `${ch.sub} • Chapter ${ch.ch}: ${ch.title}` : 'NDA Short Trick',
-        kid: t.kid,
-        trick: t.trick,
-        steps: t.steps,
-        trap: t.trap
-      });
-    }
-
-    function synthesizeSmartExplanation(rawText, label, subHint) {
-      const txt = String(rawText || '').trim();
-      const lower = txt.toLowerCase();
-      let kid = `Socho aap kisi 10 saal ke dost ko "${label}" samjha rahe ho: iska main matlab bas itna hai ki bade sawal ko chhote hisson mein tod kar dekho — "${txt.slice(0, 140)}${txt.length > 140 ? '...' : ''}".`;
-      let trick = 'Keywords pakdo, unit/sign check karo, aur extreme options eliminate karo!';
-      let steps = `1) Statement ko dhyan se padho: "${txt.slice(0, 180)}".\n2) Dekho kya diya hai aur kya pucha hai.\n3) Standard rule/formula lagakar verify karo.`;
-      let trap = 'NDA mein negative marking (-1/3) hoti hai; bina sign (+/-) aur unit check kiye tick mat lagana.';
-
-      if (lower.includes('sin') || lower.includes('cos') || lower.includes('tan') || lower.includes('θ')) {
-        kid = 'Trigonometry ko ek gol ghadi (circle) samjho! Angle ghumta hai to sin (height) aur cos (base) badalte hain. ASTC (Add Sugar To Coffee) se sign pakka rehta hai.';
-        trick = '90°/270° pe sin↔cos aur tan↔cot badalta hai; 180°/360° pe same rehta hai. Value put (θ=0°, 30°, 45°) karke bhi check kar sakte ho!';
-      } else if (lower.includes('lim') || lower.includes('d/dx') || lower.includes('∫') || lower.includes('derivative') || lower.includes('integral')) {
-        kid = 'Derivative ka matlab hai "kitni tezi se badal raha hai" (speedometer), aur Integration ka matlab hai "chhote-chhote tukdon ko jodna" (total area)!';
-        trick = 'Limits mein 0/0 dikhe to L’Hôpital (upar-neeche alag derivative). Integration mein ILATE aur King Property (0 to a) lagao!';
-      } else if (lower.includes('=') && (lower.includes('v') || lower.includes('f') || lower.includes('m') || lower.includes('g') || lower.includes('r'))) {
-        kid = `Is formula (${txt}) ko ek recipe samjho: left side ki cheez tabhi badhegi jab upar (numerator) wali cheezein badhengi, aur neeche (denominator) wali badhne par wo ghat jayegi!`;
-        trick = 'Direct vs Inverse proportionality dekho! NDA ke 40% Physics/Chemistry questions sirf "agar ye double karein to wo kitna hoga?" par aate hain.';
-        steps = `1) Formula: ${txt}\n2) Har letter ka matlab aur SI unit yaad karo.\n3) Ratio method lagao: naya/purana value compare karo.`;
-      } else if (lower.includes('article') || lower.includes('schedule') || lower.includes('parliament') || lower.includes('president')) {
-        kid = 'Polity ko ek bade school ke rules samjho: Constitution = Rulebook, Parliament = Rules banane wali team, Supreme Court = Referee!';
-        trick = 'Schedules ke liye "TEARS OF OLD PM" aur Rights ke liye Art 14, 17, 19, 21, 32 yaad rakho.';
-      } else if (lower.includes('vitamin') || lower.includes('cell') || lower.includes('blood') || lower.includes('acid') || lower.includes('ph')) {
-        kid = 'Science facts ko ghar ki cheezon se jodo: Nimbu/Amla = Acid (khatta, pH < 7), Sabun = Base (kadwa, pH > 7), Mitochondria = Ghar ka Inverter (Powerhouse)!';
-        trick = 'Acid turns Blue litmus RED ("ABR" = Acid Blue to Red). Vitamins = "Rath Ek Trophy".';
-      }
-      return { kid, trick, steps, trap };
-    }
-
-    function explainSmartBookTheory() {
-      const ch = smartBookChapters.find(c => c.id === currentSmartBookChId);
-      if (!ch) return;
-      const bank = AI_TRICK_BANK[ch.topicKey] || [];
-      const firstTrick = bank[0];
-      const synth = synthesizeSmartExplanation(ch.theory, ch.title, ch.sub);
-      const sentences = ch.theory.split(/(?<=[.!?])\s+/).filter(Boolean).slice(0, 4);
-      renderAiExplanationCard({
-        title: `📘 ${ch.title} — Bacche Jaise Samjhao`,
-        subtitle: `${ch.sub} • Chapter ${ch.ch}`,
-        kid: firstTrick ? firstTrick.kid : synth.kid,
-        trick: firstTrick ? firstTrick.trick : synth.trick,
-        steps: sentences.map((s, i) => `${i + 1}) ${s}`).join('\n'),
-        trap: firstTrick ? firstTrick.trap : synth.trap
-      });
-    }
-
-    function explainSmartBookFormula(idx) {
-      const ch = smartBookChapters.find(c => c.id === currentSmartBookChId);
-      if (!ch || !ch.formulas[idx]) return;
-      const f = ch.formulas[idx];
-      const synth = synthesizeSmartExplanation(f, `Formula F${idx + 1}`, ch.sub);
-      renderAiExplanationCard({
-        title: `📐 Formula F${idx + 1} — Simple Breakdown`,
-        subtitle: `${ch.sub} • ${ch.title}`,
-        kid: synth.kid,
-        trick: f,
-        steps: synth.steps,
-        trap: synth.trap
-      });
-    }
-
-    function explainSmartBookQA(idx) {
-      const ch = smartBookChapters.find(c => c.id === currentSmartBookChId);
-      if (!ch || !ch.qas[idx]) return;
-      const qa = ch.qas[idx];
-      const synth = synthesizeSmartExplanation(qa.q + ' ' + qa.a, `Solved Q${idx + 1}`, ch.sub);
-      renderAiExplanationCard({
-        title: `✍️ Solved Q${idx + 1} — Step-by-Step`,
-        subtitle: `${ch.sub} • ${ch.title}`,
-        kid: `Sawal pooch raha hai: "${qa.q}". Chalo isko bina tension ke 2 step mein todte hain!`,
-        trick: qa.a,
-        steps: `Step 1: Sawal mein jo numbers/condition di hai usko underline karo.\nStep 2: ${qa.a}\nStep 3: Answer check karo ki sawal ke unit/format se match karta hai ya nahi.`,
-        trap: synth.trap
-      });
-    }
-
-    function buildVocabMnemonic(word, hi, syn, ant) {
-      const w = String(word || '').toUpperCase();
-      const lower = w.toLowerCase();
-      const roots = [
-        ['ab', '"AB-" matlab door jana ya chhodna (away)'],
-        ['bene', '"BENE-" matlab achha / bhala (good)'],
-        ['mal', '"MAL-" matlab bura / kharab (bad)'],
-        ['omni', '"OMNI-" matlab har jagah / sab (all)'],
-        ['anti', '"ANTI-" matlab ulta / khilaf (against)'],
-        ['pre', '"PRE-" matlab pehle se (before)'],
-        ['pro', '"PRO-" matlab aage / support mein'],
-        ['sub', '"SUB-" matlab neeche / chhota'],
-        ['trans', '"TRANS-" matlab ek paar se doosre paar'],
-        ['chron', '"CHRON-" matlab samay / time'],
-        ['phil', '"PHIL-" matlab pyaar / pasand'],
-        ['phob', '"PHOB-" matlab darr (fear)'],
-        ['un', '"UN-" matlab nahi / ulta (not)'],
-        ['in', '"IN-/IM-" matlab andar ya ulta'],
-        ['dis', '"DIS-" matlab alag / mana karna']
-      ];
-      let rootTip = `Sound Trick: "${w}" ko bol kar dekho aur iska Hindi matlab ("${hi}") kisi funny scene se jodo!`;
-      for (const [pref, meaning] of roots) {
-        if (lower.startsWith(pref) || lower.includes(pref)) {
-          rootTip = `Root Clue: Ismein "${pref.toUpperCase()}" aata hai — ${meaning}. Isse aap exam mein tukka nahi, smart guess laga sakte ho!`;
-          break;
-        }
-      }
-      return {
-        kid: `Socho ek dost aapko "${w}" bolta hai — iska seedha matlab hai "${hi}". ${rootTip}`,
-        trick: `Same Meaning (Dost/Synonym): ${syn} | Ulta Meaning (Dushman/Antonym): ${ant}`,
-        steps: `1) Word: ${w} = ${hi}\n2) Ek chhota sentence banao: "NDA officer hamesha ${w.toLowerCase()} avoid/use karte hain."\n3) Synonym (${syn}) ke saath pair karke yaad karo.`,
-        trap: `Exam mein pucha jata hai Synonym hai ya Antonym — instruction dhyan se padhna, aksar bacche ulta tick kar dete hain!`
-      };
-    }
-
-    function explainCurrentVocab(source) {
-      let item = null;
-      if (source === 'daily') item = dvDailyBatch[dvDailyIdx];
-      else item = dvFilteredBank[dvBankIdx];
-      if (!item) return;
-      const hi = getWordHindi(item.word);
-      const m = buildVocabMnemonic(item.word, hi, item.syn, item.ant);
-      renderAiExplanationCard({
-        title: `🔤 ${item.word} — Word Story & Trick`,
-        subtitle: `Meaning: ${hi}`,
-        kid: m.kid,
-        trick: m.trick,
-        steps: m.steps + (item.ex ? `\n4) Example: ${item.ex}` : ''),
-        trap: m.trap
-      });
-    }
-
-    function explainRuleById(ruleId) {
-      const r = NDA_99_RULES.find(x => x.id === ruleId);
-      if (!r) return;
-      renderAiExplanationCard({
-        title: `📏 Rule ${r.id}: ${r.title}`,
-        subtitle: 'NDA English Grammar — Easy Trick',
-        kid: r.hi ? `Bilkul simple bhasha mein: ${r.hi}` : `Is rule ko aise samjho: ${r.rule}`,
-        trick: r.rule,
-        steps: `✅ Sahi Example: ${r.ex}${r.ex2 ? `\n💡 Extra Tip: ${r.ex2}` : ''}`,
-        trap: 'Error Spotting mein sentence ko bol kar nahi, is rule ke Subject/Verb/Preposition se check karo!'
-      });
-    }
-
-    function explainCurrentConceptCard() {
-      if (!fcDeck || !fcDeck.length) return;
-      const c = fcDeck[fcIndex];
-      const frontTxt = c.title || 'Concept';
-      const backTxt = c.formula || '';
-      const synth = synthesizeSmartExplanation(backTxt || frontTxt, c.chTitle || 'Concept', c.sub || '');
-      renderAiExplanationCard({
-        title: `⚡ ${c.sub || 'Concept'} — 50-50 Card`,
-        subtitle: `${c.chTitle || 'Quick Concept'} (#${c.num || (fcIndex + 1)})`,
-        kid: `Saamne likha hai: "${frontTxt}". Iska simple matlab hai: ${backTxt}`,
-        trick: synth.trick,
-        steps: synth.steps,
-        trap: synth.trap
-      });
-    }
-
-    function explainCaItem(id) {
-      const it = getAllCaItems().find(x => x.id === id);
-      if (!it) return;
-      renderAiExplanationCard({
-        title: `📰 ${it.title}`,
-        subtitle: `${it.date} • ${it.source}`,
-        kid: it.summaryHi ? `${it.summaryHi} (English: ${it.summary})` : `Simple bhasha mein: ${it.summary}`,
-        trick: `🎯 NDA / SSB Angle: ${it.angleHi || it.angle}`,
-        steps: `1) Kya hua: ${it.title}\n2) Kyun zaroori hai: ${it.angle}\n3) SSB GD/Lecturette mein isko 2 line mein bolne ki practice karo!`,
-        trap: 'Current Affairs mein date, place, aur India ka role/rank zaroor yaad rakhna.'
-      });
-    }
-
-    function resolveTrickBankKey(sub) {
-      const map = {
-        maths_calculus: 'maths_calc',
-        maths_trig_vec: 'maths_trig',
-        maths_prob_pnc: 'maths_stats',
-        sci_physics: 'physics',
-        sci_chem_bio: 'chemistry',
-        gk_polity_hist: 'polity',
-        gk_geo_def: 'geography',
-        eng_vocab: 'english',
-        eng_grammar: 'english'
-      };
-      return map[sub] || sub;
-    }
-
-    function explainQuestionItem(qObj, spoilerFree) {
-      if (!qObj) return;
-      const bank = AI_TRICK_BANK[resolveTrickBankKey(qObj.sub)] || [];
-      const t = bank[0];
-      const synth = synthesizeSmartExplanation(qObj.q + ' ' + (spoilerFree ? '' : qObj.exp), 'NDA Question', qObj.sub || '');
-      if (spoilerFree) {
-        renderAiExplanationCard({
-          title: '🤖 AI Hint (No Spoiler!)',
-          subtitle: `${SUB_LABELS[qObj.sub] || qObj.sub || 'NDA'} • Pehle khud try karo`,
-          kid: t ? t.kid : synth.kid,
-          trick: t ? t.trick : 'Options ko eliminate karo — jo sabse alag ya extreme lage usko pehle hatao.',
-          steps: '1) Sawal ke keywords underline karo.\n2) Upar di gayi trick lagao.\n3) 2 galat options hata kar sahi choose karo!',
-          trap: t ? t.trap : synth.trap
-        });
-      } else {
-        const ansLetter = String.fromCharCode(65 + qObj.ans);
-        renderAiExplanationCard({
-          title: `🎯 Sahi Jawab: (${ansLetter}) ${qObj.opts[qObj.ans]}`,
-          subtitle: `${SUB_LABELS[qObj.sub] || qObj.sub || 'NDA'} • Full Samjhao`,
-          kid: t ? `${t.kid} Isliye yahan (${ansLetter}) sahi baith-ta hai!` : synth.kid,
-          trick: qObj.exp || (t ? t.trick : synth.trick),
-          steps: `1) Sawal: ${qObj.q}\n2) Logic: ${qObj.exp}\n3) Sahi Option: (${ansLetter}) ${qObj.opts[qObj.ans]}`,
-          trap: t ? t.trap : synth.trap
-        });
-      }
-    }
-
-    function explainActiveMockHint() {
-      const qObj = currentMockQuestions[currentMockIndex];
-      if (!qObj) { showToast('Koi active mock question nahi hai.', 'info'); return; }
-      explainQuestionItem(qObj, true);
-    }
-
-    function explainLastMockReview(idx) {
-      const rec = (window.lastMockReviewItems || [])[idx];
-      if (!rec || !rec.qObj) return;
-      explainQuestionItem(rec.qObj, false);
-    }
-
-    function explainSubjectQuizHint() {
-      if (!currentSubQuizItem) return;
-      explainQuestionItem(currentSubQuizItem, true);
-    }
-
-    function explainSubjectQuizFull() {
-      if (!currentSubQuizItem) return;
-      explainQuestionItem(currentSubQuizItem, false);
-    }
-
-    function quickAskAi(topic) {
-      const inp = document.getElementById('aiDoubtInput');
-      if (inp) inp.value = topic;
-      runAiDoubtSearch();
-    }
-
-    function runAiDoubtSearch() {
-      const q = (document.getElementById('aiDoubtInput').value || '').trim();
-      const box = document.getElementById('aiDoubtResults');
-      if (!box) return;
-      if (!q) { box.innerHTML = '<div class="empty-state">Koi bhi word, formula ya chapter likh kar search karein!</div>'; return; }
-      const ql = q.toLowerCase();
-      let matchesHtml = '';
-
-      // 1. Search AI_TRICK_BANK
-      const trickHits = [];
-      Object.entries(AI_TRICK_BANK).forEach(([k, arr]) => {
-        arr.forEach(t => {
-          if (`${k} ${t.title} ${t.kid} ${t.trick}`.toLowerCase().includes(ql)) {
-            trickHits.push({ sub: k, ...t });
-          }
-        });
-      });
-      trickHits.slice(0, 3).forEach((t, i) => {
-        matchesHtml += `
-          <div class="ai-block ai-block-trick">
-            <div style="font-weight:800; color:#fbbf24;">⚡ ${escapeHTML(t.title)} (${escapeHTML(t.tag)})</div>
-            <div style="margin-top:4px;"><b>🧸 Simple:</b> ${escapeHTML(t.kid)}</div>
-            <div style="margin-top:4px;"><b>🎯 Trick:</b> ${escapeHTML(t.trick)}</div>
-            <div style="margin-top:4px; font-size:12.5px; color:#fb7185;"><b>⚠️ Trap:</b> ${escapeHTML(t.trap)}</div>
-          </div>`;
-      });
-
-      // 2. Search SmartBook Chapters
-      const chHits = smartBookChapters.filter(c => `${c.title} ${c.sub} ${c.theory} ${c.formulas.join(' ')}`.toLowerCase().includes(ql)).slice(0, 3);
-      chHits.forEach(c => {
-        matchesHtml += `
-          <div class="uni-res-item" onclick="closeAiMentorModal(); switchTab('smartbook', document.querySelector('.tab-btn[data-tab=\\'smartbook\\']')); openSmartBookChapter('${c.id}')">
-            <div style="font-weight:800; color:var(--primary);">📘 ${escapeHTML(c.sub)} Ch ${c.ch}: ${escapeHTML(c.title)}</div>
-            <div style="font-size:12.5px; color:var(--muted); margin-top:3px;">${escapeHTML(c.theory.slice(0, 140))}...</div>
-          </div>`;
-      });
-
-      // 3. Search 99 Rules
-      const ruleHits = NDA_99_RULES.filter(r => `${r.title} ${r.rule} ${r.hi || ''} ${r.ex}`.toLowerCase().includes(ql)).slice(0, 2);
-      ruleHits.forEach(r => {
-        matchesHtml += `
-          <div class="ai-block ai-block-steps" style="cursor:pointer;" onclick="explainRuleById(${r.id})">
-            <div style="font-weight:800; color:#34d399;">📏 Rule ${r.id}: ${escapeHTML(r.title)}</div>
-            <div style="font-size:12.5px; margin-top:3px;">${escapeHTML(r.hi || r.rule)}</div>
-          </div>`;
-      });
-
-      // 4. Search Vocab
-      const vocHits = VOCAB_999.filter(v => `${v[0]} ${v[1]} ${v[2]} ${v[3] || ''}`.toLowerCase().includes(ql)).slice(0, 2);
-      vocHits.forEach(v => {
-        const m = buildVocabMnemonic(v[0], getWordHindi(v[0]), v[1], v[2]);
-        matchesHtml += `
-          <div class="ai-block ai-block-kid">
-            <div style="font-weight:800; color:#38bdf8;">🔤 ${escapeHTML(v[0])} (${escapeHTML(getWordHindi(v[0]))})</div>
-            <div style="font-size:12.5px; margin-top:3px;">${escapeHTML(m.kid)}</div>
-            <div style="font-size:12px; color:var(--muted); margin-top:3px;">${escapeHTML(m.trick)}</div>
-          </div>`;
-      });
-
-      if (!matchesHtml) {
-        const synth = synthesizeSmartExplanation(q, q, '');
-        matchesHtml = `
-          <div class="ai-block ai-block-kid"><div style="font-weight:800; color:#38bdf8;">🧸 AI Guru Instant Explanation: ${escapeHTML(q)}</div><div style="margin-top:4px;">${escapeHTML(synth.kid)}</div></div>
-          <div class="ai-block ai-block-trick"><b>⚡ Exam Tip:</b> ${escapeHTML(synth.trick)}</div>`;
-      }
-      box.innerHTML = matchesHtml;
-    }
-
-    function renderAiMistakeDoctor() {
-      const box = document.getElementById('aiPanelDoctor');
-      if (!box) return;
-      const mistakes = appData.mistakeNotebook || [];
-      const weak = getWeakTopics();
-      if (!mistakes.length && !weak.length) {
-        box.innerHTML = `
-          <div class="ai-block ai-block-steps">
-            <div style="font-weight:800; color:#34d399;">🩺 Mistake Doctor: All Clear!</div>
-            <div style="margin-top:4px;">Abhi aapki Mistake Notebook mein koi galti record nahi hui hai. Koi Mock Test ya Subject Quiz khelein — jahan galti hogi, AI Doctor uska Rescue Trick turant bana dega!</div>
-          </div>`;
-        return;
-      }
-      let htmlDoc = `<div class="ai-block ai-block-kid"><b>🩺 AI Diagnosis:</b> Total <b>${mistakes.length}</b> mistakes tracked hain. Neeche aapke weak areas aur unke instant Rescue Tricks hain:</div>`;
-      weak.slice(0, 3).forEach(w => {
-        const bank = AI_TRICK_BANK[resolveTrickBankKey(w.sub)] || [];
-        const t = bank[0];
-        htmlDoc += `
-          <div class="ai-block ai-block-trap">
-            <div style="font-weight:800; color:#fb7185;">⚠️ Weak Topic: ${escapeHTML(w.label)} (Accuracy: ${w.acc}%)</div>
-            ${t ? `<div style="margin-top:4px;"><b>⚡ Rescue Trick (${escapeHTML(t.title)}):</b> ${escapeHTML(t.trick)}</div><div style="font-size:12.5px; margin-top:3px;"><b>🧸 Simple:</b> ${escapeHTML(t.kid)}</div>` : ''}
-          </div>`;
-      });
-      if (mistakes.length) {
-        htmlDoc += `<div style="font-weight:800; margin:8px 0 6px; font-size:13px;">📌 Recent Mistakes — Tap to Understand:</div>`;
-        mistakes.slice(0, 4).forEach((m, idx) => {
-          htmlDoc += `<div class="uni-res-item" onclick="explainMistakeFromDoctor(${idx})"><b>Q:</b> ${escapeHTML(m.q)}<div style="font-size:11.5px; color:#38bdf8; margin-top:3px;">🤖 Tap karein: Bacche jaise samjhao →</div></div>`;
-        });
-      }
-      box.innerHTML = htmlDoc;
-    }
-
-    function explainMistakeFromDoctor(idx) {
-      const m = (appData.mistakeNotebook || [])[idx];
-      if (!m) return;
-      renderAiExplanationCard({
-        title: '🩺 Mistake Doctor — Solution',
-        subtitle: SUB_LABELS[m.sub] || m.sub || 'Revision',
-        kid: `Galti se seekhna hi officer banata hai! Is sawal mein sahi jawab "${m.ans}" hai.`,
-        trick: m.exp || 'Concept revise karein aur unit/sign check karein.',
-        steps: `Sawal: ${m.q}\nSahi Jawab: ${m.ans}\nLogic: ${m.exp || ''}`,
-        trap: 'Is mistake ko review karne ke baad Smart Book mein ek baar formula dekh lein.'
-      });
-    }
-
-    function openAiTrickFlashForSubject() {
-      document.getElementById('aiMentorModal').classList.add('open');
-      switchAiGuruTab('flash');
-    }
-
-    function buildTrickFlashList() {
-      const all = [];
-      Object.entries(AI_TRICK_BANK).forEach(([sub, arr]) => {
-        arr.forEach(t => all.push({ sub, ...t }));
-      });
-      return all;
-    }
-
-    function renderAiTrickFlash() {
-      const box = document.getElementById('aiPanelFlash');
-      if (!box) return;
-      if (!trickFlashList.length) trickFlashList = buildTrickFlashList();
-      if (trickFlashIdx >= trickFlashList.length) trickFlashIdx = 0;
-      if (trickFlashIdx < 0) trickFlashIdx = trickFlashList.length - 1;
-      const t = trickFlashList[trickFlashIdx];
       box.innerHTML = `
-        <div class="row" style="justify-content:space-between; margin-bottom:8px;">
-          <span class="badge badge-purple">⚡ Trick ${trickFlashIdx + 1} / ${trickFlashList.length}</span>
-          <span class="badge badge-inf">${escapeHTML(t.tag)}</span>
-        </div>
-        <div class="ai-block ai-block-trick">
-          <div style="font-size:16px; font-weight:800; color:#fbbf24; margin-bottom:6px;">${escapeHTML(t.title)}</div>
-          <div style="margin-bottom:8px;"><b>⚡ Short Trick:</b> ${escapeHTML(t.trick)}</div>
-          <div style="padding:8px 10px; border-radius:10px; background:rgba(14,165,233,0.12); border-left:3px solid #38bdf8;"><b>🧸 Bacche Jaise:</b> ${escapeHTML(t.kid)}</div>
-          <div style="font-size:12.5px; color:#fb7185; margin-top:8px;"><b>⚠️ Trap:</b> ${escapeHTML(t.trap)}</div>
-        </div>
-        <div class="row" style="gap:8px;">
-          <button class="btn btn-outline btn-sm" style="flex:1;" onclick="stepTrickFlash(-1)">⬅ Prev</button>
-          <button class="btn btn-primary btn-sm" style="flex:1;" onclick="speakCurrentTrickFlash()">🔊 Suno</button>
-          <button class="btn btn-green btn-sm" style="flex:1;" onclick="stepTrickFlash(1)">Next +2 XP ➔</button>
-        </div>
-      `;
+        <table class="ref-table">
+          <thead><tr>${data.headers.map(h => `<th>${escapeHTML(h)}</th>`).join('')}</tr></thead>
+          <tbody>${rows.map(r => `<tr>${r.map(c => `<td>${escapeHTML(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+        </table>`;
     }
 
-    function speakCurrentTrickFlash() {
-      const t = trickFlashList[trickFlashIdx];
-      if (!t) return;
-      speakText(`${t.title}. ${t.kid}. ${t.trick}`);
-    }
+    function calcNdaStrategy() {
+      const box = document.getElementById('stratOutputBox');
+      if (!box) return;
+      const mAtt = Math.min(120, Math.max(0, Number(document.getElementById('stratMathAtt')?.value) || 0));
+      const mAcc = Math.min(100, Math.max(0, Number(document.getElementById('stratMathAcc')?.value) || 0));
+      const gAtt = Math.min(150, Math.max(0, Number(document.getElementById('stratGatAtt')?.value) || 0));
+      const gAcc = Math.min(100, Math.max(0, Number(document.getElementById('stratGatAcc')?.value) || 0));
 
-    function stepTrickFlash(dir) {
-      trickFlashIdx += dir;
-      if (dir > 0) {
-        appData.quizScore += 2;
-        recordDailyProgress(2);
-        syncData();
-      }
-      renderAiTrickFlash();
+      const mRight = Math.round((mAtt * mAcc) / 100);
+      const mWrong = mAtt - mRight;
+      const mScore = mRight * 2.5 - mWrong * (2.5 / 3);
+
+      const gRight = Math.round((gAtt * gAcc) / 100);
+      const gWrong = gAtt - gRight;
+      const gScore = gRight * 4.0 - gWrong * (4.0 / 3);
+
+      const totalWritten = mScore + gScore;
+      const mPass = mScore >= 75;
+      const gPass = gScore >= 150;
+      const overallSafe = totalWritten >= 360 && mPass && gPass;
+
+      box.innerHTML = `
+        <div class="strat-box" style="border-left:4px solid ${mPass ? '#10b981' : '#f43f5e'};">
+          <div style="font-weight:800; color:var(--primary);">📐 Paper 1: Mathematics (/300)</div>
+          <div>Right: <b>${mRight}</b> | Wrong: <b>${mWrong}</b> (Penalty: -${(mWrong * 2.5 / 3).toFixed(1)})</div>
+          <div style="font-size:16px; font-weight:900; margin-top:4px; color:${mPass ? '#34d399' : '#fb7185'};">Net Score: ${mScore.toFixed(2)} / 300</div>
+          <div style="font-size:12px; color:var(--muted); margin-top:2px;">${mPass ? '✅ 25% Sectional Cutoff (75) Safe!' : '⚠️ Below 75 Sectional Cutoff — Accuracy ya Attempts badhayein'}</div>
+        </div>
+        <div class="strat-box" style="border-left:4px solid ${gPass ? '#10b981' : '#f43f5e'};">
+          <div style="font-weight:800; color:var(--primary);">🌍 Paper 2: GAT (/600)</div>
+          <div>Right: <b>${gRight}</b> | Wrong: <b>${gWrong}</b> (Penalty: -${(gWrong * 4.0 / 3).toFixed(1)})</div>
+          <div style="font-size:16px; font-weight:900; margin-top:4px; color:${gPass ? '#34d399' : '#fb7185'};">Net Score: ${gScore.toFixed(2)} / 600</div>
+          <div style="font-size:12px; color:var(--muted); margin-top:2px;">${gPass ? '✅ 25% Sectional Cutoff (150) Safe!' : '⚠️ Below 150 Sectional Cutoff'}</div>
+        </div>
+        <div class="strat-box" style="border-left:4px solid ${overallSafe ? '#38bdf8' : '#f59e0b'};">
+          <div style="font-weight:800; color:#fbbf24;">🎖️ Total Written Projection (/900)</div>
+          <div style="font-size:18px; font-weight:900; margin-top:4px;">${totalWritten.toFixed(2)} / 900</div>
+          <div style="font-size:12.5px; margin-top:4px;">${overallSafe ? '🔥 SSB Call Safe Zone (Target 360+ achieved!)' : '📘 Safe SSB Call ke liye 360+ written aur dono sectionals clear karein.'}</div>
+        </div>`;
     }
 
     // ================= INITIALIZATION =================
@@ -7124,6 +6569,8 @@
     renderNotes();
     renderSmartBookList();
     loadNextSubjectQuizQuestion();
+    renderRefVaultTable();
+    calcNdaStrategy();
     generateQuestion();
     syncData();
     initVocabTabIfNeeded();
